@@ -11,6 +11,7 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 ## 2026-11-29 — Huda / Malmas (glowplylibrary.com/huda/, template `huda`)
 
 - **Make the home page like a reference picture, handmade, in Arabic.** "ممكن تدخل هنا علي الموقع ده https://glowplylibrary.com/huda/ وتغيره لكده بس انا عايزه الورد اللي في الهيرو يبقي هاند ميد وطبعا بالعربي والاقسام بالعربي هو موقع هاند ميد" (with a "Bloom & Petal" florist home page: split hero with a big flower photo, round category photos, a bestsellers panel, a testimonial, a stats row, a closing band, a light footer, thick burgundy rules between bands). Follow the reference's layout and look; the hero photo is the client's own handmade bouquet, never a real-flower or generated photo; all copy and categories in Arabic. Still no invented claims: the testimonial became a brand note signed «ملمس», the "10k+ customers / same-day / fresh daily" stats became the three categories, "bestsellers" became the newest products («مختارات ملمس»). Overrides of the template rules are listed in `clients/huda/build/README.md`.
+- **Give the sample products prices.** "Yes, add prices" (2026-11-29, asked whether the 8 price-less sample products should get sample prices so the cards look like the reference). Done on the library only: bags 480–650, candles 150–220, bouquets 750–850 EGP (`clients/huda/build/prices.sh`). They were empty before; a template import carries no products.
 
 ## 2026-11-28 — Ravox (ravox-brand-shoes.myglowply.com, template `ravox`)
 
