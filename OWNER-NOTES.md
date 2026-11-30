@@ -8,6 +8,10 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-11-30 — all
+
+- **The repo has to tell the AI what it can do on a customer's site.** "does it in this repo, tell the AI what he can do on customers site? like abilities and stuff" (2026-11-30). It didn't: the repo said how to run an ability but never what a store offers or where the edges are. [ABILITIES.md](ABILITIES.md) now holds it — the `GLOWPLY_ALLOW_AGENTS` switch, the 74 abilities grouped by job (37 read, 37 write), what abilities can't do and what to use instead, and the never-on-a-client-store list — and `tools/ssh-abilities.sh` lists what one store actually registers. Read it before a store build, and keep it current when Breakdance or builder-patch changes what exists.
+
 ## 2026-11-30 — Yomna store (yomna-store.myglowply.com, template `yomna-store`)
 
 - **The hero exactly like the owner's reference, and a better categories section.** "ممكن بس السكشن الهيرو تخليه بالشكل ده بظبط وتحسنلي شكل سيكشن الكاتجوريز" (2026-11-30, with a hero picture: light ivory with big soft arches behind the text, a wine band at the far edge, a large photo of a wine velvet abaya with gold embroidery under a thin gold arch line, two close-up photos beside it with arched corners, «كولكشن الشتاء» between two short lines, the title, the lead and a wine button). Mockup v2 follows it exactly, with the reference's own photos cut from the picture (as for Huda), and its wording («الشتاء»; its «ملافع» typo stays «ملاحف»). The categories section is redesigned in the same look (arched photos with a thin gold arch line). The rest of v1 is unchanged. Show the mockup before building.

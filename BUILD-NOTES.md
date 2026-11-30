@@ -4,6 +4,7 @@ These are lessons from building a client's site on their Glowply store (PROCESS.
 
 ## Getting in
 
+- **What you may do there is in [ABILITIES.md](ABILITIES.md)**: the ability list, what each group is for, what abilities cannot do, and the never-on-a-client-store rules. This file is the how-to; that one is the map.
 - **SSH and WP-CLI are enough.** No MCP connector or Agent Connector is needed. `tools/ssh-ability.sh` runs any `breakdance/*` or `glowply/*` ability on the store, as the store's first admin.
 - **Before the first build call:**
   1. Back up the database and wp-config: `wp db export ~/backups/<name>.sql`, plus a copy of `wp-config.php`.
