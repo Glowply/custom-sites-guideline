@@ -22,6 +22,32 @@ These are lessons from building a client's site on their Glowply store (PROCESS.
 - **The colours go in the five palette entries** (Text, Button, Footer, Accent, Surface) with `set-global-settings`, so Store Setup keeps working for the client. Send the whole `palette.colors` array: it replaces the old one, along with the template's alternative palette sets.
 - **The "Glowply template rules" at the end of `get-instructions` are written for templates.** On a custom site they apply only where they are about mechanics. Our design is the client's: an own `:root` design system, html-to-page sections, and fixed copy and links.
 
+## Moving a library build onto a client's store
+
+Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
+
+- **No abilities needed.** Export the raw post meta and design options from the library subsite with
+  `wp --url=<subsite> eval-file`, then write them on the store with Breakdance's own helpers
+  (`Breakdance\Data\set_meta`, `set_global_option`, `Render\generateCacheForPost`,
+  `Render\generateCacheForGlobalSettings`) under `wp eval-file`. `GLOWPLY_ALLOW_AGENTS` stays unset.
+- **How Breakdance stores things:** `_breakdance_data` is `{"tree_json_string": "<json>"}`;
+  `_breakdance_template_settings` is a JSON string of a JSON string (decode twice);
+  `_breakdance_block_settings` is plain JSON. Variables and selectors are arrays in
+  `breakdance_variables_json_string` and `breakdance_oxy_selectors_json_string`; the global settings
+  option is a JSON string. Copy raw, change only what must change.
+- **What has to be remapped:** links to the library subsite, uploaded photos (import them first and
+  map every size URL and the media id), and Global Block ids (`"global_block":<id>` in a loop).
+  The store's logo element reads Glowply's site settings, so the merchant's own logo stays.
+- **What is safe to stage and what isn't:** new posts with conditions `disabled: true`, a draft home
+  page, extra Variables and class selectors change nothing visitors see (check the store's own design
+  doesn't use the same names). Global settings, `glowply_template_colors` (it switches the Glowply
+  storefront stylesheet on) and `glowply_store_scheme_css` are site-wide: they belong to switch-on.
+- **Store Setup follows `glowply_onboarding_template`.** Its colour snapshot and the dashboard's
+  "current template" card are keyed by that record's library URL, so point it at the design that is
+  actually on.
+- **SSH to the stores drops now and then** (timeouts and resets after a run of quick connections).
+  Put several commands in one connection and wait a few seconds between connections.
+
 ## Breakdance and WooCommerce gotchas
 
 - **One selector, one rule.** A comma list in imported CSS turns into separate selectors, and a later rule for the same selector replaces the earlier one at that breakpoint. Write every selector's properties in one rule.
