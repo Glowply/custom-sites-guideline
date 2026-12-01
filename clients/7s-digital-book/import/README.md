@@ -54,7 +54,7 @@ hero photo's id and sizes to the store's copy, and the block id in the home page
 
 ## The client's WhatsApp material (2026-12-01, `content-2026-12-01.php`)
 
-- «50 Rules & 500 Examples» (product 353, photo 352) in «كتب الإنجليزي», 499 before, **draft until the owner gives its price**.
+- «50 Rules & 500 Examples» (product 353, photo 352) in «كتب الإنجليزي», 499 before, sale 299 (the owner's price), published 2026-12-01.
 - 300Sentences (332) got the client's description (it had none).
 - Logo: the gold 7S mark cut out of the client's logo (`../content/7s-logo-mark.png`, attachment 354), width 44. Was the full logo plate (295) at 80.
 - WhatsApp number, Facebook and Instagram in Glowply's site settings (from `private/contact.json`, not committed); Social Icons element added to the 7S footer (345).
