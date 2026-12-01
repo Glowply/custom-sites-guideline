@@ -22,7 +22,8 @@ everything switched off, then switched on with the owner's OK.
 | Backup | `wp db export ~/backups/pre-7s-import-<stamp>.sql`, wp-config copy, the design options | No | 2026-12-01 12:31 |
 | Export from the library | `export-library.php` (read-only) → `lib7s.json`, kept off git | No | 2026-12-01 |
 | Staged import | `import-staged.php` | No | 2026-12-01 12:35 |
-| Switch on | `switch-on.php` | **Yes** | waiting for the owner |
+| Categories + whole pounds | `categories.php` (the owner's OK) | Yes | 2026-12-01 |
+| Switch on | `switch-on.php` (the owner's OK) | **Yes** | 2026-12-01 |
 | Undo the switch-on | `switch-off.php` | Yes, back to Souq | — |
 
 `GLOWPLY_ALLOW_AGENTS` was not needed: the scripts run under WP-CLI (`wp eval-file`) and call
@@ -45,13 +46,14 @@ Plus the 49 `store-*` Variables and 111 class selectors, added next to Souq's (n
 Souq design uses none of them). Links were rewritten from the library address to the store's, the
 hero photo's id and sizes to the store's copy, and the block id in the home page's category loop.
 
-## Open before switch-on
+## The owner's answers (2026-12-01)
 
-- **Categories.** The header links to «كتب الإنجليزي» and «كتب البيزنس», and the home page's
-  categories section lists the store's categories (empty ones and «Uncategorized» hidden). The store
-  has neither category, so today the links would 404 and the section would be empty. Rule 8 says
-  create them with the design (with the library's photos, cut from the client's own covers, and the
-  books in them: 4 English, 1 business); the 2026-11-30 note said the earlier prompt's "never add
-  categories" won for this import. Ask the owner.
-- **Prices with 0 decimals**, as on the library (`woocommerce_price_num_decimals`)? A display
-  setting, but it is the store's, so ask.
+- **Switch on now.** Done: the 7S templates are on, Souq's 312–315 are off (not deleted), home page 349 is the front page.
+- **Categories: create both and move the books.** «كتب الإنجليزي» (77) and «كتب البيزنس» (78), with the library's photos (attachments 350, 351), English first; the 4 English books and the business book moved there from «Uncategorized». Each book's old categories are in the record (`glowply_7s_import['categories']`). The merchant's «7s» and «7s Digital Book» are untouched.
+- **Whole pounds.** `woocommerce_price_num_decimals` 0 (was 2, in the record).
+
+## Checked after switch-on
+
+Logged out at 1440, 390 and 320 (home, shop, a category, a product; shots in `shots/`, not committed): the same design as the library, nothing cut off, both category links answer 200.
+
+- **The product page shows «الشحن: 90 EGP»** on a digital book. That comes from the store's own shipping settings, not the design; shipping is the client's (ABILITIES.md, "Never" 5), so it's a question for the owner.
