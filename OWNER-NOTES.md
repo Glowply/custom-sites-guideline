@@ -8,6 +8,13 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-12-01 — 7S Digital Book (7s-digital-book.myglowply.com, template `7s-digital-book`)
+
+- **Import the library build into the client's store.** "import it into the client's store" (with SSH to the library and to the client's store, no "test or live" line). Staged first, as the Rona note says: everything imported switched off, then switched on with the owner's OK (`clients/7s-digital-book/import/README.md`).
+- **Switch it on now.** Asked whether to switch the staged design on: "Switch on now". The Souq templates are switched off, not deleted; `switch-off.php` undoes it.
+- **Create the design's categories and move the books.** Asked whether to create «كتب الإنجليزي» and «كتب البيزنس» on the client's store: "Create both, move books". Rule 8 applies after all: the 2026-11-30 "never add categories" came from that session's prompt and doesn't carry over. The 4 English books and the business book move into them from «Uncategorized» (each book's old categories are recorded); the merchant's own «7s» and «7s Digital Book» stay as they are.
+- **Whole-pound prices.** "Yes, 0 decimals": `woocommerce_price_num_decimals` 0 on the client's store, as on the library.
+
 ## 2026-11-30 — all
 
 - **The repo has to tell the AI what it can do on a customer's site.** "does it in this repo, tell the AI what he can do on customers site? like abilities and stuff" (2026-11-30). It didn't: the repo said how to run an ability but never what a store offers or where the edges are. [ABILITIES.md](ABILITIES.md) now holds it — the `GLOWPLY_ALLOW_AGENTS` switch, the 74 abilities grouped by job (37 read, 37 write), what abilities can't do and what to use instead, and the never-on-a-client-store list — and `tools/ssh-abilities.sh` lists what one store actually registers. Read it before a store build, and keep it current when Breakdance or builder-patch changes what exists.
