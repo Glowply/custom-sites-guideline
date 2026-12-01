@@ -52,6 +52,14 @@ hero photo's id and sizes to the store's copy, and the block id in the home page
 - **Categories: create both and move the books.** «كتب الإنجليزي» (77) and «كتب البيزنس» (78), with the library's photos (attachments 350, 351), English first; the 4 English books and the business book moved there from «Uncategorized». Each book's old categories are in the record (`glowply_7s_import['categories']`). The merchant's «7s» and «7s Digital Book» are untouched.
 - **Whole pounds.** `woocommerce_price_num_decimals` 0 (was 2, in the record).
 
+## The client's WhatsApp material (2026-12-01, `content-2026-12-01.php`)
+
+- «50 Rules & 500 Examples» (product 353, photo 352) in «كتب الإنجليزي», 499 before, **draft until the owner gives its price**.
+- 300Sentences (332) got the client's description (it had none).
+- Logo: the gold 7S mark cut out of the client's logo (`../content/7s-logo-mark.png`, attachment 354), width 44. Was the full logo plate (295) at 80.
+- WhatsApp number, Facebook and Instagram in Glowply's site settings (from `private/contact.json`, not committed); Social Icons element added to the 7S footer (345).
+- Old values: `glowply_7s_import['content_2026_12_01']`. The run stopped at its footer check (it compared Arabic against escaped JSON, now fixed); a one-off finished the footer and wrote the record, with the settings' old values rebuilt from what was read before the run.
+
 ## Checked after switch-on
 
 Logged out at 1440, 390 and 320 (home, shop, a category, a product; shots in `shots/`, not committed): the same design as the library, nothing cut off, both category links answer 200.
