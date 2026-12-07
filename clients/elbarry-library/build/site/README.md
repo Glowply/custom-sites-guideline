@@ -81,15 +81,9 @@ footer and home trees before), and `glowply_elbarry_globals_before`.
   from before seeding is `~/backups/elbarry-library-preseed-20261207-151239`.
 - Removing any of this is for the owner to decide.
 
-## The store import, from here
+## The store import
 
-The 7S route (`../../../7s-digital-book/import/README.md`) now applies as written, with
-`--url=https://glowplylibrary.com/elbarry-library/` and this site's ids:
-
-- blocks 12, 13, 14;
-- header 15, footer 16;
-- templates 33, 36;
-- home page 17;
-- the hero drawing, media 9.
-
-Library URLs get rewritten to the store's. The books, categories and logo stay on the library.
+Done staged on 2026-12-07 from this site's ids: `../../import/README.md`. The books, categories and logo
+stayed on the library (the store has its own), and so did the hero drawing (media 9): the store's media
+couldn't be touched, so its URL still points here. **Don't delete media 9 or this site** while the store
+uses the design.

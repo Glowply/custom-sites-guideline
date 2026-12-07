@@ -38,10 +38,20 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
 - **What has to be remapped:** links to the library subsite, uploaded photos (import them first and
   map every size URL and the media id), and Global Block ids (`"global_block":<id>` in a loop).
   The store's logo element reads Glowply's site settings, so the merchant's own logo stays.
-- **What is safe to stage and what isn't:** new posts with conditions `disabled: true`, a draft home
-  page, extra Variables and class selectors change nothing visitors see (check the store's own design
-  doesn't use the same names). Global settings, `glowply_template_colors` (it switches the Glowply
+- **What is safe to stage and what isn't:** new posts with conditions `disabled: true` and a draft home
+  page change nothing visitors see. Global settings, `glowply_template_colors` (it switches the Glowply
   storefront stylesheet on) and `glowply_store_scheme_css` are site-wide: they belong to switch-on.
+- **Extra Variables and class selectors don't look different, but every page loads them** (El Barry,
+  2026-12-07, `clients/elbarry-library/import/`). Breakdance added the Variables' Google fonts to the
+  store's font request and a new `variables.css`, and the classes doubled `selectors.css` (25.8 →
+  49.8 KB). When the store's settings must not change, add them at switch-on.
+- **Proving "no setting changed":** take an md5 of every option (transients aside) before and after and
+  diff the names (`clients/elbarry-library/import/counts.php`). Keep the import's record in a file
+  under `~`, not in an option, so the diff stays empty. Compare the live pages too, logged out, with
+  nonces masked. WooCommerce's related products shuffle on every load, so they always differ.
+- **A library image can stay on the library.** Breakdance builds an Image element's `<img>` from the
+  URL, sizes and srcset saved in the page, not from the media library. When the store's media may not
+  be touched, keep the library URL (and don't remove it from the library).
 - **Store Setup follows `glowply_onboarding_template`.** Its colour snapshot and the dashboard's
   "current template" card are keyed by that record's library URL, so point it at the design that is
   actually on.

@@ -2,7 +2,7 @@
 
 Intake on 2026-12-07 from the session prompt, the client's store as it stands, and the logo and book photos the owner supplied. Nothing here came from talking to the client yet. Anything marked **assumed** is our choice and needs the client's OK.
 
-**Status:** live on its own library site https://glowplylibrary.com/elbarry-library/ (2026-12-07), with the store's books and categories (build/site/README.md). Import into the store not done: no access was given (build/README.md)
+**Status:** live on its own library site https://glowplylibrary.com/elbarry-library/ (2026-12-07), with the store's books and categories (build/site/README.md). On the client's store: imported staged (switched off, home page a draft) on 2026-12-07, with no product, order, media or setting changed; switching on waits for the owner (import/README.md)
 **Store:** https://elbarry-library.myglowply.com/ · domain at launch: not given (**assumed**: stays on the Glowply subdomain for now)
 **Deadline:** none given
 **Slug and template id:** `elbarry-library` (**assumed**: the prompt left the template id blank)

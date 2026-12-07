@@ -9,7 +9,7 @@ glowplylibrary.com, and where the import stands.
 - **First built on:** the library's main site (blog 1). It held no other design or seeds (checked
   2026-12-07, before seeding). Nothing that was already there was edited, switched off or deleted, and
   no site setting was changed. That first build's page (361) is now a draft.
-- **Not yet on the client's store:** see "Import" below.
+- **On the client's store: staged, not switched on** (2026-12-07). See `../import/README.md`.
 
 ## The first build, on the main site
 
@@ -72,40 +72,15 @@ node, the same abilities the MCP tools call.
 - Not checked: the cart drawer and search overlay opened, English at `/en/`, and the shop, product,
   cart and checkout pages (this template ships only the home page, header and footer).
 
-## Import into the client's store: not done
+## Import into the client's store: staged
 
-The prompt gave no way into the client's store. Its Import line, «how a library template gets into a
-store, and who can run it», was left blank, and there was no SSH or login. So the import stopped
-there: "can't get in". Nothing was written to the store.
+The prompt first gave no way into the store, so the import stopped there. SSH came on 2026-12-07. The
+import is now staged on the store, switched off, with the counts before and after:
+`../import/README.md`.
 
-What the store holds today, read from its public API without logging in (2026-12-07):
+What the store held before, read from its public API without logging in (2026-12-07): 4 products,
+2 categories (أدب مترجم, علم نفس; neither has an image), 7 public media files; orders couldn't be read
+without logging in. The SSH counts agree and add 0 orders.
 
-| | Count |
-|---|---|
-| Products (published) | 4 |
-| Product categories | 2: أدب مترجم (3 books), علم نفس (1 book). Neither has an image |
-| Media files (public media list) | 7 |
-| Orders | can't be read without logging in (the API answers 401) |
-
-The store's home page today, logged out: `shots/store-now-1440.png`, `-390.png`, `-320.png` (the
-imported «سوق» template, unchanged; not committed).
-
-Once there is a way in, the 7S route (`../../7s-digital-book/import/README.md`) applies, with two
-differences:
-
-- Export from site 154 with `--url=https://glowplylibrary.com/elbarry-library/`, using its ids
-  (`site/README.md`, "The store import, from here").
-- The two templates there (shop/category and book page) go across as well, switched off like the
-  header and footer.
-
-The steps:
-
-1. Back up the store.
-2. Count products, orders and media.
-3. Import staged: the header, footer and two templates switched off, the home page as a draft, the
-   Global Blocks, the hero image (remap id 9 and its URLs), and the selectors and Variables. Visitors
-   see no change. The books, categories and logo stay on the library: the store has its own.
-4. Count again.
-
-Switching on comes after that, with the owner's OK, because it changes what visitors see. The store
-uses `souq-*` classes, which don't clash with `glowplylib-*`.
+The store's home page as it was, logged out: `shots/store-now-1440.png`, `-390.png`, `-320.png` (the
+imported «سوق» template; not committed). It still looks like that: switching on waits for the owner.
