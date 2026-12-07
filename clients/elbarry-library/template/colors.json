@@ -1,0 +1,36 @@
+{
+  "format": "glowply-template-colors/0.1",
+  "template": "elbarry-library",
+  "tone": "light",
+  "extras": {},
+  "palettes": [
+    {
+      "id": "original",
+      "name": { "ar": "أحمر وكريمي", "en": "Red and cream" },
+      "note": { "ar": "ألوان اللوجو: أحمر غامق وكريمي على أبيض", "en": "The logo's colours: deep red and cream on white" },
+      "inputs": { "brand": "#AE0F18", "button": "#AE0F18", "accent": "#AE0F18", "bg": "#FFFFFF" },
+      "pins": { "surface": "#F6EDD7" }
+    },
+    {
+      "id": "navy",
+      "name": { "ar": "كحلي", "en": "Navy" },
+      "note": { "ar": "كحلي غامق مع بيج فاتح", "en": "Deep navy with light beige" },
+      "inputs": { "brand": "#1D2B4C", "button": "#1D2B4C", "accent": "#1D2B4C", "bg": "#FFFFFF" },
+      "pins": { "surface": "#F3EEE4" }
+    },
+    {
+      "id": "green",
+      "name": { "ar": "أخضر غامق", "en": "Deep green" },
+      "note": { "ar": "أخضر غامق مع كريمي", "en": "Deep green with cream" },
+      "inputs": { "brand": "#1F4D3A", "button": "#1F4D3A", "accent": "#1F4D3A", "bg": "#FFFFFF" },
+      "pins": { "surface": "#F2EFE3" }
+    },
+    {
+      "id": "coffee",
+      "name": { "ar": "بني", "en": "Coffee" },
+      "note": { "ar": "بني دافي مع بيج", "en": "Warm brown with beige" },
+      "inputs": { "brand": "#5A3522", "button": "#5A3522", "accent": "#5A3522", "bg": "#FFFFFF" },
+      "pins": { "surface": "#F5EDE2" }
+    }
+  ]
+}

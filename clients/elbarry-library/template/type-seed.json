@@ -1,0 +1,304 @@
+{
+  "format": "glowply-template-type-seed/0.1",
+  "coreVersion": "0.1.0-draft",
+  "file": {
+    "format": "glowply-template-type/0.1",
+    "template": "elbarry-library",
+    "fonts": {
+      "heading": "gfont-cairo",
+      "body": "gfont-tajawal"
+    },
+    "weights": {
+      "heading": 700,
+      "bodyStrong": 700
+    },
+    "leading": {
+      "body": 1.8,
+      "ui": 1.45,
+      "heading": 1.5
+    },
+    "scale": {
+      "base": 16,
+      "ratio": {
+        "desktop": 1.25,
+        "tablet": 1.2,
+        "phone": 1.18
+      }
+    }
+  },
+  "variables": {
+    "store-font-heading": {
+      "type": "font_family",
+      "value": "gfont-cairo"
+    },
+    "store-font-body": {
+      "type": "font_family",
+      "value": "gfont-tajawal"
+    },
+    "store-font-heading-scale": {
+      "type": "number",
+      "value": 0.929
+    },
+    "store-font-body-scale": {
+      "type": "number",
+      "value": 1
+    },
+    "store-font-heading-weight": {
+      "type": "number",
+      "value": 700
+    },
+    "store-font-body-strong": {
+      "type": "number",
+      "value": 700
+    },
+    "store-leading-body": {
+      "type": "unit",
+      "value": {
+        "number": "1.8",
+        "unit": "custom",
+        "style": "1.8"
+      }
+    },
+    "store-leading-ui": {
+      "type": "unit",
+      "value": {
+        "number": "1.45",
+        "unit": "custom",
+        "style": "1.45"
+      }
+    },
+    "store-leading-heading": {
+      "type": "unit",
+      "value": {
+        "number": "1.5",
+        "unit": "custom",
+        "style": "1.5"
+      }
+    },
+    "store-text-sm": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * 0.875 * var(--store-font-body-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * 0.875 * var(--store-font-body-scale))"
+      }
+    },
+    "store-text-base": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * var(--store-font-body-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * var(--store-font-body-scale))"
+      }
+    },
+    "store-text-lg": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * 1.125 * var(--store-font-body-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * 1.125 * var(--store-font-body-scale))"
+      }
+    },
+    "store-text-xl": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * 1.375 * var(--store-font-body-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * 1.375 * var(--store-font-body-scale))"
+      }
+    },
+    "store-text-field": {
+      "type": "unit",
+      "value": {
+        "number": "max(16px, var(--store-text-base))",
+        "unit": "custom",
+        "style": "max(16px, var(--store-text-base))"
+      }
+    },
+    "store-title-sm": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))"
+      }
+    },
+    "store-title-md": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))"
+      }
+    },
+    "store-title-lg": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))"
+      }
+    },
+    "store-title-xl": {
+      "type": "unit",
+      "value": {
+        "number": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))",
+        "unit": "custom",
+        "style": "calc(var(--bde-base-font-size) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--bde-font-size-ratio) * var(--store-font-heading-scale))"
+      }
+    }
+  },
+  "globalSettings": {
+    "typography.heading_font": "{var-store-font-heading}",
+    "typography.body_font": "{var-store-font-body}",
+    "typography.advanced.body.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-text-base}",
+        "unit": "custom",
+        "style": "{var-store-text-base}"
+      }
+    },
+    "typography.advanced.body.typography.custom.customTypography.lineHeight": {
+      "breakpoint_base": {
+        "number": "{var-store-leading-body}",
+        "unit": "custom",
+        "style": "{var-store-leading-body}"
+      }
+    },
+    "typography.advanced.headings.all_headings.typography.custom.customTypography.fontWeight": {
+      "breakpoint_base": "{var-store-font-heading-weight}"
+    },
+    "typography.advanced.headings.all_headings.typography.custom.customTypography.lineHeight": {
+      "breakpoint_base": {
+        "number": "{var-store-leading-heading}",
+        "unit": "custom",
+        "style": "{var-store-leading-heading}"
+      }
+    },
+    "typography.advanced.headings.h1.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-title-lg}",
+        "unit": "custom",
+        "style": "{var-store-title-lg}"
+      }
+    },
+    "typography.advanced.headings.h2.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-title-md}",
+        "unit": "custom",
+        "style": "{var-store-title-md}"
+      }
+    },
+    "typography.advanced.headings.h3.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-title-sm}",
+        "unit": "custom",
+        "style": "{var-store-title-sm}"
+      }
+    },
+    "typography.advanced.headings.h4.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-title-sm}",
+        "unit": "custom",
+        "style": "{var-store-title-sm}"
+      }
+    },
+    "typography.advanced.headings.h5.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-title-sm}",
+        "unit": "custom",
+        "style": "{var-store-title-sm}"
+      }
+    },
+    "typography.advanced.headings.h6.typography.custom.customTypography.fontSize": {
+      "breakpoint_base": {
+        "number": "{var-store-title-sm}",
+        "unit": "custom",
+        "style": "{var-store-title-sm}"
+      }
+    },
+    "buttons.primary.typography.typography.custom.customTypography.fontWeight": {
+      "breakpoint_base": "{var-store-font-body-strong}"
+    },
+    "buttons.primary.typography.typography.custom.customTypography.lineHeight": {
+      "breakpoint_base": {
+        "number": "{var-store-leading-ui}",
+        "unit": "custom",
+        "style": "{var-store-leading-ui}"
+      }
+    },
+    "buttons.secondary.typography.typography.custom.customTypography.fontWeight": {
+      "breakpoint_base": "{var-store-font-body-strong}"
+    },
+    "buttons.secondary.typography.typography.custom.customTypography.lineHeight": {
+      "breakpoint_base": {
+        "number": "{var-store-leading-ui}",
+        "unit": "custom",
+        "style": "{var-store-leading-ui}"
+      }
+    },
+    "woocommerce.typography.sizes.small.font": "{var-store-font-body}",
+    "woocommerce.typography.sizes.small.size": {
+      "breakpoint_base": {
+        "number": "{var-store-text-sm}",
+        "unit": "custom",
+        "style": "{var-store-text-sm}"
+      }
+    },
+    "woocommerce.typography.sizes.standard.font": "{var-store-font-body}",
+    "woocommerce.typography.sizes.standard.size": {
+      "breakpoint_base": {
+        "number": "{var-store-text-base}",
+        "unit": "custom",
+        "style": "{var-store-text-base}"
+      }
+    },
+    "woocommerce.typography.sizes.medium.font": "{var-store-font-body}",
+    "woocommerce.typography.sizes.medium.size": {
+      "breakpoint_base": {
+        "number": "{var-store-text-base}",
+        "unit": "custom",
+        "style": "{var-store-text-base}"
+      }
+    },
+    "woocommerce.typography.sizes.large.font": "{var-store-font-body}",
+    "woocommerce.typography.sizes.large.size": {
+      "breakpoint_base": {
+        "number": "{var-store-text-lg}",
+        "unit": "custom",
+        "style": "{var-store-text-lg}"
+      }
+    },
+    "woocommerce.typography.sizes.extra_large.font": "{var-store-font-heading}",
+    "woocommerce.typography.sizes.extra_large.size": {
+      "breakpoint_base": {
+        "number": "{var-store-title-md}",
+        "unit": "custom",
+        "style": "{var-store-title-md}"
+      }
+    },
+    "woocommerce.typography.weights.normal": "400",
+    "woocommerce.typography.weights.medium": "{var-store-font-body-strong}",
+    "woocommerce.typography.weights.heavy": "{var-store-font-body-strong}",
+    "woocommerce.other.sale_badge.font_size": {
+      "breakpoint_base": {
+        "number": "{var-store-text-sm}",
+        "unit": "custom",
+        "style": "{var-store-text-sm}"
+      }
+    },
+    "woocommerce.other.sale_badge.font_weight": "{var-store-font-body-strong}",
+    "typography.base_size": {
+      "breakpoint_base": {
+        "number": 16,
+        "unit": "px",
+        "style": "16px"
+      }
+    },
+    "typography.ratio": {
+      "breakpoint_base": 1.25,
+      "breakpoint_tablet_portrait": 1.2,
+      "breakpoint_phone_landscape": 1.18
+    }
+  }
+}

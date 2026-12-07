@@ -67,6 +67,14 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
 - **Mini cart:** sidebar style with `sidebar_position: "right"`, full screen from `breakpoint_phone_landscape`, subtotal hidden.
 - **Scripts:** a site-wide script goes in an `EssentialElements\FJavaScriptCode` element in the footer template (`content.content.javascript_code`).
 - **Prices show "EGP", not «ج.م».** No Glowply setting changes this yet (template-guideline's BASE-KIT decision 21 isn't shipped). Set `woocommerce_price_num_decimals` to 0 for whole pounds.
+- **Payment methods at intake, without logging in:** GET `/wp-json/wc/store/v1/cart` on the store and read `payment_methods` (for example `["cod"]`). It shows what's switched on, not what the client promises, so it's still not a claim for the page.
+- **A mockup of the native product card** needs three of the library's stylesheets, linked rather than copied:
+  - Breakdance's `woocommerce/css/breakdance-woocommerce.css`;
+  - the builder patch's `storefront-style/assets/storefront.css`;
+  - a library template's compiled `uploads/sites/<id>/breakdance/css/global-settings.css`.
+
+  The third maps `--bde-brand-primary-color`, the fonts and the links to the `--store-*` tokens. Without it, the card's button and prices render bare. Example: `clients/elbarry-library/mockups/build/build-mockup.mjs`.
+- **An `<img>` with width and height attributes ignores `aspect-ratio`** unless the CSS also sets `height: auto`.
 
 ## Speed
 

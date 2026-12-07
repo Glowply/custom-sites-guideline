@@ -1,0 +1,572 @@
+<!--
+  مكتبة البري: home page, the template's part only (markup + its own CSS), as html-to-page would get it.
+  Follows the "Glowply template rules" at the end of the library's get-instructions:
+  - colours, fonts and sizes only from Glowply's tokens; logical sides only; breakpoints copied from get-breakpoints;
+  - no CSS for WooCommerce internals: the product card is the native card (bd-woo="products"), drawn by
+    breakdance-woocommerce.css + Glowply's storefront.css, which build-mockup.mjs adds as the platform part;
+  - header layout A: logo at inline-start, categories in the middle, search (modal) and cart at inline-end.
+  Markers in the build: SiteLogo (edit-post), bd-woo="search", bd-woo="mini-cart", bd-woo="products",
+  terms loops for the category nav and tiles. Marked below with data-build="…".
+  Lint: node check-type.mjs --lint home-sections.html
+-->
+<style>
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+/* Header, layout A */
+.hdr-top {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 84px;
+}
+.hdr-logo {
+  flex: none;
+}
+.hdr-nav {
+  flex: 1;
+  min-width: 0;
+}
+.hdr-nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+.hdr-nav-link {
+  display: block;
+  padding: 10px 16px;
+  border-radius: var(--store-radius);
+  color: var(--store-text);
+  text-decoration: none;
+  font-size: var(--store-text-lg);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+.hdr-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.hdr-burger {
+  display: none;
+}
+
+/* Hero */
+.hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding-block: 56px;
+}
+.hero-eyebrow {
+  margin-block: 0 12px;
+  color: var(--store-brand-text);
+  font-size: var(--store-text-base);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+.hero-title {
+  margin-block: 0 16px;
+  text-wrap: balance;
+  font-size: var(--store-title-xl);
+  font-weight: var(--store-font-heading-weight);
+  line-height: var(--store-leading-heading);
+}
+.hero-lead {
+  max-width: 34em;
+  margin-block: 0 32px;
+  font-size: var(--store-text-lg);
+  line-height: var(--store-leading-body);
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: var(--store-radius);
+  background: var(--store-button);
+  color: var(--store-on-button);
+  text-decoration: none;
+  font-size: var(--store-text-lg);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+.hero-media {
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+}
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 220px 220px var(--store-radius) var(--store-radius);
+}
+
+/* Sections and their titles */
+.sec {
+  padding-block: var(--store-section-space) 0;
+}
+.sec-last {
+  padding-block: var(--store-section-space);
+}
+.sec-head {
+  margin-block-end: 32px;
+  text-align: center;
+}
+.sec-title {
+  display: inline-block;
+  margin-block: 0;
+  padding: 2px 32px;
+  border: 1px solid var(--store-button);
+  border-radius: var(--store-radius);
+  color: var(--store-brand-text);
+  font-size: var(--store-title-lg);
+  font-weight: var(--store-font-heading-weight);
+  line-height: var(--store-leading-heading);
+}
+
+/* Newest books: a brand panel beside the row */
+.new-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr);
+  gap: 20px;
+}
+.new-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 36px;
+  border-radius: var(--store-radius);
+}
+.new-panel-icon {
+  width: 48px;
+  height: 48px;
+  margin-block-end: 20px;
+  color: var(--store-brand-text);
+}
+.new-panel-title {
+  margin-block: 0 12px;
+  font-size: var(--store-title-lg);
+  font-weight: var(--store-font-heading-weight);
+  line-height: var(--store-leading-heading);
+}
+.new-panel-text {
+  margin-block: 0 28px;
+  font-size: var(--store-text-base);
+  line-height: var(--store-leading-body);
+}
+.new-panel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--store-radius);
+  background: var(--store-button);
+  color: var(--store-on-button);
+  text-decoration: none;
+  font-size: var(--store-text-base);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+
+/* Category tiles (a terms loop: name and link) */
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.cat-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 180px;
+  padding: 32px 40px;
+  border-radius: var(--store-radius);
+  background: var(--store-surface);
+  color: var(--store-text);
+  text-decoration: none;
+}
+.cat-name {
+  margin-block: 0 10px;
+  color: var(--store-brand-text);
+  font-size: var(--store-title-lg);
+  font-weight: var(--store-font-heading-weight);
+  line-height: var(--store-leading-heading);
+}
+.cat-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--store-text-base);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+.cat-icon {
+  width: 88px;
+  height: 88px;
+  color: var(--store-brand-text);
+}
+
+/* Browse by price */
+.price-box {
+  padding: 0 24px 24px;
+  border: 1px solid var(--store-border);
+  border-radius: var(--store-radius);
+}
+.price-legend {
+  display: table;
+  margin-block: -16px 20px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  background: var(--store-bg);
+  color: var(--store-brand-text);
+  font-size: var(--store-title-sm);
+  font-weight: var(--store-font-heading-weight);
+  line-height: var(--store-leading-heading);
+}
+.price-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.price-link {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid var(--store-border-strong);
+  border-radius: var(--store-radius);
+  color: var(--store-text);
+  text-align: center;
+  text-decoration: none;
+  font-size: var(--store-text-base);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+
+/* Footer */
+.ftr-in {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  padding-block: 56px 40px;
+}
+.ftr-logo {
+  margin-block-end: 16px;
+}
+.ftr-about {
+  max-width: 28em;
+  margin: 0;
+  font-size: var(--store-text-base);
+  line-height: var(--store-leading-body);
+}
+.ftr-title {
+  margin-block: 0 14px;
+  color: var(--store-brand-text);
+  font-size: var(--store-title-sm);
+  font-weight: var(--store-font-heading-weight);
+  line-height: var(--store-leading-heading);
+}
+.ftr-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ftr-link {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--store-text);
+  text-decoration: none;
+  font-size: var(--store-text-base);
+  line-height: var(--store-leading-ui);
+}
+.ftr-bottom {
+  padding-block: 16px;
+  border-block-start: 1px solid var(--store-border);
+}
+.ftr-copy {
+  margin: 0;
+  color: var(--store-text-muted);
+  text-align: center;
+  font-size: var(--store-text-sm);
+  line-height: var(--store-leading-ui);
+}
+
+@media (max-width: 1023px) {
+  .hdr-top {
+    gap: 16px;
+  }
+  .hero-in {
+    gap: 32px;
+  }
+  .new-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .new-panel {
+    padding: 28px 28px;
+  }
+  .cat-tile {
+    padding: 28px 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+  .hdr-top {
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 68px;
+  }
+  .hdr-nav {
+    display: none;
+  }
+  .hdr-burger {
+    display: flex;
+  }
+  .hdr-actions {
+    gap: 0;
+  }
+  .hero-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 32px;
+  }
+  .hero-media {
+    justify-self: stretch;
+    max-width: none;
+  }
+  .hero-img {
+    aspect-ratio: 4 / 3;
+    border-radius: 200px 200px var(--store-radius) var(--store-radius);
+  }
+  .hero-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sec-head {
+    margin-block-end: 24px;
+  }
+  .new-panel {
+    padding: 24px 20px;
+  }
+  .new-panel-icon {
+    width: 36px;
+    height: 36px;
+    margin-block-end: 12px;
+  }
+  .cats-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .cat-tile {
+    min-height: 120px;
+    padding: 20px 20px;
+  }
+  .cat-icon {
+    width: 56px;
+    height: 56px;
+  }
+  .price-box {
+    padding: 0 12px 12px;
+  }
+  .price-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .price-link {
+    padding: 12px 8px;
+  }
+  .ftr-in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 16px;
+    padding-block: 40px 28px;
+  }
+  .ftr-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 479px) {
+  .wrap {
+    padding-inline: 12px;
+  }
+  .price-link {
+    padding: 10px 4px;
+  }
+}
+</style>
+
+<header class="hdr store-scheme-default">
+  <div class="wrap hdr-top">
+    <a class="hdr-logo" href="/" data-build="GlowplyElements\SiteLogo"><img class="site-logo" src="../content/photos/logo-elbarry.png" width="64" height="64" alt="مكتبة البري"></a>
+    <nav class="hdr-nav" aria-label="الأقسام">
+      <ul class="hdr-nav-list" data-build="terms loop (product_cat, menu_order) + كل الكتب">
+        <li><a class="hdr-nav-link" href="/shop/">كل الكتب</a></li>
+        <li><a class="hdr-nav-link" href="/product-category/أدب-مترجم/">أدب مترجم</a></li>
+        <li><a class="hdr-nav-link" href="/product-category/علم-نفس/">علم نفس</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-actions">
+      <button class="marker-btn" type="button" aria-label="بحث" data-build="bd-woo=search (modal)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <a class="marker-btn" href="/cart/" aria-label="السلة" data-build="bd-woo=mini-cart (count hidden when empty)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </a>
+      <button class="marker-btn hdr-burger" type="button" aria-label="القائمة" data-build="menu burger (phones)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero store-scheme-inverse">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="hero-eyebrow">مكتبة البري</p>
+        <h1 class="hero-title">كتابك الجاي مستنيك هنا</h1>
+        <p class="hero-lead">روايات مترجمة وكتب علم نفس، اختار كتابك الجاي من مكتبة البري.</p>
+        <a class="hero-btn" href="/shop/">تصفّح كل الكتب
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        </a>
+      </div>
+      <div class="hero-media">
+        <img class="hero-img" src="../content/photos/hero-books-tea.jpg" width="1280" height="853" fetchpriority="high" alt="كتب متكوّمة جنب فنجان شاي وكتاب مفتوح على ترابيزة فاتحة">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec store-scheme-default">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title">أحدث الإصدارات</h2></div>
+      <div class="new-grid">
+        <div class="new-panel store-scheme-inverse">
+          <svg class="new-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          <h3 class="new-panel-title">وصل حديثًا</h3>
+          <p class="new-panel-text">آخر الكتب اللي نزلت على المكتبة، من الروايات المترجمة لكتب علم النفس.</p>
+          <a class="new-panel-btn" href="/shop/">كل الكتب
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </a>
+        </div>
+        <!-- bd-woo="products": newest, 4, 4 per row (2 on phones). The native card, as the store prints it today. -->
+        <div class="bde-wooproductslist bde-wooproductslist-new breakdance-woocommerce" data-build="bd-woo=products (newest, limit 4)"><div class="woocommerce"><ul class="products">
+          <li class="product type-product status-publish first instock has-post-thumbnail sale purchasable product-type-simple">
+            <a href="/product/كل-أزرق-السماء/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><div class="bde-woo-product-image"><span class="onsale">تخفيض!</span><img width="300" height="450" src="../content/photos/book-kol-azraq-elsamaa.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="كل أزرق السماء" loading="lazy"></div><h2 class="woocommerce-loop-product__title">كل أزرق السماء</h2>
+            <span class="price"><del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>175,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></del> <ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>150,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></ins></span></a>
+            <div class="bde-woo-product-footer"><a href="?add-to-cart=321" data-quantity="1" class="button product_type_simple add_to_cart_button ajax_add_to_cart" rel="nofollow" role="button">إضافة إلى السلة</a></div>
+          </li>
+          <li class="product type-product status-publish instock has-post-thumbnail sale purchasable product-type-simple">
+            <a href="/product/أونستو/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><div class="bde-woo-product-image"><span class="onsale">تخفيض!</span><img width="300" height="445" src="../content/photos/book-onesto.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="أونستو" loading="lazy"></div><h2 class="woocommerce-loop-product__title">أونستو</h2>
+            <span class="price"><del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>150,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></del> <ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>130,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></ins></span></a>
+            <div class="bde-woo-product-footer"><a href="?add-to-cart=318" data-quantity="1" class="button product_type_simple add_to_cart_button ajax_add_to_cart" rel="nofollow" role="button">إضافة إلى السلة</a></div>
+          </li>
+          <li class="product type-product status-publish instock has-post-thumbnail sale purchasable product-type-simple">
+            <a href="/product/كتاب-أبي-الذي-أكره/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><div class="bde-woo-product-image"><span class="onsale">تخفيض!</span><img width="300" height="419" src="../content/photos/book-abi-alladhi-akrah.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="كتاب أبي الذي أكره" loading="lazy"></div><h2 class="woocommerce-loop-product__title">كتاب أبي الذي أكره</h2>
+            <span class="price"><del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>120,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></del> <ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>100,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></ins></span></a>
+            <div class="bde-woo-product-footer"><a href="?add-to-cart=316" data-quantity="1" class="button product_type_simple add_to_cart_button ajax_add_to_cart" rel="nofollow" role="button">إضافة إلى السلة</a></div>
+          </li>
+          <li class="product type-product status-publish last instock has-post-thumbnail sale purchasable product-type-simple">
+            <a href="/product/هاتف-الوداعات-الأخيرة/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><div class="bde-woo-product-image"><span class="onsale">تخفيض!</span><img width="300" height="401" src="../content/photos/book-hatef-alwadaat.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="هاتف الوداعات الأخيرة" loading="lazy"></div><h2 class="woocommerce-loop-product__title">هاتف الوداعات الأخيرة</h2>
+            <span class="price"><del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>200,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></del> <ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>150,00&nbsp;<span class="woocommerce-Price-currencySymbol">EGP</span></bdi></span></ins></span></a>
+            <div class="bde-woo-product-footer"><a href="?add-to-cart=298" data-quantity="1" class="button product_type_simple add_to_cart_button ajax_add_to_cart" rel="nofollow" role="button">إضافة إلى السلة</a></div>
+          </li>
+        </ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec store-scheme-default">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title">تصفّح الأقسام</h2></div>
+      <div class="cats-grid" data-build="terms loop (product_cat, menu_order, no empty, no default, max 8): term_name, term_permalink">
+        <a class="cat-tile" href="/product-category/أدب-مترجم/">
+          <div>
+            <h3 class="cat-name">أدب مترجم</h3>
+            <p class="cat-more">تصفّح القسم
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </p>
+          </div>
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <a class="cat-tile" href="/product-category/علم-نفس/">
+          <div>
+            <h3 class="cat-name">علم نفس</h3>
+            <p class="cat-more">تصفّح القسم
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </p>
+          </div>
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-last store-scheme-default">
+    <div class="wrap">
+      <div class="price-box">
+        <h2 class="price-legend">تصفّح بالسعر</h2>
+        <ul class="price-links">
+          <li><a class="price-link" href="/shop/?max_price=100">كتب لحد 100 ج.م</a></li>
+          <li><a class="price-link" href="/shop/?max_price=150">كتب لحد 150 ج.م</a></li>
+          <li><a class="price-link" href="/shop/?max_price=200">كتب لحد 200 ج.م</a></li>
+          <li><a class="price-link" href="/shop/">كل الكتب</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr store-scheme-alt">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <div class="ftr-logo" data-build="GlowplyElements\SiteLogo"><img class="site-logo site-logo-lg" src="../content/photos/logo-elbarry.png" width="88" height="88" alt="مكتبة البري"></div>
+      <p class="ftr-about">مكتبة البري: روايات مترجمة وكتب علم نفس.</p>
+    </div>
+    <div>
+      <h2 class="ftr-title">تسوّق</h2>
+      <ul class="ftr-links" data-build="كل الكتب + terms loop">
+        <li><a class="ftr-link" href="/shop/">كل الكتب</a></li>
+        <li><a class="ftr-link" href="/product-category/أدب-مترجم/">أدب مترجم</a></li>
+        <li><a class="ftr-link" href="/product-category/علم-نفس/">علم نفس</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="ftr-title">حسابك</h2>
+      <ul class="ftr-links">
+        <li><a class="ftr-link" href="/cart/">السلة</a></li>
+        <li><a class="ftr-link" href="/my-account/">حسابي</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-bottom">
+    <div class="wrap"><p class="ftr-copy">© 2026 مكتبة البري</p></div>
+  </div>
+</footer>

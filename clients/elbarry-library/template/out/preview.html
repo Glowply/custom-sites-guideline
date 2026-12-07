@@ -1,0 +1,3437 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowply colours preview</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.6 "Segoe UI", Tahoma, system-ui, sans-serif; background: #ECECEC; color: #1A1A1A; }
+header.top { padding: 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0; }
+.palette { margin: 16px; padding: 16px; background: #FFFFFF; border-radius: 12px; }
+.inputs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.sw { display: flex; align-items: center; gap: 6px; font-size: 12px; direction: ltr; }
+.sw i { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #0002; display: inline-block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.sample { position: relative; border-radius: 10px; overflow: hidden; }
+.sample .inner { position: relative; padding: 16px; display: grid; gap: 8px; }
+.sample h3 { margin: 0; font-size: 20px; color: var(--store-text); }
+.sample p { margin: 0; }
+.eyebrow { color: var(--store-brand-text); font-size: 12px; font-weight: 700; }
+.muted { color: var(--store-text-muted); }
+.sample a { color: var(--store-link); text-decoration: underline; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+button.primary { background: var(--store-button); color: var(--store-on-button); border: 1px solid var(--store-button); }
+button.primary:hover { background: var(--store-button-hover); }
+button.outline { background: transparent; color: var(--store-text); border: 1px solid var(--store-border-strong); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--store-focus); outline-offset: 2px; }
+.card { background: var(--store-surface); border: 1px solid var(--store-border); border-radius: 8px; padding: 10px; display: grid; gap: 6px; box-shadow: 0 4px 16px var(--store-shadow); }
+.badge { justify-self: start; background: var(--store-accent); color: var(--store-on-accent); font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+.sale { color: var(--store-sale); }
+.stars { color: var(--store-rating); letter-spacing: 2px; }
+input { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--store-border-strong); background: var(--store-surface); color: var(--store-text); }
+input::placeholder { color: var(--store-text-muted); }
+.note { padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+.note.ok { background: var(--store-success-soft); color: var(--store-success); }
+.note.bad { background: var(--store-error-soft); color: var(--store-error); }
+.thread { height: 2px; width: 56px; background: var(--store-x-thread); }
+.chip { background: var(--store-x-chip); color: var(--store-text); padding: 2px 10px; border-radius: 99px; font-size: 13px; }
+.photo { position: absolute; inset: 0; background: linear-gradient(135deg, #FFFFFF, #E9DCC6 55%, #B9C6D3); }
+.scrim { position: absolute; inset: 0; background: var(--store-scrim); }
+table { border-collapse: collapse; font-size: 12px; margin-top: 12px; direction: ltr; }
+td, th { padding: 2px 8px; text-align: left; border-bottom: 1px solid #EEE; }
+.fail { color: #B00020; font-weight: 700; } .warn { color: #8A5A00; }
+.pal-elbarry-library-original {
+  --store-bg: #FFFFFF;
+  --store-text: #2C0406;
+  --store-surface: #F6EDD7;
+  --store-text-muted: #765C5D;
+  --store-border: #E6E1E1;
+  --store-border-strong: #968283;
+  --store-brand: #AE0F18;
+  --store-on-brand: #FFFFFF;
+  --store-brand-text: #AE0F18;
+  --store-button: #AE0F18;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #960D15;
+  --store-accent: #AE0F18;
+  --store-on-accent: #FFFFFF;
+  --store-link: #AE0F18;
+  --store-focus: #AE0F18;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --store-shadow: rgb(48 17 18 / 0.16);
+  --store-scrim: rgb(17 17 17 / 0.6);
+}
+.pal-elbarry-library-original {
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+}
+.pal-elbarry-library-original .store-scheme-default {
+  --store-bg: #FFFFFF;
+  --store-text: #2C0406;
+  --store-surface: #F6EDD7;
+  --store-text-muted: #765C5D;
+  --store-border: #E6E1E1;
+  --store-border-strong: #968283;
+  --store-brand-text: #AE0F18;
+  --store-button: #AE0F18;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #960D15;
+  --store-link: #AE0F18;
+  --store-focus: #AE0F18;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-original .store-scheme-alt {
+  --store-bg: #F6EDD7;
+  --store-text: #2C0406;
+  --store-surface: #FFFFFF;
+  --store-text-muted: #73564F;
+  --store-border: #DED1BE;
+  --store-border-strong: #91796F;
+  --store-brand-text: #AE0F18;
+  --store-button: #AE0F18;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #960D15;
+  --store-link: #AE0F18;
+  --store-focus: #AE0F18;
+  --store-success-soft: #DBDEC6;
+  --store-success: #186E49;
+  --store-warning-soft: #E9DBBD;
+  --store-warning: #865600;
+  --store-error-soft: #F1D9C6;
+  --store-error: #BA2626;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-original .store-scheme-inverse {
+  --store-bg: #AE0F18;
+  --store-text: #FFFFFF;
+  --store-surface: #B21B24;
+  --store-text-muted: #EDCACC;
+  --store-border: #B82C34;
+  --store-border-strong: #DE9BA0;
+  --store-brand-text: #EDCACC;
+  --store-button: #FFFFFF;
+  --store-on-button: #2C0406;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #9C1B1E;
+  --store-success: #C1D8CE;
+  --store-warning-soft: #A91815;
+  --store-warning: #DED1BA;
+  --store-error-soft: #B0121A;
+  --store-error: #F1C9C9;
+  --store-sale: #F1C9C9;
+  --store-rating: #CFA569;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-original .store-scheme-highlight {
+  --store-bg: #AE0F18;
+  --store-text: #FFFFFF;
+  --store-surface: #B21B24;
+  --store-text-muted: #EDCACC;
+  --store-border: #B82C34;
+  --store-border-strong: #DE9BA0;
+  --store-brand-text: #EDCACC;
+  --store-button: #FFFFFF;
+  --store-on-button: #2C0406;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #9C1B1E;
+  --store-success: #C1D8CE;
+  --store-warning-soft: #A91815;
+  --store-warning: #DED1BA;
+  --store-error-soft: #B0121A;
+  --store-error: #F1C9C9;
+  --store-sale: #F1C9C9;
+  --store-rating: #CFA569;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-original .store-scheme-media {
+  --store-bg: transparent;
+  --store-text: #FFFFFF;
+  --store-surface: transparent;
+  --store-text-muted: #F4F4F4;
+  --store-border: #818181;
+  --store-border-strong: #CACACA;
+  --store-brand-text: #FBF3F3;
+  --store-button: #FFFFFF;
+  --store-on-button: #2C0406;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #65706B;
+  --store-success: #F1F6F4;
+  --store-warning-soft: #736D63;
+  --store-warning: #F8F5F0;
+  --store-error-soft: #796969;
+  --store-error: #FCF2F2;
+  --store-sale: #FCF2F2;
+  --store-rating: #E1C7A1;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+
+.pal-elbarry-library-navy {
+  --store-bg: #FFFFFF;
+  --store-text: #070B13;
+  --store-surface: #F3EEE4;
+  --store-text-muted: #5E6066;
+  --store-border: #E1E2E3;
+  --store-border-strong: #838589;
+  --store-brand: #1D2B4C;
+  --store-on-brand: #FFFFFF;
+  --store-brand-text: #1D2B4C;
+  --store-button: #1D2B4C;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #152038;
+  --store-accent: #1D2B4C;
+  --store-on-accent: #FFFFFF;
+  --store-link: #1D2B4C;
+  --store-focus: #1D2B4C;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --store-shadow: rgb(19 22 29 / 0.16);
+  --store-scrim: rgb(17 17 17 / 0.6);
+}
+.pal-elbarry-library-navy {
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+}
+.pal-elbarry-library-navy .store-scheme-default {
+  --store-bg: #FFFFFF;
+  --store-text: #070B13;
+  --store-surface: #F3EEE4;
+  --store-text-muted: #5E6066;
+  --store-border: #E1E2E3;
+  --store-border-strong: #838589;
+  --store-brand-text: #1D2B4C;
+  --store-button: #1D2B4C;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #152038;
+  --store-link: #1D2B4C;
+  --store-focus: #1D2B4C;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-navy .store-scheme-alt {
+  --store-bg: #F3EEE4;
+  --store-text: #070B13;
+  --store-surface: #FFFFFF;
+  --store-text-muted: #5A5A5C;
+  --store-border: #D7D3CB;
+  --store-border-strong: #7D7D7C;
+  --store-brand-text: #1D2B4C;
+  --store-button: #1D2B4C;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #152038;
+  --store-link: #1D2B4C;
+  --store-focus: #1D2B4C;
+  --store-success-soft: #D9DFD2;
+  --store-success: #186F49;
+  --store-warning-soft: #E6DCC9;
+  --store-warning: #865600;
+  --store-error-soft: #EFDAD1;
+  --store-error: #BC2626;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-navy .store-scheme-inverse {
+  --store-bg: #1D2B4C;
+  --store-text: #D8DAE0;
+  --store-surface: #263453;
+  --store-text-muted: #979DAC;
+  --store-border: #33405E;
+  --store-border-strong: #7B8396;
+  --store-brand-text: #979DAD;
+  --store-button: #D8DAE0;
+  --store-on-button: #070B13;
+  --store-button-hover: #BABBC1;
+  --store-link: #D8DAE0;
+  --store-focus: #D8DAE0;
+  --store-success-soft: #1C334C;
+  --store-success: #72A891;
+  --store-warning-soft: #2A3043;
+  --store-warning: #B69A66;
+  --store-error-soft: #2E2B48;
+  --store-error: #DF8484;
+  --store-sale: #DF8484;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-navy .store-scheme-highlight {
+  --store-bg: #1D2B4C;
+  --store-text: #D8DAE0;
+  --store-surface: #263453;
+  --store-text-muted: #979DAC;
+  --store-border: #33405E;
+  --store-border-strong: #7B8396;
+  --store-brand-text: #979DAD;
+  --store-button: #D8DAE0;
+  --store-on-button: #070B13;
+  --store-button-hover: #BABBC1;
+  --store-link: #D8DAE0;
+  --store-focus: #D8DAE0;
+  --store-success-soft: #1C334C;
+  --store-success: #72A891;
+  --store-warning-soft: #2A3043;
+  --store-warning: #B69A66;
+  --store-error-soft: #2E2B48;
+  --store-error: #DF8484;
+  --store-sale: #DF8484;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-navy .store-scheme-media {
+  --store-bg: transparent;
+  --store-text: #FFFFFF;
+  --store-surface: transparent;
+  --store-text-muted: #F4F4F4;
+  --store-border: #818181;
+  --store-border-strong: #CACACA;
+  --store-brand-text: #F4F4F6;
+  --store-button: #FFFFFF;
+  --store-on-button: #070B13;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #65706B;
+  --store-success: #F1F6F4;
+  --store-warning-soft: #736D63;
+  --store-warning: #F8F5F0;
+  --store-error-soft: #796969;
+  --store-error: #FCF2F2;
+  --store-sale: #FCF2F2;
+  --store-rating: #E1C7A1;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+
+.pal-elbarry-library-green {
+  --store-bg: #FFFFFF;
+  --store-text: #08130F;
+  --store-surface: #F2EFE3;
+  --store-text-muted: #5E6663;
+  --store-border: #E1E3E2;
+  --store-border-strong: #848987;
+  --store-brand: #1F4D3A;
+  --store-on-brand: #FFFFFF;
+  --store-brand-text: #1F4D3A;
+  --store-button: #1F4D3A;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #1B4232;
+  --store-accent: #1F4D3A;
+  --store-on-accent: #FFFFFF;
+  --store-link: #1F4D3A;
+  --store-focus: #1F4D3A;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --store-shadow: rgb(20 29 25 / 0.16);
+  --store-scrim: rgb(17 17 17 / 0.6);
+}
+.pal-elbarry-library-green {
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+}
+.pal-elbarry-library-green .store-scheme-default {
+  --store-bg: #FFFFFF;
+  --store-text: #08130F;
+  --store-surface: #F2EFE3;
+  --store-text-muted: #5E6663;
+  --store-border: #E1E3E2;
+  --store-border-strong: #848987;
+  --store-brand-text: #1F4D3A;
+  --store-button: #1F4D3A;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #1B4232;
+  --store-link: #1F4D3A;
+  --store-focus: #1F4D3A;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-green .store-scheme-alt {
+  --store-bg: #F2EFE3;
+  --store-text: #08130F;
+  --store-surface: #FFFFFF;
+  --store-text-muted: #5A6059;
+  --store-border: #D6D5CA;
+  --store-border-strong: #7D8179;
+  --store-brand-text: #1F4D3A;
+  --store-button: #1F4D3A;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #1B4232;
+  --store-link: #1F4D3A;
+  --store-focus: #1F4D3A;
+  --store-success-soft: #D8E0D1;
+  --store-success: #186F49;
+  --store-warning-soft: #E5DDC8;
+  --store-warning: #865600;
+  --store-error-soft: #EEDBD0;
+  --store-error: #BC2626;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-green .store-scheme-inverse {
+  --store-bg: #1F4D3A;
+  --store-text: #FFFFFF;
+  --store-surface: #2A5644;
+  --store-text-muted: #B2C2BB;
+  --store-border: #3A6252;
+  --store-border-strong: #8FA69D;
+  --store-brand-text: #B3C2BC;
+  --store-button: #FFFFFF;
+  --store-on-button: #08130F;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #1E513C;
+  --store-success: #A3C6B7;
+  --store-warning-soft: #2B4E33;
+  --store-warning: #D0BD9C;
+  --store-error-soft: #304938;
+  --store-error: #EAB2B2;
+  --store-sale: #EAB2B2;
+  --store-rating: #C5924A;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-green .store-scheme-highlight {
+  --store-bg: #1F4D3A;
+  --store-text: #FFFFFF;
+  --store-surface: #2A5644;
+  --store-text-muted: #B2C2BB;
+  --store-border: #3A6252;
+  --store-border-strong: #8FA69D;
+  --store-brand-text: #B3C2BC;
+  --store-button: #FFFFFF;
+  --store-on-button: #08130F;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #1E513C;
+  --store-success: #A3C6B7;
+  --store-warning-soft: #2B4E33;
+  --store-warning: #D0BD9C;
+  --store-error-soft: #304938;
+  --store-error: #EAB2B2;
+  --store-sale: #EAB2B2;
+  --store-rating: #C5924A;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-green .store-scheme-media {
+  --store-bg: transparent;
+  --store-text: #FFFFFF;
+  --store-surface: transparent;
+  --store-text-muted: #F4F4F4;
+  --store-border: #818181;
+  --store-border-strong: #CACACA;
+  --store-brand-text: #F4F6F5;
+  --store-button: #FFFFFF;
+  --store-on-button: #08130F;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #65706B;
+  --store-success: #F1F6F4;
+  --store-warning-soft: #736D63;
+  --store-warning: #F8F5F0;
+  --store-error-soft: #796969;
+  --store-error: #FCF2F2;
+  --store-sale: #FCF2F2;
+  --store-rating: #E1C7A1;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+
+.pal-elbarry-library-coffee {
+  --store-bg: #FFFFFF;
+  --store-text: #170D09;
+  --store-surface: #F5EDE2;
+  --store-text-muted: #68625F;
+  --store-border: #E3E2E1;
+  --store-border-strong: #8B8684;
+  --store-brand: #5A3522;
+  --store-on-brand: #FFFFFF;
+  --store-brand-text: #5A3522;
+  --store-button: #5A3522;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #4B2C1C;
+  --store-accent: #5A3522;
+  --store-on-accent: #FFFFFF;
+  --store-link: #5A3522;
+  --store-focus: #5A3522;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --store-shadow: rgb(32 24 20 / 0.16);
+  --store-scrim: rgb(17 17 17 / 0.6);
+}
+.pal-elbarry-library-coffee {
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+}
+.pal-elbarry-library-coffee .store-scheme-default {
+  --store-bg: #FFFFFF;
+  --store-text: #170D09;
+  --store-surface: #F5EDE2;
+  --store-text-muted: #68625F;
+  --store-border: #E3E2E1;
+  --store-border-strong: #8B8684;
+  --store-brand-text: #5A3522;
+  --store-button: #5A3522;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #4B2C1C;
+  --store-link: #5A3522;
+  --store-focus: #5A3522;
+  --store-success-soft: #E3EEE9;
+  --store-success: #18704A;
+  --store-warning-soft: #F0EBE0;
+  --store-warning: #865600;
+  --store-error-soft: #F9EAEA;
+  --store-error: #C62828;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-coffee .store-scheme-alt {
+  --store-bg: #F5EDE2;
+  --store-text: #170D09;
+  --store-surface: #FFFFFF;
+  --store-text-muted: #655B55;
+  --store-border: #DAD2C8;
+  --store-border-strong: #867D76;
+  --store-brand-text: #5A3522;
+  --store-button: #5A3522;
+  --store-on-button: #FFFFFF;
+  --store-button-hover: #4B2C1C;
+  --store-link: #5A3522;
+  --store-focus: #5A3522;
+  --store-success-soft: #DADED0;
+  --store-success: #186F49;
+  --store-warning-soft: #E8DBC7;
+  --store-warning: #865600;
+  --store-error-soft: #F0D9CF;
+  --store-error: #BC2626;
+  --store-sale: #C62828;
+  --store-rating: #B7791F;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-coffee .store-scheme-inverse {
+  --store-bg: #5A3522;
+  --store-text: #F9F8F7;
+  --store-surface: #623F2D;
+  --store-text-muted: #C1B4AC;
+  --store-border: #6D4C3C;
+  --store-border-strong: #AA978D;
+  --store-brand-text: #C2B4AD;
+  --store-button: #F9F8F7;
+  --store-on-button: #170D09;
+  --store-button-hover: #D6D5D4;
+  --store-link: #F9F8F7;
+  --store-focus: #F9F8F7;
+  --store-success-soft: #523C27;
+  --store-success: #97BFAE;
+  --store-warning-soft: #5F391E;
+  --store-warning: #C9B38C;
+  --store-error-soft: #653423;
+  --store-error: #E7A5A5;
+  --store-sale: #E7A5A5;
+  --store-rating: #C0893A;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-coffee .store-scheme-highlight {
+  --store-bg: #5A3522;
+  --store-text: #F9F8F7;
+  --store-surface: #623F2D;
+  --store-text-muted: #C1B4AC;
+  --store-border: #6D4C3C;
+  --store-border-strong: #AA978D;
+  --store-brand-text: #C2B4AD;
+  --store-button: #F9F8F7;
+  --store-on-button: #170D09;
+  --store-button-hover: #D6D5D4;
+  --store-link: #F9F8F7;
+  --store-focus: #F9F8F7;
+  --store-success-soft: #523C27;
+  --store-success: #97BFAE;
+  --store-warning-soft: #5F391E;
+  --store-warning: #C9B38C;
+  --store-error-soft: #653423;
+  --store-error: #E7A5A5;
+  --store-sale: #E7A5A5;
+  --store-rating: #C0893A;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+.pal-elbarry-library-coffee .store-scheme-media {
+  --store-bg: transparent;
+  --store-text: #FFFFFF;
+  --store-surface: transparent;
+  --store-text-muted: #F4F4F4;
+  --store-border: #818181;
+  --store-border-strong: #CACACA;
+  --store-brand-text: #F7F5F4;
+  --store-button: #FFFFFF;
+  --store-on-button: #170D09;
+  --store-button-hover: #DBDBDB;
+  --store-link: #FFFFFF;
+  --store-focus: #FFFFFF;
+  --store-success-soft: #65706B;
+  --store-success: #F1F6F4;
+  --store-warning-soft: #736D63;
+  --store-warning: #F8F5F0;
+  --store-error-soft: #796969;
+  --store-error: #FCF2F2;
+  --store-sale: #FCF2F2;
+  --store-rating: #E1C7A1;
+  --bde-background-color: var(--store-bg);
+  --bde-body-text-color: var(--store-text);
+  --bde-text-color: var(--store-text);
+  --bde-headings-color: var(--store-text);
+  --bde-links-color: var(--store-link);
+  --bde-links-color-hover: var(--store-link);
+  --bde-brand-primary-color: var(--store-button);
+  --bde-brand-primary-color-hover: var(--store-button-hover);
+  --bde-button-primary-background-color: var(--store-button);
+  --bde-button-primary-background-color-hover: var(--store-button-hover);
+  --bde-button-primary-border-color: var(--store-button);
+  --bde-button-primary-border-color-hover: var(--store-button-hover);
+  --bde-button-primary-text-color: var(--store-on-button);
+  --bde-button-primary-text-color-hover: var(--store-on-button);
+  --bde-button-secondary-border-color: var(--store-border-strong);
+  --bde-button-secondary-border-color-hover: var(--store-button);
+  --bde-button-secondary-text-color: var(--store-text);
+  --bde-button-secondary-background-color-hover: var(--store-button);
+  --bde-button-secondary-text-color-hover: var(--store-on-button);
+  --bde-button-text-text-color: var(--store-link);
+  --bde-button-text-text-color-hover: var(--store-link);
+  --bde-form-input-background-color: var(--store-surface);
+  --bde-form-input-focused-background-color: var(--store-surface);
+  --bde-form-input-placeholder-color: var(--store-text-muted);
+  --bde-form-input-border-color: var(--store-border-strong);
+  --bde-form-input-focused-border-color: var(--store-focus);
+  --bde-form-label-color: var(--store-text);
+  --bde-form-label-required-color: var(--store-error);
+  --bde-form-text-color: var(--store-text);
+  --bde-form-checkbox-selected-color: var(--store-button);
+  --bde-skip-link-background-color: var(--store-surface);
+  --bde-skip-link-background-color-hover: var(--store-surface);
+  --bde-woo-base-text-color: var(--store-text);
+  --bde-woo-base-headings-color: var(--store-text);
+  --bde-woo-base-primary-color: var(--store-button);
+  --bde-woo-base-primary-color-hover: var(--store-button-hover);
+  --bde-woo-base-border-color: var(--store-border);
+  --bde-woo-base-text-on-primary-color: var(--store-on-button);
+  --bde-woo-buttons-and-links__text-link-color: var(--store-link);
+  --bde-woo-buttons-and-links__text-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-color-hover: var(--store-link);
+  --bde-woo-buttons-and-links__nav-link-color-active: var(--store-text);
+  --bde-woo-buttons-and-links__nav-link-background-active: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-color: var(--store-surface);
+  --bde-woo-buttons-and-links__disabled-button-text-color: var(--store-text-muted);
+  --bde-woo-forms__labels-color: var(--store-text);
+  --bde-woo-forms__labels-required-color: var(--store-error);
+  --bde-woo-forms__inputs-background-color: var(--store-surface);
+  --bde-woo-forms__inputs-background-color-focused: var(--store-surface);
+  --bde-woo-forms__inputs-text-color: var(--store-text);
+  --bde-woo-forms__inputs-placeholder-color: var(--store-text-muted);
+  --bde-woo-forms__inputs-border-color: var(--store-border-strong);
+  --bde-woo-forms__inputs-border-color-focused: var(--store-focus);
+  --bde-woo-notices__success-background: var(--store-success-soft);
+  --bde-woo-notices__success-text: var(--store-success);
+  --bde-woo-notices__success-link-text: var(--store-success);
+  --bde-woo-notices__success-link-text-hover: var(--store-success);
+  --bde-woo-notices__error-background: var(--store-error-soft);
+  --bde-woo-notices__error-text: var(--store-error);
+  --bde-woo-notices__error-link-text: var(--store-error);
+  --bde-woo-notices__error-link-text-hover: var(--store-error);
+  --bde-woo-notices__info-background: var(--store-surface);
+  --bde-woo-notices__info-text: var(--store-text);
+  --bde-woo-notices__info-link-text: var(--store-link);
+  --bde-woo-notices__info-link-text-hover: var(--store-link);
+  --success-svg-icon-color: var(--store-success);
+  --error-svg-icon-color: var(--store-error);
+  --info-svg-icon-color: var(--store-text);
+  --chevron-svg-icon-color: var(--store-text);
+  --show-password-svg-icon-color: var(--store-text);
+  --hide-password-svg-icon-color: var(--store-text);
+  --bde-woo-sale-badge__background-color: var(--store-accent);
+  --bde-woo-sale-badge__text-color: var(--store-on-accent);
+  --bde-woo-ratings__star-color: var(--store-rating);
+  --bde-woo-product-images__border-color: var(--store-border);
+  --bde-woo-wrappers__background-color: var(--store-surface);
+  --bde-woo-wrappers__border-color: var(--store-border);
+  --bde-woo-tables__header-color: var(--store-surface);
+  --bde-woo-tables__background-color: var(--store-bg);
+  --bde-woo-tables__border-color: var(--store-border);
+  --bde-woo-widgets__chip-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__chip-text-color: var(--store-text);
+  --bde-woo-widgets__chip-text-color-hover: var(--store-link);
+  --bde-woo-widgets__handle-border-color: var(--store-border-strong);
+  --bde-woo-widgets__handle-border-color-hover: var(--store-focus);
+  --bde-woo-widgets__handle-background-color: var(--store-bg);
+  --bde-woo-widgets__handle-background-color-hover: var(--store-surface);
+  --bde-woo-widgets__remove-item-from-cart-color: var(--store-text-muted);
+  --bde-woo-select2__active-item-background-color: var(--store-surface);
+  --bde-woo-payment-box-background-color: var(--store-surface);
+  --bde-woo-payment-box-border-color: var(--store-border);
+  --bde-woo-quicklook-modal-background-color: var(--store-bg);
+  --bde-woo-quicklook-close-button-color: var(--store-text);
+  --bde-woo-quicklook-arrow-background-color: var(--store-button);
+  --bde-woo-quicklook-arrow-color: var(--store-on-button);
+  --bde-form-input-border-top: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-right: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-bottom: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-border-left: var(--bde-form-input-border-width) solid var(--bde-form-input-border-color);
+  --bde-form-input-focused-shadow: var(--store-focus) 0 0 2px;
+  --bde-woo-forms__inputs-shadow-focused: var(--bde-form-input-focused-shadow);
+  background-color: var(--store-bg);
+  color: var(--store-text);
+}
+</style></head>
+<body><header class="top"><h1>معاينة ألوان glowply (مسودة)</h1>
+<p>كل باليتة × كل شكل للقسم. الألوان محسوبة من glowply-colors.json.</p></header>
+<div class="palette pal-elbarry-library-original"><h2>elbarry-library · أحمر وكريمي (Red and cream)</h2>
+<div class="inputs"><span class="sw"><i style="background:#AE0F18"></i>brand #AE0F18</span><span class="sw"><i style="background:#AE0F18"></i>button #AE0F18</span><span class="sw"><i style="background:#AE0F18"></i>accent #AE0F18</span><span class="sw"><i style="background:#FFFFFF"></i>bg #FFFFFF</span></div>
+<div class="inputs"><b>اختيارات الخلفية:</b><span class="sw"><i style="background:#FFFFFF"></i>خلفية القالب #FFFFFF</span><span class="sw"><i style="background:#FCF5F6"></i>لمسة خفيفة من لونك #FCF5F6</span><span class="sw"><i style="background:#F9ECED"></i>لمسة أوضح من لونك #F9ECED</span></div>
+<div class="grid">
+<section class="sample store-scheme-default">
+  <div class="inner">
+    <p class="eyebrow">عادي · Default</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-alt">
+  <div class="inner">
+    <p class="eyebrow">خلفية تانية · Alternate</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-inverse">
+  <div class="inner">
+    <p class="eyebrow">بلون البراند · Brand</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-highlight">
+  <div class="inner">
+    <p class="eyebrow">بلون التمييز · Highlight</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-media"><div class="photo"></div><div class="scrim"></div>
+  <div class="inner">
+    <p class="eyebrow">على صورة · On a photo</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+  </div>
+</section></div>
+<table><tr><th colspan="5">128 checks pass; below: the rest</th></tr><tr class="warn"><td>warn</td><td>inverse</td><td>text on surface</td><td>6.83</td><td>min 4.5</td></tr><tr class="warn"><td>warn</td><td>inverse</td><td>accent on bg</td><td>difference 0.0</td><td></td></tr><tr class="warn"><td>warn</td><td>highlight</td><td>text on surface</td><td>6.83</td><td>min 4.5</td></tr><tr class="warn"><td>warn</td><td>highlight</td><td>brand on bg</td><td>difference 0.0</td><td></td></tr></table></div>
+<div class="palette pal-elbarry-library-navy"><h2>elbarry-library · كحلي (Navy)</h2>
+<div class="inputs"><span class="sw"><i style="background:#1D2B4C"></i>brand #1D2B4C</span><span class="sw"><i style="background:#1D2B4C"></i>button #1D2B4C</span><span class="sw"><i style="background:#1D2B4C"></i>accent #1D2B4C</span><span class="sw"><i style="background:#FFFFFF"></i>bg #FFFFFF</span></div>
+<div class="inputs"><b>اختيارات الخلفية:</b><span class="sw"><i style="background:#FFFFFF"></i>خلفية القالب #FFFFFF</span><span class="sw"><i style="background:#F6F7F8"></i>لمسة خفيفة من لونك #F6F7F8</span><span class="sw"><i style="background:#EDEEF1"></i>لمسة أوضح من لونك #EDEEF1</span></div>
+<div class="grid">
+<section class="sample store-scheme-default">
+  <div class="inner">
+    <p class="eyebrow">عادي · Default</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-alt">
+  <div class="inner">
+    <p class="eyebrow">خلفية تانية · Alternate</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-inverse">
+  <div class="inner">
+    <p class="eyebrow">بلون البراند · Brand</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-highlight">
+  <div class="inner">
+    <p class="eyebrow">بلون التمييز · Highlight</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-media"><div class="photo"></div><div class="scrim"></div>
+  <div class="inner">
+    <p class="eyebrow">على صورة · On a photo</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+  </div>
+</section></div>
+<table><tr><th colspan="5">130 checks pass; below: the rest</th></tr><tr class="warn"><td>warn</td><td>inverse</td><td>accent on bg</td><td>difference 0.0</td><td></td></tr><tr class="warn"><td>warn</td><td>highlight</td><td>brand on bg</td><td>difference 0.0</td><td></td></tr></table></div>
+<div class="palette pal-elbarry-library-green"><h2>elbarry-library · أخضر غامق (Deep green)</h2>
+<div class="inputs"><span class="sw"><i style="background:#1F4D3A"></i>brand #1F4D3A</span><span class="sw"><i style="background:#1F4D3A"></i>button #1F4D3A</span><span class="sw"><i style="background:#1F4D3A"></i>accent #1F4D3A</span><span class="sw"><i style="background:#FFFFFF"></i>bg #FFFFFF</span></div>
+<div class="inputs"><b>اختيارات الخلفية:</b><span class="sw"><i style="background:#FFFFFF"></i>خلفية القالب #FFFFFF</span><span class="sw"><i style="background:#F6F8F7"></i>لمسة خفيفة من لونك #F6F8F7</span><span class="sw"><i style="background:#EDF1EF"></i>لمسة أوضح من لونك #EDF1EF</span></div>
+<div class="grid">
+<section class="sample store-scheme-default">
+  <div class="inner">
+    <p class="eyebrow">عادي · Default</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-alt">
+  <div class="inner">
+    <p class="eyebrow">خلفية تانية · Alternate</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-inverse">
+  <div class="inner">
+    <p class="eyebrow">بلون البراند · Brand</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-highlight">
+  <div class="inner">
+    <p class="eyebrow">بلون التمييز · Highlight</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-media"><div class="photo"></div><div class="scrim"></div>
+  <div class="inner">
+    <p class="eyebrow">على صورة · On a photo</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+  </div>
+</section></div>
+<table><tr><th colspan="5">130 checks pass; below: the rest</th></tr><tr class="warn"><td>warn</td><td>inverse</td><td>accent on bg</td><td>difference 0.0</td><td></td></tr><tr class="warn"><td>warn</td><td>highlight</td><td>brand on bg</td><td>difference 0.0</td><td></td></tr></table></div>
+<div class="palette pal-elbarry-library-coffee"><h2>elbarry-library · بني (Coffee)</h2>
+<div class="inputs"><span class="sw"><i style="background:#5A3522"></i>brand #5A3522</span><span class="sw"><i style="background:#5A3522"></i>button #5A3522</span><span class="sw"><i style="background:#5A3522"></i>accent #5A3522</span><span class="sw"><i style="background:#FFFFFF"></i>bg #FFFFFF</span></div>
+<div class="inputs"><b>اختيارات الخلفية:</b><span class="sw"><i style="background:#FFFFFF"></i>خلفية القالب #FFFFFF</span><span class="sw"><i style="background:#F8F7F6"></i>لمسة خفيفة من لونك #F8F7F6</span><span class="sw"><i style="background:#F2EFED"></i>لمسة أوضح من لونك #F2EFED</span></div>
+<div class="grid">
+<section class="sample store-scheme-default">
+  <div class="inner">
+    <p class="eyebrow">عادي · Default</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-alt">
+  <div class="inner">
+    <p class="eyebrow">خلفية تانية · Alternate</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-inverse">
+  <div class="inner">
+    <p class="eyebrow">بلون البراند · Brand</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-highlight">
+  <div class="inner">
+    <p class="eyebrow">بلون التمييز · Highlight</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+    <div class="card">
+      <span class="badge">خصم 20%</span>
+      <strong>مفرش كتان</strong>
+      <span class="stars" aria-label="4 من 5">★★★★☆</span>
+      <span><s class="muted">450 ج.م</s> <b class="sale">360 ج.م</b></span>
+      <input placeholder="رقم الموبايل">
+    </div>
+    <div class="note ok">اتضاف للسلة</div>
+    <div class="note bad">رقم الموبايل مش صحيح</div>
+  </div>
+</section>
+<section class="sample store-scheme-media"><div class="photo"></div><div class="scrim"></div>
+  <div class="inner">
+    <p class="eyebrow">على صورة · On a photo</p>
+    <h3>خامات طبيعية لبيتك</h3>
+    <p>قماش ناعم وألوان هادية تناسب كل ركن في بيتك. <a href="#">شوف كل المنتجات</a></p>
+    <p class="muted">تفاصيل المقاسات في صفحة المنتج</p>
+    <div class="row"><button class="primary">اشتري دلوقتي</button><button class="outline">تفاصيل أكتر</button></div>
+    
+  </div>
+</section></div>
+<table><tr><th colspan="5">130 checks pass; below: the rest</th></tr><tr class="warn"><td>warn</td><td>inverse</td><td>accent on bg</td><td>difference 0.0</td><td></td></tr><tr class="warn"><td>warn</td><td>highlight</td><td>brand on bg</td><td>difference 0.0</td><td></td></tr></table></div>
+</body></html>

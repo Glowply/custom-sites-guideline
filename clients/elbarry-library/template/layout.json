@@ -1,0 +1,7 @@
+{
+  "template": "elbarry-library",
+  "card_ratio": "3/4",
+  "media_ratio": "3/4",
+  "section_space": "clamp(40px, 5vw, 72px)",
+  "radius": "8px"
+}
