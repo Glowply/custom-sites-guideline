@@ -1,50 +1,95 @@
-# مكتبة البري: moving the build to its own library site
+# مكتبة البري: its own library site
 
 The owner looks for a client template as its own library subsite, like 7s-digital-book, rona and the
 others (OWNER-NOTES, 2026-12-07). The first build went onto a page of the library's main site
-(blog 1, page 361), where it can't be found. This folder rebuilds it on
-**https://glowplylibrary.com/elbarry-library/** and adds the client's books and categories there.
+(blog 1, page 361), where it couldn't be found. This folder moved it to
+**https://glowplylibrary.com/elbarry-library/** (site 154) and added the client's books and categories.
 
-## Status (2026-12-07)
+## Status (2026-12-07): live on the library
 
-**Waiting: the subsite doesn't exist yet.** This session's permission check refused `wp site create`
-on the shared network. Nothing was written to the library for this step. The export (read-only) ran,
-and the scripts below are ready and pass `php -l`.
+- Site 154 was created by this session with the owner's OK («Allow you to create it»).
+- Home page, header, footer, the two categories, the four books, the shop/category page and the book
+  page all render logged out, with no sideways scroll and no broken image, at 1440, 390 and 320.
+  Every link stays on the site.
+- The main site's page 361 is now a draft (see "The main site" below).
 
-## The steps
+## What's on site 154
 
-| Step | What | Writes to |
-|---|---|---|
-| 1 | `export-main.php` (read-only) → `main.json`: posts 361, 363, 365, 367, 371, 378, 383, 389 (raw meta), the design options and the hero drawing | nothing |
-| 2 | Create the subsite. Either Network Admin → Sites → Add New, or `wp site create --slug=elbarry-library --title="مكتبة البري"`. Then set it up like the other templates: theme `breakdance-zero`, `breakdance_is_theme_disabled` true, `woocommerce_currency` EGP, `woocommerce_currency_pos` right_space (as on the store), `woocommerce_price_num_decimals` 0 | the network (a new site) |
-| 3 | `make-site.php`: the hero drawing, global settings, Variables, selectors and seed options; the five Global Blocks, header, footer (everywhere) and home page (front page). Block ids and the hero's id and URLs are remapped | the new subsite only |
-| 4 | `node make-catalog.mjs catalog.json` (the store's public Store API, read-only), then `catalog.php`: the two categories with the mockup's drawings (`art/`) as category images, and the four books | the new subsite only |
-| 4b | **Rule 7 fix:** the header's category bar (loop 116 repeating block 367) and the footer's category column (loop 103 repeating block 371) are loops that repeat a Global Block. OWNER-RULES rule 7 says a category menu is the builder's Menu element. Rebuild both as Menu elements (home, the two categories, all books) on the subsite. This was missed in the first build | the new subsite only |
-| 5 | The main site's page 361 to draft, since the subsite now owns `/elbarry-library/`. It's this session's own page; nothing else on the main site is touched | blog 1, page 361 |
-| 6 | Check: logged out, 1440, 390 and 320; home, a category, a book | nothing |
+| Id | What |
+|---|---|
+| Page 17 | «الرئيسية», the front page (from main-site page 361) |
+| Header 15, footer 16 | Everywhere on the site, like the other templates. The category bar and the footer's category column are Menu elements (rule 7) |
+| Global Blocks 10–14 | The items the remaining category loops repeat (10 and 11 are no longer used: the header and footer loops became menus) |
+| Templates 33, 36 | «مكتبة البري — المتجر وكل الأقسام» (all product archives) and «مكتبة البري — صفحة الكتاب» (product) |
+| Media 9 | The hero drawing |
+| Media 18, 19 | The category drawings, as category images |
+| Media 21–27 | The book covers, from the store |
+| Media 28 | The client's logo, set in Glowply's site settings (width 76) |
+| Categories 16, 17 | أدب مترجم (3 books, order 0), علم نفس (1 book, order 1) |
+| Products 20, 22, 24, 26 | The store's books (store ids 298, 316, 318, 321), oldest first |
+| Selectors, Variables | As on the main site, plus `glowplylib-hdr-menu`, `-ftr-menu`, `-mnu-home`, `-mnu-all` (menus.css) and the template classes (templates/templates.css) |
 
-Copy `main.json`, `catalog.json` and `art/*.png` to `~/elbarry-site/` on the library first.
-`main.json` and `catalog.json` stay off git (`catalog.json` holds the client's own book copy).
+Site settings that differ from a new site, matching the other templates:
 
-```sh
-ssh <library> 'cd public_html && wp eval-file -' < export-main.php > main.json
-scp main.json catalog.json <library>:elbarry-site/ && scp art/*.png <library>:elbarry-site/art/
-ssh <library> 'cd public_html && wp --url=https://glowplylibrary.com/elbarry-library/ eval-file - --user=1' < make-site.php
-ssh <library> 'cd public_html && wp --url=https://glowplylibrary.com/elbarry-library/ eval-file - --user=1' < catalog.php
-```
+- theme `breakdance-zero` (already active);
+- `breakdance_is_theme_disabled` true;
+- EGP, currency after the number with a space, 0 decimals;
+- the WooCommerce pages titled المتجر، السلة، إتمام الطلب، حسابي.
 
-Both scripts refuse to run on the main site or twice. They keep what they made in options
-`glowply_elbarry_site` and `glowply_elbarry_catalog`.
+## The steps, in the order they ran
 
-## What the store's books are (read 2026-12-07, public Store API)
+| Script | What it did |
+|---|---|
+| `export-main.php` (read-only) | Dumped posts 361, 363, 365, 367, 371, 378, 383, 389, the design options and the hero drawing from the main site → `main.json` (off git) |
+| `wp site create --slug=elbarry-library --title="مكتبة البري"`, then the settings above | The site |
+| `make-site.php` | Hero, global settings, Variables, selectors and seed options; blocks, header, footer and home page, with block ids and the hero remapped |
+| `node make-catalog.mjs catalog.json`, `catalog.php` | The store's books and categories (from its public Store API, read-only; `catalog.json` off git) |
+| `menus.css` (insert-stylesheet), `menus.php` | Site-relative links («/shop/») made absolute: on a subsite they led to the main site. Header and footer category lists rebuilt as Menu elements |
+| `clean-globals.php` | Removed the main site's own button and palette settings that came along with the global settings (see BUILD-NOTES) |
+| `logo.php` | The client's logo in the site settings |
+| `templates/make-templates.mjs` | The shop/category and book-page templates |
 
-| Book | Category | Price | Sale |
-|---|---|---|---|
-| هاتف الوداعات الأخيرة | أدب مترجم | 200 | 150 |
-| كتاب أبي الذي أكره | علم نفس | 120 | 100 |
-| أونستو | أدب مترجم | 150 | 130 |
-| كل أزرق السماء | أدب مترجم | 175 | 150 |
+Each PHP script refuses to run on the main site or twice. Each keeps what it made, or the value before,
+in an option: `glowply_elbarry_site`, `glowply_elbarry_catalog`, `glowply_elbarry_menus` (the header,
+footer and home trees before), and `glowply_elbarry_globals_before`.
 
-The categories are أدب مترجم (3 books) and علم نفس (1), in that order, with no images on the store.
-On the library they get the mockup's drawings (`content/art/category-books.svg`,
-`category-psychology.svg`, rendered to `art/*.png` at 600×390). The store itself is not touched.
+## Choices (assumed, for the owner's OK)
+
+- **The menus never collapse into a drawer.** Rule 7 mentions a burger on phones, but the template rules
+  say not to imitate a mobile menu drawer, and the approved mockup scrolls the bar sideways. So the
+  menu's phone setting is "never" and the bar scrolls, as before.
+- **The menus are typed links now.** A category the merchant adds later shows up in the hero panel and
+  the categories box (still loops), but goes into the menus by hand, like any menu.
+- **The shop and book pages** follow the 7S and Huda templates. They weren't in the approved mockup,
+  and without them the category links led to empty pages.
+
+## Still open
+
+- **Phones:** at 390 the cart button in the home page's book rows wraps onto two lines, because the
+  slider shows two 130px cards. It fits at 1440, and on the shop and book pages.
+- **The category page title** reads «التصنيف: أدب مترجم»: WooCommerce's archive title, the same
+  on 7S.
+- **The header nests the menu's `<nav>` in the bar's own `<nav>`** (two navigation landmarks for one
+  menu). Small; the bar's container could become a `<div>`.
+
+## The main site
+
+- Page 361 is now a draft. The subsite owns `/elbarry-library/`, so the page couldn't be reached anyway.
+- Header 363, footer 365 and blocks 367–389 still exist, but show nowhere: their conditions name page
+  361 only.
+- The main site's selectors, Variables and seed options from this build are still there. The backup
+  from before seeding is `~/backups/elbarry-library-preseed-20261207-151239`.
+- Removing any of this is for the owner to decide.
+
+## The store import, from here
+
+The 7S route (`../../../7s-digital-book/import/README.md`) now applies as written, with
+`--url=https://glowplylibrary.com/elbarry-library/` and this site's ids:
+
+- blocks 12, 13, 14;
+- header 15, footer 16;
+- templates 33, 36;
+- home page 17;
+- the hero drawing, media 9.
+
+Library URLs get rewritten to the store's. The books, categories and logo stay on the library.

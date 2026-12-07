@@ -1,0 +1,69 @@
+/* مكتبة البري: the shop/category and book-page templates (library subsite). Layout only: WooCommerce's
+   parts keep Glowply's storefront styles, and store-gallery gives the gallery the media ratio. */
+.glowplylib-crumbs {
+  margin-block-end: 16px;
+  font-size: var(--store-text-sm);
+  line-height: var(--store-leading-ui);
+}
+.glowplylib-crumbs:empty {
+  display: none;
+}
+.glowplylib-shop-grid {
+  width: 100%;
+}
+.glowplylib-pdp {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+}
+.glowplylib-pdp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.glowplylib-pdp-media {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+}
+.glowplylib-pdp-buy {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+.glowplylib-pdp-title {
+  margin: 0;
+  color: var(--store-brand-text);
+  font-size: var(--store-title-lg);
+  line-height: var(--store-leading-heading);
+}
+.glowplylib-pdp-price {
+  font-size: var(--store-text-xl);
+  font-weight: var(--store-font-body-strong);
+  line-height: var(--store-leading-ui);
+}
+.glowplylib-pdp-price:empty {
+  display: none;
+}
+.glowplylib-pdp-excerpt:empty {
+  display: none;
+}
+.glowplylib-pdp-related:empty {
+  display: none;
+}
+@media (max-width: 767px) {
+  .glowplylib-pdp {
+    gap: 28px;
+  }
+  .glowplylib-pdp-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .glowplylib-pdp-media {
+    max-width: none;
+  }
+}

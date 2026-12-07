@@ -3,14 +3,18 @@
 Mockup v2 was approved on 2026-12-07 ("Approved, build it"). This folder records how it was built on
 glowplylibrary.com, and where the import stands.
 
-- **Live on the library:** https://glowplylibrary.com/elbarry-library/
-- **Built on:** the library's main site (blog 1). It held no other design or seeds (checked 2026-12-07,
-  before seeding). Nothing that was already there was edited, switched off or deleted, and no site
-  setting was changed.
+- **Live on the library:** https://glowplylibrary.com/elbarry-library/, its own library site (site 154,
+  like the other templates), with the store's 4 books and 2 categories, a shop/category page and a
+  book page. How it got there, and its ids: `site/README.md`.
+- **First built on:** the library's main site (blog 1). It held no other design or seeds (checked
+  2026-12-07, before seeding). Nothing that was already there was edited, switched off or deleted, and
+  no site setting was changed. That first build's page (361) is now a draft.
 - **Not yet on the client's store:** see "Import" below.
-- **Moving to its own library site** (`glowplylibrary.com/elbarry-library/`, like the other templates), with the store's books and categories: waiting for the site to be created. See `site/README.md`.
 
-## What's on the library
+## The first build, on the main site
+
+These ids are on the main site (blog 1). The design was then copied to site 154 with new ids
+(`site/README.md`); the element ids inside each post stayed the same.
 
 | Id | What |
 |---|---|
@@ -89,15 +93,18 @@ imported «سوق» template, unchanged; not committed).
 Once there is a way in, the 7S route (`../../7s-digital-book/import/README.md`) applies, with two
 differences:
 
-- This build is on the library's main site, so the export runs without `--url`.
-- The header and footer get "everywhere" conditions on the store instead of page 361.
+- Export from site 154 with `--url=https://glowplylibrary.com/elbarry-library/`, using its ids
+  (`site/README.md`, "The store import, from here").
+- The two templates there (shop/category and book page) go across as well, switched off like the
+  header and footer.
 
 The steps:
 
 1. Back up the store.
 2. Count products, orders and media.
-3. Import staged: the header and footer switched off, the home page as a draft, the Global Blocks, the
-   hero image (remap id 360 and its URLs), and the selectors and Variables. Visitors see no change.
+3. Import staged: the header, footer and two templates switched off, the home page as a draft, the
+   Global Blocks, the hero image (remap id 9 and its URLs), and the selectors and Variables. Visitors
+   see no change. The books, categories and logo stay on the library: the store has its own.
 4. Count again.
 
 Switching on comes after that, with the owner's OK, because it changes what visitors see. The store

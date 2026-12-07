@@ -2,7 +2,7 @@
 
 Intake on 2026-12-07 from the session prompt, the client's store as it stands, and the logo and book photos the owner supplied. Nothing here came from talking to the client yet. Anything marked **assumed** is our choice and needs the client's OK.
 
-**Status:** built on a page of the library's main site (2026-12-07). Moving to its own library site `glowplylibrary.com/elbarry-library/`, with the store's books and categories, is waiting for that site to be created (build/site/README.md). Import into the store not done: no access was given (build/README.md)
+**Status:** live on its own library site https://glowplylibrary.com/elbarry-library/ (2026-12-07), with the store's books and categories (build/site/README.md). Import into the store not done: no access was given (build/README.md)
 **Store:** https://elbarry-library.myglowply.com/ · domain at launch: not given (**assumed**: stays on the Glowply subdomain for now)
 **Deadline:** none given
 **Slug and template id:** `elbarry-library` (**assumed**: the prompt left the template id blank)
@@ -61,9 +61,12 @@ Not on the page, because nobody has told us: delivery times, cash on delivery, r
 - **Category images:** the store's two categories have none. The banners show the category name, the red corner circle and a doodle until the client adds an image to each category. Adding images would mean editing categories, which this job may not do. The prototype's drawings, ready to use, are `content/art/category-books.svg` (for أدب مترجم) and `content/art/category-psychology.svg` (for علم نفس).
 - **Fonts** (**assumed**): Baloo Bhaijaan 2 for headings and Tajawal for body text, both free on Google Fonts and both offered by the library (its "Playful" pair). The owner's prototype uses Lalezar for headings, which the library doesn't offer; Baloo Bhaijaan 2 is the closest offered face (rounded and heavy). v1 used Cairo.
 - **Card ratio** (**assumed**): 4/5, so the covers sit in a slightly taller white frame, as in the prototype.
-- **Built on the library's main site** (**assumed**, then corrected): the prompt named glowplylibrary.com and allowed only new pages and templates there, so no subsite was made for this template. The owner couldn't find it there: client templates are their own subsites (OWNER-NOTES, 2026-12-07). The move is in build/site/README.md.
-- **The library is English-default** (**assumed** fine for the build): changing its language is a site setting, which the prompt rules out. The build was checked with `dir="rtl" lang="ar"` forced; the real Arabic check is on the store.
-- **Header and footer on the library show on the build page only** (**assumed**): so no other library page changes. On the store they become the site-wide header and footer.
+- **Built on the library's main site** (**assumed**, then corrected): the prompt named glowplylibrary.com and allowed only new pages and templates there, so no subsite was made for this template. The owner couldn't find it there: client templates are their own subsites (OWNER-NOTES, 2026-12-07). The owner then OK'd creating site 154 («Allow you to create it»), and the build moved there (build/site/README.md). The main site's page is now a draft.
+- **On the library site, the header and footer show everywhere** and the pages are Arabic, like the other templates. The main site's copies show nowhere now.
+- **The library site's own settings** (**assumed**, matching the other templates): EGP with no decimals, and the WooCommerce pages titled in Arabic. The client's logo is set in that site's Glowply settings. The store's settings stay as they are.
+- **The category bar and the footer's category list are menus** (rule 7), with the store's two categories typed in. A category the client adds later appears in the hero panel and the categories box by itself, but goes into the menus by hand.
+- **The category bar scrolls sideways on phones** (**assumed**): it never folds into a burger menu, as in the approved mockup and Glowply's rule against imitation mobile drawers.
+- **Shop/category and book pages** (**assumed**): not in the mockup. They follow the 7S and Huda templates, so the category links don't lead to empty pages.
 - **The home link in the category bar isn't bold** (**assumed**): the mockup marked it as the current page, but the header shows on every page.
 - **No social icons yet:** Glowply's Social Icons element isn't on the library, so the footer keeps an empty slot for it. It needs adding on the store once the client gives their links.
 - **The client still has to fill in:** the logo's size in Glowply's site settings (the store already has a logo set; the new header and footer show that one, at the size set there), contact details and social links, the policy pages, and an image for each category (the banners show their drawings only then).
