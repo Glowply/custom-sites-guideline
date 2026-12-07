@@ -13,7 +13,8 @@ REVIEWS.md has both rounds; BRIEF.md has "Taste".
 | `build/home-sections.html` | The template's own markup and CSS: what html-to-page gets in the build. Linted with `check-type.mjs --lint` (0 fail, 0 warn) |
 | `build/native-cards.html` | The store's 4 books as WooCommerce prints them in a product list today; the build puts them in every product row |
 | `build/build-mockup.mjs` | Puts the sections together with the colour, type and layout tokens (`../template/`) into `home-v2.html` |
-| `build/shot.mjs` | Screenshots at 1440, 390 and 320. It reports sideways scroll, broken images and English text |
+| `build/shot.mjs` | Screenshots at 1440, 390 and 320, always logged out (a fresh Chrome profile). It reports sideways scroll, broken images and English text. `--rtl` forces `dir="rtl" lang="ar"`, for the English-default library |
+| `build/svg-to-png.mjs` | Renders a drawing to a transparent PNG for the media library (the hero picture, `../build/`) |
 
 Rebuild: `node build/build-mockup.mjs`, then `node build/shot.mjs home-v2.html home-v2 1440,390,320`.
 

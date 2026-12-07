@@ -2,7 +2,7 @@
 
 Intake on 2026-12-07 from the session prompt, the client's store as it stands, and the logo and book photos the owner supplied. Nothing here came from talking to the client yet. Anything marked **assumed** is our choice and needs the client's OK.
 
-**Status:** build (mockup v2 approved 2026-12-07; building on glowplylibrary.com, then the import)
+**Status:** built on the library (https://glowplylibrary.com/elbarry-library/, 2026-12-07); import into the store not done: no access was given (build/README.md)
 **Store:** https://elbarry-library.myglowply.com/ · domain at launch: not given (**assumed**: stays on the Glowply subdomain for now)
 **Deadline:** none given
 **Slug and template id:** `elbarry-library` (**assumed**: the prompt left the template id blank)
@@ -61,3 +61,9 @@ Not on the page, because nobody has told us: delivery times, cash on delivery, r
 - **Category images:** the store's two categories have none. The banners show the category name, the red corner circle and a doodle until the client adds an image to each category. Adding images would mean editing categories, which this job may not do. The prototype's drawings, ready to use, are `content/art/category-books.svg` (for أدب مترجم) and `content/art/category-psychology.svg` (for علم نفس).
 - **Fonts** (**assumed**): Baloo Bhaijaan 2 for headings and Tajawal for body text, both free on Google Fonts and both offered by the library (its "Playful" pair). The owner's prototype uses Lalezar for headings, which the library doesn't offer; Baloo Bhaijaan 2 is the closest offered face (rounded and heavy). v1 used Cairo.
 - **Card ratio** (**assumed**): 4/5, so the covers sit in a slightly taller white frame, as in the prototype.
+- **Built on the library's main site** (**assumed**): the prompt named glowplylibrary.com and allowed only new pages and templates there, so no subsite was made for this template. The main site held no other design or seeds.
+- **The library is English-default** (**assumed** fine for the build): changing its language is a site setting, which the prompt rules out. The build was checked with `dir="rtl" lang="ar"` forced; the real Arabic check is on the store.
+- **Header and footer on the library show on the build page only** (**assumed**): so no other library page changes. On the store they become the site-wide header and footer.
+- **The home link in the category bar isn't bold** (**assumed**): the mockup marked it as the current page, but the header shows on every page.
+- **No social icons yet:** Glowply's Social Icons element isn't on the library, so the footer keeps an empty slot for it. It needs adding on the store once the client gives their links.
+- **The client still has to fill in:** the logo's size in Glowply's site settings (the store already has a logo set; the new header and footer show that one, at the size set there), contact details and social links, the policy pages, and an image for each category (the banners show their drawings only then).

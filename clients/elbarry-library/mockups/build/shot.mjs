@@ -2,7 +2,10 @@
 // with device emulation (not --window-size, which cuts RTL pages off: BUILD-NOTES.md, "Speed").
 // For each width it reports sideways scroll, broken images and English letters in visible text.
 //
-//   node shot.mjs <url | file path> <out prefix> [widths, default 1440,390,320] [--logged-out]
+//   node shot.mjs <url | file path> <out prefix> [widths, default 1440,390,320] [--rtl]
+//   A fresh Chrome profile is used every run, so a site is always seen logged out.
+//   --rtl sets <html dir="rtl" lang="ar"> before the shot: for an English-default build site
+//   (the library) whose template is Arabic on the store.
 //   CHROME=<path to chrome.exe> to override the browser.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
@@ -13,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 const [target, prefix, widthsArg] = process.argv.slice(2);
 if (!target || !prefix) { console.error('usage: node shot.mjs <url|file> <out prefix> [1440,390,320]'); process.exit(2); }
 const widths = (widthsArg && !widthsArg.startsWith('--') ? widthsArg : '1440,390,320').split(',').map(Number);
+const forceRtl = process.argv.includes('--rtl');
 const url = /^https?:/.test(target) ? target : pathToFileURL(resolve(target)).href;
 
 const CHROME = process.env.CHROME || [
@@ -65,6 +69,7 @@ for (const w of widths) {
   events.length = 0;
   await send('Page.navigate', { url });
   for (let i = 0; i < 150 && !events.includes('Page.loadEventFired'); i++) await sleep(100);
+  if (forceRtl) await evaluate(`document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'`);
   // Bring lazy images in, then wait for fonts and images.
   await evaluate(`(async () => { document.querySelectorAll('img[loading="lazy"]').forEach(i => i.loading = 'eager');
     for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
