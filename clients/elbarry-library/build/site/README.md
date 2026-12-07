@@ -69,6 +69,10 @@ footer and home trees before), and `glowply_elbarry_globals_before`.
   slider shows two 130px cards. It fits at 1440, and on the shop and book pages.
 - **The category page title** reads «التصنيف: أدب مترجم»: WooCommerce's archive title, the same
   on 7S.
+- **Fixed 2026-12-07: the shipping note on the book page.** A store with shipping rates gets Glowply's
+  «الشحن: …» note inside the price row, where it sat between the two prices. `templates/templates.css` now
+  has `.glowplylib-pdp-price .glowply-ship-pnote` (order 2, full width), added here with
+  insert-stylesheet and copied to the store (`../../import/price-note.php`).
 - **The header nests the menu's `<nav>` in the bar's own `<nav>`** (two navigation landmarks for one
   menu). Small; the bar's container could become a `<div>`.
 

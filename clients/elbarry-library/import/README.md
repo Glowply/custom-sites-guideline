@@ -2,8 +2,8 @@
 
 The design is built on the library at https://glowplylibrary.com/elbarry-library/ (site 154,
 `../build/site/README.md`). This folder moves it onto the client's store,
-https://elbarry-library.myglowply.com/, staged first: everything imported switched off, so visitors
-see the store exactly as before. Switching on waits for the owner's OK.
+https://elbarry-library.myglowply.com/: staged first, with everything imported switched off, then
+switched on with the owner's OK.
 
 The prompt's rules for the store:
 
@@ -15,7 +15,21 @@ The prompt's rules for the store:
 
 SSH was given in chat on 2026-12-07; the login is in `../private/` (not in git).
 
-## Status (2026-12-07): staged, not switched on
+## Status (2026-12-07): switched on
+
+The store shows the El Barry design since 16:41 UTC. The owner's OK: «شغّله», in answer to "switch the
+new design on on the store?", after being told it changes design settings and what visitors see.
+
+Checked logged out at 1440, 390 and 320 (home, shop, the أدب مترجم category, a book; shots in
+`shots/`, not committed):
+
+- the same design as the library, with the store's own logo;
+- no sideways scroll and no broken image;
+- home, shop, cart and my account answer 200; checkout sends an empty cart back to the cart, as
+  WooCommerce does.
+
+Products 4 (+2 auto-drafts), orders 0, media 7 (43 files), categories 3 and customers 0 are still
+the same at 16:48.
 
 ## What the store had (read-only checks, 2026-12-07)
 
@@ -68,7 +82,9 @@ The live pages, fetched logged out before and after and compared line by line (n
 | Export from the library | `export-library.php` (read-only) → `libelbarry.json`, off git, copied to `~/elbarry-import/` | No | 16:25 |
 | Staged import | `import-staged.php` | No | 16:29 |
 | Variables and classes taken back out | `unstage-design-lists.php` | No (it undid a change in what pages load) | 16:31 |
-| Switch on | `switch-on.php`: needs the owner's OK. Not run | **Yes** | — |
+| Backup before switch-on | `wp db export`, wp-config and the record → `~/backups/elbarry-pre-switch-on-20261207-164036` | No | 16:40 |
+| Switch on | `switch-on.php` (the owner's OK) | **Yes** | 16:41 |
+| Shipping note under the prices | `price-note.php` (see below) | Yes, the book page's price row | 16:46 |
 | Undo the switch-on | `switch-off.php`. Not run | Yes, back to Souq | — |
 
 The first run of `import-staged.php` also added the build's 52 Variables and 89 class selectors next to
@@ -106,25 +122,43 @@ store's own logo setting.
 out. Breakdance builds the image from the URLs saved in the page, so it works as it is. If the owner
 allows one media file, copy it in at switch-on and remap the URLs, as 7S's `import-staged.php` does.
 
-## Switching on (the owner's decision)
+## What switch-on changed
 
-`switch-on.php` saves every old value in the record first, then:
+`switch-on.php` saved every old value in the record first, then:
 
-- adds the Variables and classes;
-- sets the library build's global settings, Glowply colour file and scheme CSS;
-- names El Barry in `glowply_onboarding_template`;
-- switches the El Barry templates on and Souq's 306–309 off;
-- publishes page 331 and makes it the front page.
+- added the Variables and classes;
+- set the library build's global settings, Glowply colour file and scheme CSS;
+- named El Barry in `glowply_onboarding_template`;
+- switched the El Barry templates on and Souq's 306–309 off (not deleted);
+- published page 331 and made it the front page.
 
-`switch-off.php` puts everything back. Both follow 7S's scripts, which ran on a store, but these two
-have not run yet.
+The settings diff after switch-on shows exactly those options, plus four that move on their own:
+WooCommerce's background-job lock, `rewrite_rules` (rebuilt when the front page changed), and two
+Glowply dashboard checks that save when they last ran (`glowply_steps_report`, `glowply_storefront_lock`).
 
-Questions for the owner that come with switch-on:
+`switch-off.php` puts everything back from the record (not run; it follows 7S's, which ran on a store).
 
-- **Settings:** switch-on changes design settings (global settings, colours, front page). The prompt
-  said to change no settings, so it needs the owner's word.
+### The shipping note (fixed after switch-on)
+
+The store has shipping rates, so Glowply's shipping feature (glowply-dashboard) appends
+«الشحن: 50,00 EGP» inside the book page's price row. The old price there has `order: 1`, so the note
+landed between the two prices. The library has no shipping rates and never showed it.
+
+- **The fix:** on the library first, a child of `glowplylib-pdp-price`, `& .glowply-ship-pnote`
+  (flex-basis 100%, order 2), added with insert-stylesheet (`../build/site/templates/templates.css`).
+  Then `price-note.php` copied that one selector onto the store, after checking the store's copy
+  was the imported one. Its old value is in the record.
+- **The result:** the sale price and the old price share a line, and the shipping cost sits under them.
+  Tried first in headless Chrome on the live page: stacking the price vertically (the element's own
+  setting) would still have put the note between the prices.
+
+## Still open
+
 - **Prices** show «150,00 EGP» (2 decimals, the store's setting). The library shows 0 decimals. Whole
   pounds would be a store setting: the client's or the owner's call.
 - **Category images:** the store's two categories have none, so the banners show the name and the
   doodle only. The library's drawings could be given to them, but that's editing categories and adding
   media.
+- **The hero drawing loads from the library** (assumed; see above). Media 9 on site 154 must stay.
+- **The Souq posts** (templates 306–309, blocks 300–305, the old home page 310) are switched off, not
+  deleted.

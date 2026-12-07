@@ -49,6 +49,13 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
   diff the names (`clients/elbarry-library/import/counts.php`). Keep the import's record in a file
   under `~`, not in an option, so the diff stays empty. Compare the live pages too, logged out, with
   nonces masked. WooCommerce's related products shuffle on every load, so they always differ.
+- **Glowply's shipping note sits inside the price row.** A store with shipping rates gets
+  `<span class="glowply-ship-pnote">الشحن: …</span>` (glowply-dashboard) appended to the product price.
+  The old price (`del`) has `order: 1` in that flex row, so on a sale price the note lands between the
+  two prices. The library has no shipping rates, so it never shows there. Give the template's price
+  class a child `& .glowply-ship-pnote { order: 2; flex-basis: 100%; }`. Learned on El Barry, 2026-12-07
+  (`clients/elbarry-library/build/site/templates/templates.css`). It belongs in the platform, really:
+  every template with a sale price would show it.
 - **A library image can stay on the library.** Breakdance builds an Image element's `<img>` from the
   URL, sizes and srcset saved in the page, not from the media library. When the store's media may not
   be touched, keep the library URL (and don't remove it from the library).

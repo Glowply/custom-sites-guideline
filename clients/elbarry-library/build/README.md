@@ -9,7 +9,7 @@ glowplylibrary.com, and where the import stands.
 - **First built on:** the library's main site (blog 1). It held no other design or seeds (checked
   2026-12-07, before seeding). Nothing that was already there was edited, switched off or deleted, and
   no site setting was changed. That first build's page (361) is now a draft.
-- **On the client's store: staged, not switched on** (2026-12-07). See `../import/README.md`.
+- **On the client's store: live** since 2026-12-07 (switched on with the owner's OK). See `../import/README.md`.
 
 ## The first build, on the main site
 
@@ -72,15 +72,15 @@ node, the same abilities the MCP tools call.
 - Not checked: the cart drawer and search overlay opened, English at `/en/`, and the shop, product,
   cart and checkout pages (this template ships only the home page, header and footer).
 
-## Import into the client's store: staged
+## Import into the client's store: done
 
 The prompt first gave no way into the store, so the import stopped there. SSH came on 2026-12-07. The
-import is now staged on the store, switched off, with the counts before and after:
-`../import/README.md`.
+import was staged on the store, switched off, then switched on with the owner's OK. The counts before
+and after: `../import/README.md`.
 
 What the store held before, read from its public API without logging in (2026-12-07): 4 products,
 2 categories (أدب مترجم, علم نفس; neither has an image), 7 public media files; orders couldn't be read
 without logging in. The SSH counts agree and add 0 orders.
 
 The store's home page as it was, logged out: `shots/store-now-1440.png`, `-390.png`, `-320.png` (the
-imported «سوق» template; not committed). It still looks like that: switching on waits for the owner.
+imported «سوق» template; not committed).

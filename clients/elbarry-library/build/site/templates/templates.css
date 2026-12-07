@@ -49,6 +49,12 @@
 .glowplylib-pdp-price:empty {
   display: none;
 }
+/* A store with shipping rates gets Glowply's shipping note (glowply-ship-pnote) inside the price row.
+   The old price there has order 1, so without this the note lands between the two prices. */
+.glowplylib-pdp-price .glowply-ship-pnote {
+  order: 2;
+  flex-basis: 100%;
+}
 .glowplylib-pdp-excerpt:empty {
   display: none;
 }

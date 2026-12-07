@@ -1,7 +1,8 @@
 <?php
 /**
  * Switch the staged El Barry design on. Run only on the owner's OK: what visitors see changes here.
- * Written 2026-12-07 after the staged import, from 7S's tested switch-on.php; NOT RUN YET.
+ * Written 2026-12-07 after the staged import, from 7S's tested switch-on.php. Run on 2026-12-07 at
+ * 16:41 UTC with the owner's OK («شغّله»).
  *  - the build's 52 Variables and 89 class selectors are added next to Souq's (kept out of the staged
  *    import: they put the build's fonts and CSS on every page);
  *  - global settings, glowply_template_colors and glowply_store_scheme_css from the library build;
