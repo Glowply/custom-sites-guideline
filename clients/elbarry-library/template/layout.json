@@ -1,7 +1,1 @@
-{
-  "template": "elbarry-library",
-  "card_ratio": "3/4",
-  "media_ratio": "3/4",
-  "section_space": "clamp(40px, 5vw, 72px)",
-  "radius": "8px"
-}
+{"template":"elbarry-library","card_ratio":"4/5","media_ratio":"1/1","section_space":"clamp(26px, 3vw, 34px)","radius":"4px"}

@@ -5,7 +5,7 @@
     "format": "glowply-template-type/0.1",
     "template": "elbarry-library",
     "fonts": {
-      "heading": "gfont-cairo",
+      "heading": "gfont-baloobhaijaan2",
       "body": "gfont-tajawal"
     },
     "weights": {
@@ -13,9 +13,9 @@
       "bodyStrong": 700
     },
     "leading": {
-      "body": 1.8,
-      "ui": 1.45,
-      "heading": 1.5
+      "body": 1.6,
+      "ui": 1.4,
+      "heading": 1.45
     },
     "scale": {
       "base": 16,
@@ -29,7 +29,7 @@
   "variables": {
     "store-font-heading": {
       "type": "font_family",
-      "value": "gfont-cairo"
+      "value": "gfont-baloobhaijaan2"
     },
     "store-font-body": {
       "type": "font_family",
@@ -37,7 +37,7 @@
     },
     "store-font-heading-scale": {
       "type": "number",
-      "value": 0.929
+      "value": 1.054
     },
     "store-font-body-scale": {
       "type": "number",
@@ -54,25 +54,25 @@
     "store-leading-body": {
       "type": "unit",
       "value": {
-        "number": "1.8",
+        "number": "1.6",
         "unit": "custom",
-        "style": "1.8"
+        "style": "1.6"
       }
     },
     "store-leading-ui": {
       "type": "unit",
       "value": {
-        "number": "1.45",
+        "number": "1.4",
         "unit": "custom",
-        "style": "1.45"
+        "style": "1.4"
       }
     },
     "store-leading-heading": {
       "type": "unit",
       "value": {
-        "number": "1.5",
+        "number": "1.45",
         "unit": "custom",
-        "style": "1.5"
+        "style": "1.45"
       }
     },
     "store-text-sm": {

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CLIENT = resolve(HERE, '..', '..');
 const T = join(CLIENT, 'template');
-const out = resolve(process.argv[2] || join(HERE, '..', 'home-v1.html'));
+const out = resolve(process.argv[2] || join(HERE, '..', 'home-v2.html'));
 
 const colorsCss = readFileSync(join(T, 'out', 'elbarry-library.css'), 'utf8');
 const firstPalette = colorsCss.split(/\n\/\* elbarry-library \/ (?!original)/)[0];
@@ -21,7 +21,7 @@ const typeSeed = JSON.parse(readFileSync(join(T, 'type-seed.json'), 'utf8'));
 const typeFile = JSON.parse(readFileSync(join(T, 'type.json'), 'utf8'));
 const layout = JSON.parse(readFileSync(join(T, 'layout.json'), 'utf8'));
 
-const FONT_NAMES = { 'gfont-cairo': "'Cairo', sans-serif", 'gfont-tajawal': "'Tajawal', sans-serif" };
+const FONT_NAMES = { 'gfont-baloobhaijaan2': "'Baloo Bhaijaan 2', sans-serif", 'gfont-tajawal': "'Tajawal', sans-serif" };
 const typeVars = Object.entries(typeSeed.variables).map(([k, v]) => {
   let val = typeof v.value === 'object' ? v.value.style : v.value;
   if (v.type === 'font_family') val = FONT_NAMES[val] || val;
@@ -63,15 +63,26 @@ img { max-width: 100%; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--store-focus); outline-offset: 2px; }
 
 /* Element settings set with edit-post in the build (not template CSS) */
-.site-logo { display: block; width: 64px; height: 64px; border-radius: 4px; }
-.site-logo-lg { width: 88px; height: 88px; }
-@media (max-width: 767px) { .site-logo { width: 48px; height: 48px; } .site-logo-lg { width: 72px; height: 72px; } }
-.bde-wooproductslist-new.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 4; --bde-woo-products-list-gap: 20px; }
-@media (max-width: 767px) { .bde-wooproductslist-new.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 2; --bde-woo-products-list-gap: 12px; } }
-@media (max-width: 479px) { .bde-wooproductslist-new.breakdance-woocommerce { --bde-woo-products-list-gap: 8px; } }
+.site-logo { display: block; width: 76px; height: 76px; border-radius: 10px; }
+.site-logo-lg { width: 128px; height: 128px; border-radius: 14px; }
+@media (max-width: 767px) { .site-logo { width: 54px; height: 54px; border-radius: 8px; } .site-logo-lg { width: 110px; height: 110px; } }
+/* Products List element: slider layout, slides per view 6/5/4/3/2, 22px between (14px on small phones) */
+.rail-list.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 6; --bde-woo-products-list-gap: 22px; }
+@media (max-width: 1119px) { .rail-list.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 5; } }
+@media (max-width: 1023px) { .rail-list.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 4; } }
+@media (max-width: 767px) { .rail-list.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 3; } }
+@media (max-width: 479px) { .rail-list.breakdance-woocommerce { --bde-woo-products-list-products-per-row: 2; --bde-woo-products-list-gap: 14px; } }
+
+/* Stand-ins for the slider's own arrows (Breakdance draws them; with 4 books there is nothing to slide, so they show disabled) */
+.rail-mock { display: grid; padding-block: 14px 4px; }
+.rail-mock > * { grid-area: 1 / 1; }
+.rail-arrow { z-index: 2; align-self: center; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--store-border); border-radius: 6px; background: var(--store-bg); color: var(--store-brand-text); box-shadow: 0 3px 10px var(--store-shadow); opacity: .4; }
+.rail-prev { justify-self: start; margin-inline-start: -14px; }
+.rail-next { justify-self: end; margin-inline-end: -14px; }
+@media (max-width: 479px) { .rail-arrow { display: none; } }
 
 /* Stand-ins for the search and mini-cart markers' toggles (Breakdance + storefront.css draw the real ones) */
-.marker-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--store-radius); background: transparent; color: var(--store-text); cursor: pointer; }
+.marker-btn { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 `;
 
 // The native product card is drawn by Breakdance's WooCommerce CSS and Glowply's storefront stylesheet,
@@ -86,9 +97,15 @@ const vendorLinks = [
 ].map((h) => `<link rel="stylesheet" href="${h}">`).join('\n');
 
 let sections = readFileSync(join(HERE, 'home-sections.html'), 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '');
-const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
-sections = sections.replace(/src="\.\.\/content\/photos\/([^"]+)"/g, (_, f) => {
-  const b64 = readFileSync(join(CLIENT, 'content', 'photos', f)).toString('base64');
+// Product rows: the native cards (native-cards.html, the store's output today) inside the slider stand-in.
+const cards = readFileSync(join(HERE, 'native-cards.html'), 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '');
+const arrow = (cls, d, label) => `<button class="rail-arrow ${cls}" type="button" disabled aria-label="${label}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+sections = sections.replace(/<div class="rail" bd-woo="products"([^>]*)><\/div>/g, (_, attrs) =>
+  `<div class="rail-mock"${attrs}>${arrow('rail-prev', 'm9 18 6-6-6-6', 'السابق')}<div class="bde-wooproductslist rail-list breakdance-woocommerce"><div class="woocommerce"><ul class="products">${cards}</ul></div></div>${arrow('rail-next', 'm15 18-6-6 6-6', 'التالي')}</div>`);
+
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+sections = sections.replace(/src="\.\.\/content\/((?:photos|art)\/[^"]+)"/g, (_, f) => {
+  const b64 = readFileSync(join(CLIENT, 'content', f)).toString('base64');
   return `src="data:${MIME[extname(f).toLowerCase()]};base64,${b64}"`;
 });
 
@@ -97,10 +114,10 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتبة البري — الصفحة الرئيسية (موكاب v1)</title>
+<title>مكتبة البري — الصفحة الرئيسية (موكاب v2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=Tajawal:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700&family=Tajawal:wght@400;700&display=swap">
 ${vendorLinks}
 <style id="platform">${platform}</style>
 </head>

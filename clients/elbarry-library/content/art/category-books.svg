@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130">
+        <ellipse cx="80" cy="118" rx="74" ry="6" fill="#000" opacity=".08"/>
+        <rect x="20" y="98" width="92" height="16" rx="2" fill="#2E86AB"/>
+        <rect x="28" y="82" width="80" height="16" rx="2" fill="#F18F01"/>
+        <rect x="16" y="66" width="86" height="16" rx="2" fill="#AF0E17"/>
+        <rect x="30" y="50" width="70" height="16" rx="2" fill="#3B8B5A"/>
+        <g stroke="#fff" stroke-width="2" opacity=".6"><path d="M30 106h62M38 90h52M26 74h58M40 58h44"/></g>
+        <g transform="translate(110 22) rotate(-10)">
+          <path d="M0 8Q20 0 40 8V50Q20 42 0 50Z" fill="#FFF8EC" stroke="#AF0E17" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M40 8Q60 0 80 8V50Q60 42 40 50Z" fill="#FFF8EC" stroke="#AF0E17" stroke-width="2.5" stroke-linejoin="round"/>
+          <g stroke="#E3B04B" stroke-width="2" stroke-linecap="round"><path d="M8 18h24M8 26h24M8 34h18M48 18h24M48 26h24M48 34h18"/></g>
+        </g>
+        <path d="M166 6l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#F2C14E"/>
+        <path d="M104 10l2 4 4 .6-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.6z" fill="#F18F01"/>
+        <circle cx="186" cy="44" r="4" fill="#2E86AB"/><circle cx="96" cy="40" r="3" fill="#AF0E17"/>
+        <path d="M150 90q10-14 22-6t22-4" fill="none" stroke="#3B8B5A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>
+</svg>

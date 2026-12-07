@@ -1,8 +1,1 @@
-{
-  "format": "glowply-template-type/0.1",
-  "template": "elbarry-library",
-  "fonts": { "heading": "gfont-cairo", "body": "gfont-tajawal" },
-  "weights": { "heading": 700, "bodyStrong": 700 },
-  "leading": { "body": 1.8, "ui": 1.45, "heading": 1.5 },
-  "scale": { "base": 16, "ratio": { "desktop": 1.25, "tablet": 1.2, "phone": 1.18 } }
-}
+{"format":"glowply-template-type/0.1","template":"elbarry-library","fonts":{"heading":"gfont-baloobhaijaan2","body":"gfont-tajawal"},"weights":{"heading":700,"bodyStrong":700},"leading":{"body":1.6,"ui":1.4,"heading":1.45},"scale":{"base":16,"ratio":{"desktop":1.25,"tablet":1.2,"phone":1.18}}}

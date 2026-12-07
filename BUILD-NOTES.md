@@ -76,6 +76,15 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
   The third maps `--bde-brand-primary-color`, the fonts and the links to the `--store-*` tokens. Without it, the card's button and prices render bare. Example: `clients/elbarry-library/mockups/build/build-mockup.mjs`.
 - **An `<img>` with width and height attributes ignores `aspect-ratio`** unless the CSS also sets `height: auto`.
 
+## Library templates (when the template rules apply)
+
+- **A global `fill` extra is checked against its `on` token in every scheme.** check-colors failed a footer fill with `on: "text"` in the inverse and media schemes, where `--store-text` is light. For a fill that only sits in one scheme, give it `scope: "scheme"` and `ensure: {on: ["token:text"], min: 4.5}`. Base it on a token that changes with the scheme (`token:surface`), not on an input. Example: `clients/elbarry-library/template/colors.json`, `footer`.
+- **A label on an accent-coloured fill uses `on-accent`.** `brand-text` on a yellow fill fails (about 4.0).
+- **Patterns in token colours: CSS masks.** Put the shape in a data-URI SVG as `mask-image` on a `::before`, and set its `background-color` to a token or `--store-x-*` extra. The SVG needs no colour of its own, so the lint finds no colour literal and the pattern follows every palette. Stripes are a `repeating-linear-gradient` of the same token. Leave out `opacity`: pick a softer token or extra instead, or the lint warns.
+- **Corner decorations without `inset-inline`.** The rules forbid `inset-inline` (and html-to-page flips it anyway). Make the box a one-cell grid, put the decoration and the content both in `grid-area: 1 / 1`, and place the decoration with `justify-self: end` / `align-self: end` and negative logical margins. It follows the reading direction.
+- **A title across a box's top border:** `margin-block-start: calc(-0.5lh - 4px)` on the title, and `background-color: var(--store-bg)` on the title so it hides the border behind it. `lh` follows the title's line height, so it stays centred on the border at every size.
+- **Drawings taken from an owner's HTML prototype:** save each inline `<svg>` (and any `<symbol>` it uses, inlined into its `<defs>`) as a standalone file with its literal colours, and use it as an image. They're pictures, so they don't go through the colour tokens. Example: `clients/elbarry-library/content/art/`.
+
 ## Speed
 
 - **Effects the browser draws are slow on phones:** SVG filters, `feTurbulence` textures and halftone filters. Render them ahead of time:

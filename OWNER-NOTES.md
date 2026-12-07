@@ -8,6 +8,15 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-12-07 — مكتبة البري / El Barry Library (elbarry-library.myglowply.com, template `elbarry-library`)
+
+- **A reference site, exactly.** «عايزه اعمل زي الموقع ده بظبط https://www.thebookhome.com» (in a prompt that also asked for a simple store built under the library's template rules). v1 took that site's look and layout (red, white and cream, outlined section titles, a red panel beside the newest books, cream category banners, a price row, a cream footer). It left out its content and brand, its sliders and animation, and anything the store doesn't have (BRIEF.md, "Taste").
+- **Make the owner's own prototype exactly.** «اعمل ده بظبط» (with an HTML prototype of the home page in the logo's red, cream and yellow, Lalezar headings, a three-panel hero, four book rows, six category banners and a cream footer). This beats the thebookhome.com note: the owner's prototype is now the reference. v2 follows its colours, layout, decoration and wording. Two things still win, because that session's prompt said so ("the Glowply template rules … win over the repo"; "never invent a claim about the client"):
+  - the template rules: native card, offered fonts, no wishlist, carousel, burger drawer or typed payment chips;
+  - the store's real content: only its 2 categories, no publisher, best-seller or featured rows, and no offers or delivery lines nobody gave.
+
+  List every difference for the owner in REVIEWS.md, split into "the store doesn't have it" and "the template rules don't allow it", so they can lift a template rule if they want. The prototype's drawings can be reused: they're in `clients/elbarry-library/content/art/` as standalone SVGs. The prototype itself stays in `private/`.
+
 ## 2026-12-01 — 7S Digital Book (7s-digital-book.myglowply.com, template `7s-digital-book`)
 
 - **Import the library build into the client's store.** "import it into the client's store" (with SSH to the library and to the client's store, no "test or live" line). Staged first, as the Rona note says: everything imported switched off, then switched on with the owner's OK (`clients/7s-digital-book/import/README.md`).

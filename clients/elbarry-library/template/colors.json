@@ -2,35 +2,159 @@
   "format": "glowply-template-colors/0.1",
   "template": "elbarry-library",
   "tone": "light",
-  "extras": {},
+  "extras": {
+    "cta": {
+      "cssName": "store-x-cta",
+      "scope": "global",
+      "label": {
+        "ar": "زرار البانر",
+        "en": "Banner button"
+      },
+      "job": "Fill of the one call-to-action on the cream hero banner; its label uses store-on-accent.",
+      "use": "fill",
+      "on": "on-accent",
+      "rule": {
+        "rule": "input",
+        "from": "input:accent"
+      }
+    },
+    "wave": {
+      "cssName": "store-x-wave",
+      "scope": "global",
+      "label": {
+        "ar": "موجة الخلفية",
+        "en": "Background wave"
+      },
+      "job": "The soft grey wave shape behind the product rows.",
+      "use": "decorative",
+      "rule": {
+        "rule": "mix",
+        "a": "token:bg",
+        "b": "#000000",
+        "amount": 0.047
+      }
+    },
+    "footer": {
+      "cssName": "store-x-footer",
+      "scope": "scheme",
+      "label": {
+        "ar": "خلفية الفوتر",
+        "en": "Footer background"
+      },
+      "job": "Background of the footer band on the white page, a warmer cream than the surface; its text uses store-text.",
+      "use": "fill",
+      "on": "text",
+      "rule": {
+        "rule": "mix",
+        "a": "token:surface",
+        "b": "input:accent",
+        "amount": 0.12,
+        "ensure": {
+          "on": [
+            "token:text"
+          ],
+          "min": 4.5
+        }
+      }
+    },
+    "pattern": {
+      "cssName": "store-x-pattern",
+      "scope": "global",
+      "label": {
+        "ar": "نقشة البانرات الحمرا",
+        "en": "Red panel pattern"
+      },
+      "job": "Decorative lines: the wavy pattern and stripes on the brand-coloured hero panels.",
+      "use": "decorative",
+      "rule": {
+        "rule": "mix",
+        "a": "token:brand",
+        "b": "input:accent",
+        "amount": 0.2
+      }
+    }
+  },
   "palettes": [
     {
       "id": "original",
-      "name": { "ar": "أحمر وكريمي", "en": "Red and cream" },
-      "note": { "ar": "ألوان اللوجو: أحمر غامق وكريمي على أبيض", "en": "The logo's colours: deep red and cream on white" },
-      "inputs": { "brand": "#AE0F18", "button": "#AE0F18", "accent": "#AE0F18", "bg": "#FFFFFF" },
-      "pins": { "surface": "#F6EDD7" }
+      "name": {
+        "ar": "أحمر وكريمي",
+        "en": "Red and cream"
+      },
+      "note": {
+        "ar": "ألوان اللوجو: أحمر غامق وكريمي، ولمسة أصفر",
+        "en": "The logo's colours: deep red and cream, with a touch of yellow"
+      },
+      "inputs": {
+        "brand": "#AF0E17",
+        "button": "#AF0E17",
+        "accent": "#F5B700",
+        "bg": "#FFFFFF"
+      },
+      "pins": {
+        "surface": "#F6EBD6",
+        "text": "#444444"
+      }
     },
     {
       "id": "navy",
-      "name": { "ar": "كحلي", "en": "Navy" },
-      "note": { "ar": "كحلي غامق مع بيج فاتح", "en": "Deep navy with light beige" },
-      "inputs": { "brand": "#1D2B4C", "button": "#1D2B4C", "accent": "#1D2B4C", "bg": "#FFFFFF" },
-      "pins": { "surface": "#F3EEE4" }
+      "name": {
+        "ar": "كحلي",
+        "en": "Navy"
+      },
+      "note": {
+        "ar": "كحلي غامق مع بيج ودهبي",
+        "en": "Deep navy with beige and gold"
+      },
+      "inputs": {
+        "brand": "#1E3A5F",
+        "button": "#1E3A5F",
+        "accent": "#E9B949",
+        "bg": "#FFFFFF"
+      },
+      "pins": {
+        "surface": "#F3EEE4"
+      }
     },
     {
       "id": "green",
-      "name": { "ar": "أخضر غامق", "en": "Deep green" },
-      "note": { "ar": "أخضر غامق مع كريمي", "en": "Deep green with cream" },
-      "inputs": { "brand": "#1F4D3A", "button": "#1F4D3A", "accent": "#1F4D3A", "bg": "#FFFFFF" },
-      "pins": { "surface": "#F2EFE3" }
+      "name": {
+        "ar": "أخضر غامق",
+        "en": "Deep green"
+      },
+      "note": {
+        "ar": "أخضر غامق مع كريمي ودهبي",
+        "en": "Deep green with cream and gold"
+      },
+      "inputs": {
+        "brand": "#2F4A3A",
+        "button": "#2F4A3A",
+        "accent": "#D9A441",
+        "bg": "#FFFFFF"
+      },
+      "pins": {
+        "surface": "#F3E9D2"
+      }
     },
     {
       "id": "coffee",
-      "name": { "ar": "بني", "en": "Coffee" },
-      "note": { "ar": "بني دافي مع بيج", "en": "Warm brown with beige" },
-      "inputs": { "brand": "#5A3522", "button": "#5A3522", "accent": "#5A3522", "bg": "#FFFFFF" },
-      "pins": { "surface": "#F5EDE2" }
+      "name": {
+        "ar": "بني",
+        "en": "Coffee"
+      },
+      "note": {
+        "ar": "بني دافي مع بيج ودهبي",
+        "en": "Warm brown with beige and gold"
+      },
+      "inputs": {
+        "brand": "#7A1E12",
+        "button": "#7A1E12",
+        "accent": "#E3B04B",
+        "bg": "#FFFFFF"
+      },
+      "pins": {
+        "surface": "#F6E7C8"
+      }
     }
   ]
 }

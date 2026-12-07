@@ -2,7 +2,7 @@
 
 Intake on 2026-12-07 from the session prompt, the client's store as it stands, and the logo and book photos the owner supplied. Nothing here came from talking to the client yet. Anything marked **assumed** is our choice and needs the client's OK.
 
-**Status:** direction (one mockup shown, waiting for approval)
+**Status:** review round 1 (mockup v2, built from the owner's own prototype, waiting for approval)
 **Store:** https://elbarry-library.myglowply.com/ · domain at launch: not given (**assumed**: stays on the Glowply subdomain for now)
 **Deadline:** none given
 **Slug and template id:** `elbarry-library` (**assumed**: the prompt left the template id blank)
@@ -18,7 +18,7 @@ Intake on 2026-12-07 from the session prompt, the client's store as it stands, a
 - **Returns:** unknown. No returns promise on the site.
 - **WhatsApp:** unknown. No WhatsApp button until the client gives a number (it goes in private/).
 - **Pages:** the home page is what this build makes. The shop, category, product, cart, checkout and account pages are the store's own (WooCommerce, styled by Glowply), and the template only colours them. About, contact and policy pages are still to come: the client must write them.
-- **What the site must do that a template doesn't:** look like the client's red-and-cream logo, in the spirit of thebookhome.com (below).
+- **What the site must do that a template doesn't:** look like the owner's own prototype of the home page (below), in the logo's red and cream.
 
 ## Taste
 
@@ -30,6 +30,10 @@ Intake on 2026-12-07 from the session prompt, the client's store as it stands, a
     - wishlist hearts (the store has no wishlist);
     - best-seller rows (no sales data, and the template rules forbid them);
     - repeated product rails (there are only 4 books).
+- **The owner's own prototype (round 1, 2026-12-07):** after v1, the owner sent an HTML prototype of the home page with «اعمل ده بظبط» ("make this exactly"). It replaces thebookhome.com as the reference. The prototype is kept in `private/` and not committed. REVIEWS.md (round 1) lists what v2 took from it and what it left out, and why. In short:
+  - **Taken:** its colours, layout, decoration and wording.
+  - **Left out, because the store doesn't have it:** categories, rows, offers and claims the store doesn't have.
+  - **Left out, because the template rules don't allow it:** the hand-made cards, the carousel, Lalezar, the wishlist, the burger drawer, and the typed payment and social chips.
 - **Sites they don't like, and why:** not given.
 - **Words for how it should feel:** not given. **Assumed:** clean, ordinary, warm, a real bookshop.
 
@@ -39,18 +43,21 @@ Every line of the mockup is either the client's own store data or plain navigati
 
 | Text on the page | Source |
 |---|---|
-| «روايات مترجمة وكتب علم نفس» | The store's two categories, أدب مترجم and علم نفس (2026-12-07) |
+| «رحلتك مع القراءة تبدأ من هنا» | The owner's prototype; a greeting, not a claim |
+| «روايات مترجمة وكتب علم نفس!» and the footer line «مكتبة أونلاين للروايات المترجمة وكتب علم النفس» | The store's two categories, أدب مترجم and علم نفس (2026-12-07). The prototype's line named kids' books and stationery, which the store doesn't sell |
 | Book names, prices and sale prices | The store's products, as the store prints them (2026-12-07) |
-| «وصل حديثًا: آخر الكتب اللي نزلت على المكتبة» | The product row is "newest" (sorted by date), so it's true by construction |
+| «وصل حديثًا: آخر الكتب اللي نزلت على المكتبة» and the row «أحدث الإصدارات» | The row is "newest" (sorted by date), so it's true by construction |
+| «عروض مكتبة البري» | The row shows on-sale books only, so it's true by construction (all 4 books are on sale today) |
 | Browse by price (100, 150 and 200 EGP) | Links to the shop filtered by price, nothing promised |
 
-Not on the page, because nobody has told us: delivery times, cash on delivery, returns, "original copies", best-sellers, reviews, a phone number, an address.
+Not on the page, because nobody has told us: delivery times, cash on delivery, returns, "original copies", best-sellers, reviews, a phone number, an address. Also not on the page, though the owner's prototype has them: «إصدارات مكتبة البري» (it would say the shop publishes books), the hero slides' offers, and categories the store doesn't have.
 
 ## Notes
 
 - **products.csv not used.** The prompt pointed to a products.csv in Downloads. It's a clothing catalogue (sweatshirts, sets and dresses, P01–P33), not this bookshop's, so we didn't use it. Ask the owner whether it was attached by mistake. Adding products to the client's store is out of scope anyway: the prompt allows the import only.
-- **Hero photo** (**assumed**): a stock photo of an open book and tea (Pixabay 2597033, by StockSnap, Pixabay licence), the same photo template-guideline's souq books demo uses. The client sent no shop or lifestyle photos. Replace it with the client's own photo if they have one.
+- **Hero drawing:** v2's hero uses the book-cart drawing from the owner's prototype (`content/art/hero-books-cart.svg`). v1's stock photo (`content/photos/hero-books-tea.jpg`, Pixabay 2597033, by StockSnap, Pixabay licence) is no longer used. It stays only because v1 is kept for the record.
 - **Logo:** the owner supplied it (original in private/). The resized copy is in content/photos/.
 - **Prices** show as the store prints them today: "150,00 EGP" and the badge «تخفيض!». Showing «150 ج.م» would need a store setting (decimals and currency symbol). The prompt says to change no store settings, so we've left it for the client.
-- **Category images:** the store's two categories have none, so the category tiles use the category name and an icon. Adding images would mean editing categories, which this job may not do.
-- **Fonts** (**assumed**): Cairo for headings and Tajawal for body text, both free on Google Fonts. The client named none.
+- **Category images:** the store's two categories have none. The banners show the category name, the red corner circle and a doodle until the client adds an image to each category. Adding images would mean editing categories, which this job may not do. The prototype's drawings, ready to use, are `content/art/category-books.svg` (for أدب مترجم) and `content/art/category-psychology.svg` (for علم نفس).
+- **Fonts** (**assumed**): Baloo Bhaijaan 2 for headings and Tajawal for body text, both free on Google Fonts and both offered by the library (its "Playful" pair). The owner's prototype uses Lalezar for headings, which the library doesn't offer; Baloo Bhaijaan 2 is the closest offered face (rounded and heavy). v1 used Cairo.
+- **Card ratio** (**assumed**): 4/5, so the covers sit in a slightly taller white frame, as in the prototype.
