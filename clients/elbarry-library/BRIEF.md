@@ -2,7 +2,7 @@
 
 Intake on 2026-12-07 from the session prompt, the client's store as it stands, and the logo and book photos the owner supplied. Nothing here came from talking to the client yet. Anything marked **assumed** is our choice and needs the client's OK.
 
-**Status:** review round 1 (mockup v2, built from the owner's own prototype, waiting for approval)
+**Status:** build (mockup v2 approved 2026-12-07; building on glowplylibrary.com, then the import)
 **Store:** https://elbarry-library.myglowply.com/ · domain at launch: not given (**assumed**: stays on the Glowply subdomain for now)
 **Deadline:** none given
 **Slug and template id:** `elbarry-library` (**assumed**: the prompt left the template id blank)

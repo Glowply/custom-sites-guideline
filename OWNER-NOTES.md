@@ -16,6 +16,7 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
   - the store's real content: only its 2 categories, no publisher, best-seller or featured rows, and no offers or delivery lines nobody gave.
 
   List every difference for the owner in REVIEWS.md, split into "the store doesn't have it" and "the template rules don't allow it", so they can lift a template rule if they want. The prototype's drawings can be reused: they're in `clients/elbarry-library/content/art/` as standalone SVGs. The prototype itself stays in `private/`.
+- **v2 approved.** "Approved, build it" (2026-12-07): build the library template `elbarry-library` from mockup v2, then import it into the client's store.
 
 ## 2026-12-01 — 7S Digital Book (7s-digital-book.myglowply.com, template `7s-digital-book`)
 

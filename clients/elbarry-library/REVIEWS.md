@@ -54,7 +54,7 @@ Every time the client or the owner sees work, log it here: what they saw, what t
   - type: check-type, passed;
   - lint: 0 fail, 0 warn;
   - screenshots at 1440, 390 and 320: no sideways scroll, no broken images, only "EGP" in English.
-- **Answer:** pending.
+- **Answer:** approved. "Approved, build it" (2026-12-07). Built on glowplylibrary.com as template `elbarry-library`.
 
 ## Round 2 — <date>
 
