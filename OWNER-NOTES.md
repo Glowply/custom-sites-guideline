@@ -17,6 +17,11 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
   List every difference for the owner in REVIEWS.md, split into "the store doesn't have it" and "the template rules don't allow it", so they can lift a template rule if they want. The prototype's drawings can be reused: they're in `clients/elbarry-library/content/art/` as standalone SVGs. The prototype itself stays in `private/`.
 - **v2 approved.** "Approved, build it" (2026-12-07): build the library template `elbarry-library` from mockup v2, then import it into the client's store.
+- **A template is its own library site, with the store's books and categories on it.** «انت ضيفت الموقع فين عشان مش لاقياه في glowply library, و عايزاك تضيف المنتجات اللي في الموقع ده https://elbarry-library.myglowply.com/ وتظبط الكاتجوريز» (2026-12-07, after the build went onto a page of the library's main site). How to apply:
+  - The owner looks for a client template as its own subsite, `glowplylibrary.com/<slug>/`, like 7s-digital-book, rona and the others. A page on the main site (blog 1) can't be found there, so build on the subsite.
+  - Put the client's real books on that library site: names, prices, sale prices, covers and categories, read from the store.
+  - Set up the categories with their images showing (rule 8).
+  - This is library only: a template import carries no products (the Huda note).
 
 ## 2026-12-01 — 7S Digital Book (7s-digital-book.myglowply.com, template `7s-digital-book`)
 

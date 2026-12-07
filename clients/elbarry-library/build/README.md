@@ -8,6 +8,7 @@ glowplylibrary.com, and where the import stands.
   before seeding). Nothing that was already there was edited, switched off or deleted, and no site
   setting was changed.
 - **Not yet on the client's store:** see "Import" below.
+- **Moving to its own library site** (`glowplylibrary.com/elbarry-library/`, like the other templates), with the store's books and categories: waiting for the site to be created. See `site/README.md`.
 
 ## What's on the library
 
