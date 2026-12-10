@@ -1,6 +1,6 @@
 <?php
 /* عطور prototypes → Glowply library sites, step by step, with the builder's own abilities. After gen.php.
-     OT_SLUG=<slug> OT_STEP=media|catalog|css|header|footer|home|cards|shop|product|pages \
+     OT_SLUG=<slug> OT_STEP=media|catalog|css|header|footer|home|cards|shop|product|pages (extracats: see that step) \
        wp --url=glowplylibrary.com/<slug>/ --user=glowply eval-file ~/otour-build/build.php
    Works only on its own library site (the one whose path is the slug, made for this design). Each step records
    what it made in <slug>/record.json and refuses to run twice. Adds only; changes nothing it did not make,
@@ -142,13 +142,13 @@ try {
 
     case 'catalog':
       // Sample catalogue from the prototype (names, sizes, prices, badges, photos), library only.
-      foreach ($catalog['categories'] as $i => $c) {
+      foreach (array_merge($catalog['categories'], $cfg['extra_cats'] ?? []) as $i => $c) {
         if (!empty($rec['catalog']['categories'][$c['slug']])) { continue; }
         if (get_term_by('slug', $c['slug'], 'product_cat')) { throw new Exception("category {$c['slug']} exists already"); }
-        $r = wp_insert_term($c['name'], 'product_cat', ['slug' => $c['slug'], 'description' => $c['desc']]);
+        $r = wp_insert_term($c['name'], 'product_cat', ['slug' => $c['slug'], 'description' => $c['desc'] ?? '']);
         if (is_wp_error($r)) { throw new Exception("category {$c['slug']}: " . $r->get_error_message()); }
         update_term_meta($r['term_id'], 'order', $i + 1);
-        update_term_meta($r['term_id'], 'thumbnail_id', (int) $rec['media'][$c['img']]);
+        if (isset($c['img'])) { update_term_meta($r['term_id'], 'thumbnail_id', (int) $rec['media'][$c['img']]); }
         $rec['catalog']['categories'][$c['slug']] = $r['term_id']; $save();
       }
       $list = [];
@@ -245,6 +245,28 @@ try {
       foreach (o_nodes($pid) as $n) { if ($n['type'] === 'EssentialElements\\TermLoopBuilder') { o_edit($pid, [o_upd($n['id'], o_term_query(count($catalog['categories'])))]); } }
       o_ab('breakdance/set-home-page', ['post_id' => $pid]);
       $rec['done']['home'] = ['post' => $pid, 'sections' => $sids];
+      break;
+
+    case 'extracats':
+      // For a site catalogued before sites.php had 'extra_cats': make those categories and put this build's sample
+      // products in them as sites.php says. Touches only products this build made (_otour_sample).
+      $made = []; $moved = [];
+      foreach ($cfg['extra_cats'] ?? [] as $c) {
+        if (!empty($rec['catalog']['categories'][$c['slug']])) { continue; }
+        if (get_term_by('slug', $c['slug'], 'product_cat')) { throw new Exception("category {$c['slug']} exists already"); }
+        $r = wp_insert_term($c['name'], 'product_cat', ['slug' => $c['slug'], 'description' => $c['desc'] ?? '']);
+        if (is_wp_error($r)) { throw new Exception("category {$c['slug']}: " . $r->get_error_message()); }
+        update_term_meta($r['term_id'], 'order', 100 + count($made));
+        $rec['catalog']['categories'][$c['slug']] = $r['term_id']; $made[] = $c['slug']; $save();
+      }
+      foreach ($rec['catalog']['products'] ?? [] as $name => $pid) {
+        $slugs = $cfg['product_cats'][$name] ?? [];
+        if (!array_intersect($slugs, $made) || !get_post_meta($pid, '_otour_sample', true)) { continue; }
+        $w = wc_get_product($pid);
+        $w->set_category_ids(array_map(function ($s) use ($rec) { return (int) $rec['catalog']['categories'][$s]; }, $slugs));
+        $w->save(); $moved[] = $name;
+      }
+      $rec['done']['extracats'] = ['categories' => $made, 'products' => $moved];
       break;
 
     case 'cards':

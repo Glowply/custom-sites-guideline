@@ -90,7 +90,19 @@ $add = function ($media, $sel, $decls) use (&$rules, &$order) {
   if (!isset($rules[$k])) { $rules[$k] = [$media, $sel, []]; $order[] = $k; }
   foreach ($decls as [$p, $v]) { unset($rules[$k][2][$p]); $rules[$k][2][$p] = $v; }
 };
-$walk = function ($blocks, $media) use (&$walk, &$add, &$keyframes, &$extraCss, &$root, &$navDecls, $P, $MQ, &$report) {
+// A later declaration for the same selector wins wherever its media applies, as in the prototype's cascade: it
+// overrides the same property in earlier rules for that selector at a narrower breakpoint (written there too, as a store
+// import merges breakpoints and would keep a removed value). (The builder
+// writes every breakpoint after the base rules, so without this an early phone rule would beat a later base rule.)
+$mqWidth = function ($m) { return $m === '' ? PHP_INT_MAX : (preg_match('/max-width:\s*(\d+)px/', $m, $x) ? (int) $x[1] : -1); };
+$shadow = function ($media, $sel, $decls) use (&$rules, $mqWidth) {
+  $w = $mqWidth($media);
+  foreach ($rules as $k => [$m, $s, $d]) {
+    if ($s !== $sel || $m === $media || $mqWidth($m) > $w) { continue; }
+    foreach ($decls as [$p, $v]) { if (isset($rules[$k][2][$p])) { $rules[$k][2][$p] = $v; } }
+  }
+};
+$walk = function ($blocks, $media) use (&$walk, &$add, $shadow, &$keyframes, &$extraCss, &$root, &$navDecls, $P, $MQ, &$report) {
   foreach ($blocks as [$pre, $bodyCss]) {
     if (stripos($pre, '@font-face') === 0) { continue; }
     if (stripos($pre, '@keyframes') === 0) { $keyframes .= "$pre{" . $bodyCss . "}\n"; continue; }
@@ -114,7 +126,7 @@ $walk = function ($blocks, $media) use (&$walk, &$add, &$keyframes, &$extraCss, 
       if (preg_match('/\.' . $P . '-price s$/', $sel)) { $sels = [substr($sel, 0, -2) . ' del']; $d2[] = ['order', '1']; }
       // The add buttons are the store's own add-to-cart link inside our wrapper.
       foreach ($sels as $i => $s) { $sels[$i] = preg_replace('/\.' . $P . '-(add-circle|add-full)((?::hover|\.' . $P . '-done)*)/', '.' . $P . '-$1.bde-woo-loop-cart-button a.button.button$2', $s); }
-      foreach ($sels as $s) { $add($media, $s, $d2); }
+      foreach ($sels as $s) { $shadow($media, $s, $d2); $add($media, $s, $d2); }
     }
   }
 };
@@ -224,9 +236,17 @@ foreach (['add-circle', 'add-full'] as $k) {
     'background' => 'transparent', 'border' => '0', 'border-radius' => '0', 'box-shadow' => 'none', 'font-family' => 'inherit', 'font-size' => 'inherit', 'font-weight' => 'inherit',
     'line-height' => 'inherit', 'letter-spacing' => 'inherit', 'text-transform' => 'none', 'text-decoration' => 'none', 'text-align' => 'center', 'transition' => 'none', 'cursor' => 'pointer'];
   if ($k === 'add-circle') { $base['font-size'] = '0'; }
+  // A full-width button stretches across its card, as the prototype's <button> does in the card's column.
+  if ($k === 'add-full') { $base['display'] = 'flex'; $base['width'] = '100%'; $base['align-items'] = 'center'; $base['justify-content'] = 'center'; }
   $dd = []; foreach ($base as $p => $v) { if (!isset($have[$p]) && !($p === 'background' && isset($have['background-color'])) && !($p === 'border' && (isset($have['border-color']) || isset($have['border-width'])))) { $dd[] = [$p, $v]; } }
   $add('', $AB($k), $dd);
   $add('', ".$P-$k.bde-woo-loop-cart-button .added_to_cart", [['display', 'none']]);
+  // A worded button keeps the prototype's words on simple products (the store would write «إضافة إلى السلة»).
+  // Other kinds keep the store's own words («اختر الخيارات», «اقرأ المزيد»), which say what the button does there.
+  if (preg_match('#<button class="' . $k . '"[^>]*>([^<]+)</button>#u', $body, $lm) && trim($lm[1]) !== '') {
+    $add('', $AB($k) . '.product_type_simple', [['font-size', '0']]);
+    $add('', $AB($k) . '.product_type_simple::after', [['content', '"' . trim($lm[1]) . '"'], ['font-size', $have['font-size'] ?? '15px']]);
+  }
 }
 $add('', ".$P-add-circle", [['flex-shrink', '0']]);
 $icoPlus = preg_match('#<button class="add-circle"[^>]*><(svg\b.*?</svg>)#s', $body, $pm) ? $pm[1] : '';
@@ -348,6 +368,20 @@ $body = preg_replace_callback('#<div class="cats">((?:\s*<a href="\#" class="cat
   return '<div class="cats" bd-loop="terms" bd-taxonomy="product_cat" bd-loop-name="' . $cfg['name_plain'] . ' — بطاقة فئة"><a bd-href="term_permalink" class="cat">' . $tile . '</a></div>';
 }, $body);
 
+/* Bento tiles that each have their own place in the grid (tile t-a, t-b …) stay as drawn, one category each in
+   sites.php 'tiles' order: the category is made from the tile (name, note, photo) and the tile links to it. */
+if (!empty($cfg['tiles'])) {
+  $ti = 0;
+  $body = preg_replace_callback('#<a href="\#" class="tile ([^"]*)">(.*?)</a>#s', function ($m) use (&$catalog, &$ti, $cfg) {
+    $slug = $cfg['tiles'][$ti++] ?? null;
+    if (!$slug) { return $m[0]; }
+    preg_match('#\{\{IMG:(\d+)\}\}"[^>]*?alt="([^"]*)"#', $m[2], $im);
+    preg_match('#<h3><small>(.*?)</small>(.*?)</h3>#s', $m[2], $h);
+    $catalog['categories'][] = ['slug' => $slug, 'name' => text_of($h[2] ?? ''), 'desc' => text_of($h[1] ?? ''), 'img' => $im[1], 'alt' => $im[2]];
+    return '<a href="{{CAT:' . $slug . '}}" class="tile ' . $m[1] . '">' . $m[2] . '</a>';
+  }, $body);
+}
+
 /* Header */
 preg_match('#<div class="announce">(.*?)</div>#s', $body, $ann);
 preg_match('#<a href="\#" class="logo">(.*?)</a>#s', $body, $logo);
@@ -419,6 +453,7 @@ $brandVars = [
   ['--bde-woo-tables__background-color', 'transparent'], ['--bde-woo-tables__header-color', 'var(--tint)'], ['--bde-woo-tables__border-color', 'var(--line)'], ['--bde-woo-product-images__border-color', 'var(--line)'],
   ['--bde-woo-forms__inputs-background-color', 'transparent'], ['--bde-woo-forms__inputs-background-color-focused', 'transparent'], ['--bde-woo-forms__inputs-border-color', 'var(--line-strong)'], ['--bde-woo-forms__inputs-border-color-focused', 'var(--ink)'],
   ['--bde-woo-forms__inputs-text-color', 'var(--ink)'], ['--bde-woo-forms__inputs-placeholder-color', 'var(--soft)'], ['--bde-woo-forms__labels-color', 'var(--ink)'], ['--bde-woo-forms__labels-required-color', 'var(--accent)'], ['--bde-woo-forms__inputs-select2-hover-item', 'var(--accent)'],
+  ['--bde-woo-wrappers__background-color', 'transparent'], ['--bde-woo-wrappers__border-color', 'var(--line)'],
   ['--bde-woo-payment-box-background-color', 'var(--tint)'], ['--bde-woo-payment-box-border-color', 'var(--line)'], ['--bde-woo-select2__active-item-background-color', 'var(--tint)'],
   ['--bde-woo-buttons-and-links__disabled-button-color', 'var(--line-strong)'], ['--bde-woo-buttons-and-links__disabled-button-text-color', 'var(--accent-ink)'],
   ['--bde-woo-notices__border-radius', '14px'], ['--bde-woo-notices__info-background', 'var(--tint)'], ['--bde-woo-notices__info-text', 'var(--ink)'], ['--bde-woo-notices__info-link-text', 'var(--accent)'], ['--bde-woo-notices__info-link-text-hover', 'var(--accent-hover)'],
@@ -427,6 +462,10 @@ $brandVars = [
 ];
 $add('', ".$P-site-header", $brandVars);
 $add('', ".$P-store", $brandVars);
+// Inner shop parts (checkout fields, the payment area) carry .bde-global-css-vars, which declares these again from
+// the page's values; one more class keeps the design's.
+$add('', ".$P-site-header .bde-global-css-vars", $brandVars);
+$add('', ".$P-store .bde-global-css-vars", $brandVars);
 $h = [['font-family', 'var(--font-h)'], ['font-weight', 'var(--h-weight)'], ['color', 'var(--ink)']];
 foreach ([
   ['', ".$P-products .bde-posts-pagination", [['grid-column', '1 / -1'], ['margin-top', '16px']]],
@@ -455,6 +494,8 @@ foreach ([
   ['', ".$P-pdp-cta form.cart", [['display', 'flex'], ['flex-wrap', 'wrap'], ['gap', '12px'], ['align-items', 'stretch'], ['margin', '8px 0 0']]],
   ['', ".$P-pdp-cta button.single_add_to_cart_button", [['flex', '1'], ['min-height', '52px'], ['padding', '0 30px'], ['border-radius', 'var(--r-btn)'], ['font-size', '15.5px'], ['font-weight', '600']]],
   ['', ".$P-pdp-more", [['margin-top', '72px']]],
+  // The store's tabs (reviews …) draw their own light 2px frame; the prototype's thin line and card corners instead.
+  ['', ".$P-pdp-more .bde-accordion--bordered", [['--bde-accordion-border-color', 'var(--line)'], ['--bde-accordion-border-width', '1px'], ['--bde-accordion-border-radius', 'var(--r-card)']]],
   ['', ".$P-pdp > .woocommerce-notices-wrapper", [['max-width', '1320px'], ['margin', '0 auto 24px'], ['padding-left', '40px'], ['padding-right', '40px'], ['display', 'grid'], ['gap', '10px']]],
   ['', ".$P-pdp > .woocommerce-notices-wrapper:empty", [['display', 'none']]],
   ['', ".$P-pdp .woocommerce-message", [['display', 'flex'], ['flex-wrap', 'wrap'], ['align-items', 'center'], ['justify-content', 'space-between'], ['gap', '8px 16px'], ['margin', '0'], ['padding', '14px 18px'], ['border', '0'], ['border-radius', '14px'], ['background', 'var(--tint)'], ['color', 'var(--ink)'], ['font-weight', '500']]],

@@ -5,7 +5,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 | Design | Library site | Built |
 |---|---|---|
 | عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | home, shop, product, cart, checkout, account |
-| أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ | not yet |
+| أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | home, shop, product, cart, checkout, account |
 | دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ | not yet |
 | سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ | not yet |
 
@@ -34,6 +34,8 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 - **Pages the prototype doesn't have** (shop, product, cart, checkout, account) are built from its own parts: container, section heading, product card, buttons, colours and fonts. *Assumed* (BRIEF.md).
 - **Prices read "EGP", not «ج.م».** The store prints the currency; no Glowply setting changes it yet (BUILD-NOTES.md).
 - **The cart count** shows the real count and hides at 0; the prototype shows a demo "2".
+- **A card's worded button** (أثير's «أضف إلى الحقيبة») keeps the prototype's words on simple products. On products with options it shows the store's «اختر الخيارات», which says what it does there.
+- **Category tiles drawn one by one** (أثير's four bento tiles) stay as drawn, each linked to its own category. Adding a category doesn't add a tile.
 - **Search and cart** open the builder's search panel and cart drawer; the prototype only draws the icons.
 - **Links the prototype leaves as "#"** (help pages, social icons) stay "#"; the menu, buttons and footer shop links go to the shop, a category or a product (`sites.php`).
 - **The favourite heart** toggles on the page only: there is no wishlist.

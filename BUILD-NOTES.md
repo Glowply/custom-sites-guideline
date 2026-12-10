@@ -138,6 +138,11 @@ Learned on the four عطور sites, 2026-12-10 (`clients/otour/build/`: `gen.php
 - **A phone menu that drops below the header bar, as prototypes draw it:** make the menu's wrappers `display: contents` so the list joins the bar's grid as a full-width second row, and give the list `transition: none`; the menu's script then opens and closes it at once.
 - **Comparing with a prototype:** force `img[loading=lazy]` to eager and wait for every image and font before measuring, or heights come out wrong at 390 and 320.
 - **WooCommerce's own pages** (Cart, Checkout, My account) take a root Section with `edit-post` even with no builder data yet.
+- **Keep the prototype's cascade when merging its CSS by breakpoint.** In the prototype a later rule for the same selector (`.logo{font-size:40px}` after a phone rule of 26px) wins at every width. The builder writes each breakpoint after the base rules, so the phone value would win. Write the later value into the narrower breakpoints too (`gen.php`, `$shadow`).
+- **A re-import keeps a breakpoint value it isn't given.** An empty rule doesn't clear it. To undo a value, write the value you want there.
+- **Checkout fields and the payment area sit inside `.bde-global-css-vars`,** which declares the `--bde-woo-*` names again from the page's values (white fields on a dark design). Set the design's values on `.scope .bde-global-css-vars` as well as on the scope.
+- **The product tabs draw their own frame:** `.bde-accordion--bordered` sets `--bde-accordion-border-color` (light grey), `-width` (2px) and `-radius` on itself. Override them with one more class.
+- **The loop cart button has no text setting.** To show a prototype's own words («أضف إلى الحقيبة»), set `font-size: 0` on `… a.button.product_type_simple` and put the words in its `::after` `content`. Other product kinds keep the store's words, which say what the button does there.
 
 ## Speed
 

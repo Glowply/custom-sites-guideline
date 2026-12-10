@@ -22,6 +22,10 @@ The owner sent four HTML prototypes of perfume store home pages and asked for ea
 - **WhatsApp, social links:** not given (the prototypes link to "#").
 - **Pages:** the prototypes show the home page only. The shop, category and product pages and the cart are built in the same look so every link works. *Assumed.*
 - **Products CSV:** the prompt mentions `products.csv`, but no such file was found in Downloads, Desktop or Documents. The products on each site are the ones in its prototype. *Assumed.*
+- **Which category each product is in:** the prototypes don't say. Chosen in `build/sites.php`. *Assumed.*
+  - عَبير: from the product's name and note.
+  - أَثير: from each card's concentration note (إكستريه / أو دو بارفان / أو دو تواليت). «منتصف الليل» is the one أو دو تواليت, a category with no tile; «عود ملكي» is under its section's label «عطر الموسم»; «صندوق المخمل» is also in صناديق الهدايا.
+- **Links the prototypes leave as "#":** menu and buttons go to the shop, a category or a product (`build/sites.php`). Help pages, social accounts and أَثير's «قصتنا» stay "#": there is no such page. *Assumed.*
 
 ## Taste
 
