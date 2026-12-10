@@ -44,7 +44,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 - **«منتجات مشابهة»** on a product page hides when no other product shares its category.
 - **سَكينة's room cards** («الصالة», «غرفة النوم» …) open the shop: the store has no rooms. «اختر حسب الغرفة» still jumps to them.
 - **Category tiles with no sample products** (عَبير's أطقم الهدايا; أَثير's الزيوت العطرية; سَكينة's معطرات الجو, أجهزة التعطير, البخور المنزلي) open a category that shows «لا توجد منتجات هنا حاليًا.» until the client adds products: the prototypes sell nothing in them.
-- **Kept as the prototype draws it:** at phone width, سَكينة's newsletter button runs past the left edge of the screen (it does in the prototype too).
+- **Kept as the prototype draws it:** the footer is wider than a phone screen on أَثير (at 320) and سَكينة (at 390 and 320), so its left edge is cut off; at 320, سَكينة's newsletter button «اشترك» is off the screen entirely. The prototypes do exactly the same (measured element by element).
 - **The newsletter form** shows the prototype's thank-you message and sends nothing.
 - **Rows called best sellers** show the products marked featured, or the newest: there is no sales data on a template.
 - **Photos the prototype shifts inside a card** (`object-position`) are cropped to the card's shape at that point, since a card can't shift each product's photo.
