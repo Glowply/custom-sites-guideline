@@ -19,6 +19,13 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
   - **Tooling:** `tools/proto-site/`. The prototype files stay in each client folder's `private/`.
   - **Newer than El Barry:** this beats the El Barry note below (2026-12-07). There, the session prompt made the template rules win over the owner's prototype. Here the owner said to change nothing, so the prototype wins.
 
+## 2026-12-10 — رصين / RASEEN (ملابس رجالي, template `raseen`)
+
+- **Build the owner's file, and change nothing in it.** «عايزك تعمل التيمبلت ده وتضيفه في GLOWPLY LIBRARY بس متغيرش فيه اي حاجه» (with the owner's own home page, `02-mens-fashion-RASEEN.html`, in the simple, one-direction prompt that says the library's template rules win over the repo). How to apply:
+  - The mockup is the owner's file byte for byte. Check it with the guideline's checkers and show it, but don't redesign it.
+  - The build keeps everything a visitor sees: layout, copy, colours, font, sizes, photos, products and prices. Where a template rule would change what a visitor sees, the file wins: list each such rule once in REVIEWS.md and put it in the design's `ownerOverrides` (as the Rona note says). This is stronger than «اعمل ده بظبط» for El Barry (2026-12-07), where the template rules still won: "don't change anything" means the file wins.
+  - Keep the template mechanics wherever they change nothing visible: `--store-*` tokens seeded to the file's exact colours (pins and extras), the font through the type seed, root Sections with scheme classes, Menu elements, WooCommerce loops, real links instead of `#`.
+
 ## 2026-12-07 — مكتبة البري / El Barry Library (elbarry-library.myglowply.com, template `elbarry-library`)
 
 - **A reference site, exactly.** «عايزه اعمل زي الموقع ده بظبط https://www.thebookhome.com» (in a prompt that also asked for a simple store built under the library's template rules). v1 took that site's look and layout (red, white and cream, outlined section titles, a red panel beside the newest books, cream category banners, a price row, a cream footer). It left out its content and brand, its sliders and animation, and anything the store doesn't have (BRIEF.md, "Taste").
