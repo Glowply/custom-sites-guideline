@@ -208,6 +208,8 @@ $add('', ".$P-ico.bde-f-svg-icon2 > svg", [['width', 'auto'], ['height', 'auto']
 // (Two classes: the builder writes each section's own container rule after this stylesheet.)
 $add('', ".$P-bd.bde-section > .section-container", [['display', 'contents'], ['text-align', 'inherit']]);
 $add('', ".$P-bd.bde-section", [['position', 'static']]);
+// The shop's line for a category or search with no products (build step 'empty'), across the whole grid row.
+$add('', ".$P-empty", [['grid-column', '1 / -1'], ['margin', '0'], ['padding', '8px 0 48px'], ['color', 'var(--soft)'], ['font-size', '16px']]);
 foreach ($rules as $k => [$mq, $s, $d]) {
   if ($mq === '' && isset($d['position']) && preg_match('/^\.' . $P . '-[\w-]+$/', $s) && preg_match('#<(?:section|div|aside)\b[^>]*class="[^"]*\b' . preg_quote(substr($s, strlen($P) + 2), '#') . '\b#', $body)) {
     $add('', ".$P-bd$s", [['position', $d['position']]]);

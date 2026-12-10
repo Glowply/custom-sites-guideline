@@ -1,6 +1,6 @@
 <?php
 /* عطور prototypes → Glowply library sites, step by step, with the builder's own abilities. After gen.php.
-     OT_SLUG=<slug> OT_STEP=media|catalog|css|header|footer|home|cards|shop|product|pages (extracats: see that step) \
+     OT_SLUG=<slug> OT_STEP=media|catalog|css|header|footer|home|cards|shop|product|pages (extracats, empty: see those steps) \
        wp --url=glowplylibrary.com/<slug>/ --user=glowply eval-file ~/otour-build/build.php
    Works only on its own library site (the one whose path is the slug, made for this design). Each step records
    what it made in <slug>/record.json and refuses to run twice. Adds only; changes nothing it did not make,
@@ -267,6 +267,22 @@ try {
         $w->save(); $moved[] = $name;
       }
       $rec['done']['extracats'] = ['categories' => $made, 'products' => $moved];
+      break;
+
+    case 'empty':
+      // A category or search with no products: the shop's loop shows one line instead of a blank page (the loop's
+      // own "when empty" block). Needs the shop step and the css step (.P-empty).
+      $sid = (int) ($rec['posts']['shop'] ?? 0); if (!$sid) { throw new Exception('run the shop step first'); }
+      $bid = (int) ($rec['posts']['empty'] ?? 0);
+      if (!$bid) {
+        $r = o_ab('breakdance/create-reusable-global-block', ['title' => "$coll — لا توجد منتجات"]);
+        $bid = (int) ($r['post_id'] ?? $r['id'] ?? 0); if (!$bid) { throw new Exception('create block: ' . wp_json_encode($r)); }
+        $rec['posts']['empty'] = $bid; $save();
+      }
+      if (!o_tree($bid)) { $html($bid, '<p class="' . $cfg['P'] . '-empty">لا توجد منتجات هنا حاليًا.</p>'); }
+      $loop = o_find($sid, 'EssentialElements\\PostsLoop');
+      o_edit($sid, [o_upd($loop['id'], ['content' => ['repeated_block' => ['advanced' => ['when_empty' => $bid]]]])]);
+      $rec['done']['empty'] = ['block' => $bid, 'shop' => $sid, 'loop' => $loop['id']];
       break;
 
     case 'cards':

@@ -7,7 +7,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 | عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | home, shop, product, cart, checkout, account |
 | أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | home, shop, product, cart, checkout, account |
 | دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | home, shop, product, cart, checkout, account |
-| سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ | not yet |
+| سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ (blog 159) | home, shop, product, cart, checkout, account |
 
 ## How a site is built
 
@@ -15,7 +15,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 
 1. `wp site create --slug=<slug> --title=<name>`, then `setup.php` on the new site (it refuses any other site).
 2. `gen.php <slug>` turns the prototype (`~/otour-build/<slug>/proto.html`, a copy of `private/0N-*.html`) into the builder's HTML and one stylesheet. Per-site choices (menu and button links, categories, extra products) are in `sites.php`.
-3. `build.php`, one step at a time: `media`, `catalog`, `css`, `header`, `footer`, `home`, `cards`, `shop`, `product`, `pages`. Each step records what it made in `~/otour-build/<slug>/record.json` and won't run twice.
+3. `build.php`, one step at a time: `media`, `catalog`, `css`, `header`, `footer`, `home`, `cards`, `shop`, `product`, `pages`, `empty`. Each step records what it made in `~/otour-build/<slug>/record.json` and won't run twice.
 4. After a CSS change: `gen.php`, then `css1.php` (imports the stylesheet again).
 5. Check against the prototype in headless Chrome at 1440, 390 and 320 (`compare.js` lists the differences element by element).
 
@@ -24,6 +24,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 - **Header and footer** (templates for the whole site). The footer carries the prototype's own script: the «تمت إضافة … إلى السلة» message after adding to the cart, the favourite heart, and the newsletter thank-you.
 - **Home page:** each part of the prototype's page is its own Section, so a merchant can hide it.
 - **Shop, category and search results:** one template. The prototype's section heading with the page's own title, then the prototype's product card over that page's products, paged.
+  With no products (an empty category, a search with no match) it shows one line, «لا توجد منتجات هنا حاليًا.», from the global block «<name> — لا توجد منتجات», which a merchant can edit.
 - **Product page:** one template. Gallery with thumbnails, breadcrumbs, title, price, short description, the buy button, the store's tabs, then «منتجات مشابهة» in the prototype's card.
 - **Cart, checkout and account:** WooCommerce's own pages, in a section with the prototype's container and the page title.
 - **Sample catalogue** from the prototype: its categories (with photos) and products (prices, sale prices, badges and notes), library only. Badges and notes are custom fields (`_ot_badge`, `_ot_meta`); a card shows them only when the product has one. Every sample product carries `_otour_sample`.
@@ -41,6 +42,9 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 - **The favourite heart** toggles on the page only: there is no wishlist.
 - **دار العود's «صمّم بوكسك»** opens the gift boxes category: there is no box designer. The box is one sample product, «بوكس الهدية», at the section's 1,200 ج.م.
 - **«منتجات مشابهة»** on a product page hides when no other product shares its category.
+- **سَكينة's room cards** («الصالة», «غرفة النوم» …) open the shop: the store has no rooms. «اختر حسب الغرفة» still jumps to them.
+- **Category tiles with no sample products** (عَبير's أطقم الهدايا; أَثير's الزيوت العطرية; سَكينة's معطرات الجو, أجهزة التعطير, البخور المنزلي) open a category that shows «لا توجد منتجات هنا حاليًا.» until the client adds products: the prototypes sell nothing in them.
+- **Kept as the prototype draws it:** at phone width, سَكينة's newsletter button runs past the left edge of the screen (it does in the prototype too).
 - **The newsletter form** shows the prototype's thank-you message and sends nothing.
 - **Rows called best sellers** show the products marked featured, or the newest: there is no sales data on a template.
 - **Photos the prototype shifts inside a card** (`object-position`) are cropped to the card's shape at that point, since a card can't shift each product's photo.

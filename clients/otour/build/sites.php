@@ -76,4 +76,32 @@ return [
       ['key' => 'giftbox', 'name' => 'بوكس الهدية', 'price' => 1200, 'img' => '12', 'meta' => '3 منتجات · بطاقة بخط اليد'],
     ],
   ],
+  'sakina-home' => [
+    'P' => 'sakina',
+    'name_plain' => 'سكينة',
+    // Category tiles in the prototype's order (each tile's small line becomes the category's description).
+    'cats' => ['candles', 'diffusers', 'room-sprays', 'electric-diffusers', 'home-incense'],
+    // «الهدايا» has no tile: a category without one, for the two sets the cards call gifts.
+    'nav' => ['الشموع' => '{{CAT:candles}}', 'الفوّاحات' => '{{CAT:diffusers}}', 'معطرات الجو' => '{{CAT:room-sprays}}', 'البخور المنزلي' => '{{CAT:home-incense}}', 'الهدايا' => '{{CAT:gifts}}'],
+    'links' => [
+      'تسوّق الآن' => '{{SHOP}}', 'كل المنتجات' => '{{SHOP}}', 'عرض الكل' => '{{SHOP}}', 'تسوّق فوّاحة الكهرمان' => '{{PROD:amber}}',
+      'الشموع' => '{{CAT:candles}}', 'الفوّاحات' => '{{CAT:diffusers}}', 'معطرات الجو' => '{{CAT:room-sprays}}', 'أطقم الهدايا' => '{{CAT:gifts}}',
+      // The room cards: there are no rooms in the store, so each opens the shop.
+      'الصالةروائح دافئة من العود والفانيلا ترحّب بضيوفك.تسوّق روائح الصالة' => '{{SHOP}}',
+      'غرفة النوملافندر ومسك ناعم يساعدانك على الاسترخاء.تسوّق روائح غرفة النوم' => '{{SHOP}}',
+      'الحمّامروائح منعشة ونظيفة من الحمضيات والنعناع.تسوّق روائح الحمّام' => '{{SHOP}}',
+      'المدخلانطباع أول لا يُنسى من خشب الأرز والياسمين.تسوّق روائح المدخل' => '{{SHOP}}',
+    ],
+    'extra_cats' => [['slug' => 'gifts', 'name' => 'أطقم الهدايا']],
+    // From each card's note (شمعة / فوّاحة); the two sets also in أطقم الهدايا.
+    'product_cats' => [
+      'شمعة الحجر الأسود' => ['candles'], 'طقم الكهرمان' => ['diffusers', 'gifts'], 'نسمة الشباك' => ['diffusers'], 'شمعة لافندر' => ['candles'],
+      'أقحوان البودرة' => ['diffusers'], 'خشب الماهوجني' => ['candles'], 'جرار الكهرمان' => ['candles', 'gifts'], 'بيج هادئ' => ['diffusers'],
+      'فوّاحة الكهرمان' => ['diffusers'],
+    ],
+    // The hero's «الأكثر مبيعًا هذا الأسبوع» card sells «فوّاحة الكهرمان» at 780 ج.م; its photo is the hero's.
+    'extras' => [
+      ['key' => 'amber', 'name' => 'فوّاحة الكهرمان', 'price' => 780, 'img' => '01', 'meta' => 'فوّاحة بأعواد'],
+    ],
+  ],
 ];

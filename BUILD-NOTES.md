@@ -147,6 +147,7 @@ Learned on the four عطور sites, 2026-12-10 (`clients/otour/build/`: `gen.php
 - **An SVG drawn in `background-image: url("data:…")` loses its quotes on import,** and its spaces and `'` then break it (no pattern). Percent-encode `'`, spaces and brackets inside the URL. `mask-image` keeps its quotes.
 - **A re-import never removes a rule,** nested rules included (`.x > .y` is stored under `.x` as `& > .y`). To take back a rule you imported by mistake, delete it by id: `get-css-selectors` with `include_properties` lists the nested ones with their ids, and `delete-css-selectors` takes those ids (`clients/otour/build/unwrap.php` does it for one pattern, after a dry run).
 - **Related products are empty for a product alone in its category,** and the loop still renders (a blank box under its heading). `.section:has(.products):not(:has(.card)) { display: none }` imports fine and hides it.
+- **An empty product loop renders a blank box.** The posts loop's own fallback is `content.repeated_block.advanced.when_empty`: the id of a global block (made with `create-reusable-global-block`, filled with `html-to-page`) that renders inside the loop instead of the items. On a grid loop give it `grid-column: 1 / -1` (`build.php`, step `empty`).
 
 ## Speed
 
