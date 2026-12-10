@@ -1,0 +1,62 @@
+{
+ "css": {
+  "created": 91,
+  "updated": 0,
+  "at": "2026-12-10T13:13:27.300Z"
+ },
+ "header": 35,
+ "headerHtml": true,
+ "headerEdit": {
+  "menu": 122,
+  "at": "2026-12-10T13:16:24.753Z"
+ },
+ "footer": 40,
+ "footerHtml": true,
+ "footerEdit": {
+  "shopMenu": 137,
+  "linksMenu": 138,
+  "form": 139,
+  "at": "2026-12-10T13:18:08.692Z"
+ },
+ "home": 46,
+ "sections": [
+  100,
+  101,
+  102,
+  103,
+  104
+ ],
+ "sectionsHtml": {
+  "sec-1-hero": true,
+  "sec-2-band": true,
+  "sec-3-new": true,
+  "sec-4-feature": true,
+  "sec-5-best": true
+ },
+ "homeEdit": {
+  "at": "2026-12-10T13:19:45.612Z"
+ },
+ "frontPage": true,
+ "fix1": {
+  "at": "2026-12-10T13:24:06.981Z"
+ },
+ "fix2": {
+  "at": "2026-12-10T13:25:55.952Z"
+ },
+ "tplCss": 15,
+ "tpl": {
+  "shop": {
+   "id": 66,
+   "section": 100,
+   "html": true
+  },
+  "product": {
+   "id": 70,
+   "section": 100,
+   "html": true
+  }
+ },
+ "fix3": {
+  "at": "2026-12-10T13:28:55.138Z"
+ }
+}

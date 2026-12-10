@@ -21,3 +21,15 @@ Every time the owner or the client sees work, log it here: what they saw, what t
   7. **Motion:** the product photo's slow zoom and the cart button fading in on hover (the prompt asked for no animation).
 - **Built as the rules say, with no visible change:** colours as `--store-*` tokens and the font as the type seed's tokens; each section a root Section with one scheme class; the header nav and footer links as Menu elements (rule 7); search and cart as Glowply's own search and mini cart; the product rows from WooCommerce (newest for «وصل حديثاً», featured for «الأفضل من رصين»); the category band from the store's categories. Every link goes to a real page (shop, category, cart, checkout, account) instead of `#`.
 - **Answer:** approved. "Approved, build it" (2026-12-10). Built on glowplylibrary.com as template `raseen`, its own library site (glowplylibrary.com/raseen/).
+
+## Build — 2026-12-10
+
+- **Built:** template `raseen` on its own library site, https://glowplylibrary.com/raseen/ (build/README.md has the ids). Home page, header, footer, and the shop and product templates (the file has no shop or product page, so those two follow its look with the builder's store parts).
+- **Checked against the file's own shots,** logged out at 1440, 390 and 320: the home page matches at every width (3268px tall against the file's 3271 at 1440). No sideways scroll, no broken image, on home, shop and a product page.
+- **More places where the build keeps the file over a template rule** (to add to `ownerOverrides`, after the seven above):
+  8. **Colours no token gives stay literal:** the feature's two greys (#3F3D3A, #2E2D2B), the footer's legal text (#8E8B86) and its two borders (#2A2A2A, #3A3A3A), the hero photo's shadow.
+  9. **The cart count shows at 0,** «السلة (0)» as in the file (the rules hide it when the cart is empty).
+- **Mechanical, no visible change:** the file's one breakpoint (980px) is the builder's 1023px (tablet portrait); hover-only parts of the card show without hover from there down, as the file does on touch screens.
+- **Differences a visitor can see, not fixable from the design** (build/README.md): prices say «EGP», not «ج.م»; the card button says WooCommerce's «إضافة إلى السلة», not «أضف للسلة».
+- **Assumed:** «تتبّع طلبك» goes to the account's orders and «المساعدة» to the account (there is no help page); the newsletter form stores the submissions on the site (the file's form went nowhere).
+- **Answer:** waiting for the owner.

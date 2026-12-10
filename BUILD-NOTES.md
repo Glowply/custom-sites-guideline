@@ -73,7 +73,7 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
 - **The loop cart button** is styled by `.breakdance-woocommerce a.button.add_to_cart_button`, which is (0,3,1). To restyle it, qualify the selector the same way: `.x a.button.add_to_cart_button`.
 - **html-to-page rewrites `inset-inline-*` to left/right as if the page were LTR.** On an Arabic-only site, write `left`/`right` yourself, thinking right to left.
 - **The image element (FImage) is lazy by default,** and `fetchpriority` alone doesn't change that. Switch the hero to eager with `edit-post` (`content.image.lazy_load: false`).
-- **Custom fields in a loop:** `bd-bind="post_custom_field" bd-params='{"key":"_my_key"}'`. Hide empty ones with `:empty`.
+- **Custom fields in a loop:** `bd-bind="post_custom_field" bd-params='{"key":"_my_key"}'`. To hide an empty one, give the element a display condition with `set-element-conditions`: `dynamic-data`, `is not empty`, with the same shortcode as `ruleDynamic` and `ruleDynamicMeta`. `:empty` doesn't work there: the loop prints line breaks around the value, so the element is never empty (RASEEN, 2026-12-10; `clients/raseen/build/fix-1.mjs`).
 - **One featured product:** `bd-loop="products" bd-featured="true" bd-limit="1"`.
 - **A variation chosen on a card** (grind, size, colour):
   - The loop cart button only links variable products to their page.
@@ -92,6 +92,15 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
 
   The third maps `--bde-brand-primary-color`, the fonts and the links to the `--store-*` tokens. Without it, the card's button and prices render bare. Example: `clients/elbarry-library/mockups/build/build-mockup.mjs`.
 - **An `<img>` with width and height attributes ignores `aspect-ratio`** unless the CSS also sets `height: auto`.
+- **A custom icon needs `xmlns` in its `svgCode`.** The mini cart draws its icon as a CSS mask from that code, and an SVG without `xmlns="http://www.w3.org/2000/svg"` draws nothing. Inline icons (search) work either way, so add it everywhere.
+- **The builder's own rules load after the imported stylesheet.** A rule of yours with the same weight loses. Seen on RASEEN, with what it took to win:
+  - the search toggle's `svg` gets `fill: currentColor` (0,1,1): `.x .bde-search-form-v2__toggle svg`;
+  - the mini cart count is a black bubble: `.x .bde-mini-cart-toggle__counter`;
+  - the product builder (`bd-woo="product"`) is a flex column with no gap: `.sec .pdp`;
+  - the shop card photo is `object-fit: contain` in a 4:5 box at (0,4,3), `.breakdance-woocommerce ul.products li.product .bde-woo-product-image > img`: one more class to change it.
+- **The shop heading without «الأرشيف:»:** `archive_title` with `params='{"disable_prefix":true}'` (and `attributes: {disable_prefix: true}` in `text_dynamic_meta`).
+- **Burger size:** `--toggle-layer-width`, `--toggle-layer-height`, `--toggle-layer-spacing` and `--toggle-padding` on `.x .breakdance-menu` (the defaults sit on `.breakdance-menu`). `design.mobile_menu.toggle.icon` is a string, not an icon object: `edit-post` refuses an `svgCode` there.
+- **A text label next to a Breakdance toggle** (search, cart) isn't clickable. Give the label's wrapper `position: relative` and the toggle an `::after` with `inset: 0`. For the cart, the label can live in the count instead: `::before` and `::after` on `.bde-mini-cart-toggle__counter` (RASEEN's «السلة (0)»).
 
 ## Library templates (when the template rules apply)
 

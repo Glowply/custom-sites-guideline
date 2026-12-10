@@ -1,0 +1,108 @@
+/* رصين: the shop/category and product-page templates (the owner's file has only the home page). Layout and
+   type in the file's own vocabulary: its .wrap and .sec, its 30px/600 section title, 13px links, the 980px
+   break as the builder's 1023px. WooCommerce's parts keep Glowply's storefront styles; store-gallery gives
+   the gallery the card ratio (4:5). */
+.glowplylib-crumbs {
+  margin: 0 0 16px;
+  color: var(--store-text-muted);
+  font-size: 12px;
+  line-height: normal;
+}
+.glowplylib-crumbs:empty {
+  display: none;
+}
+.glowplylib-shop-grid {
+  width: 100%;
+}
+/* The shop cards fill their 4:5 box like the home cards (the file's object-fit: cover on the band colour);
+   the storefront letterboxes WooCommerce's square thumbnail instead, from a rule with four classes. */
+.glowplylib-sec .glowplylib-shop-grid ul.products li.product .bde-woo-product-image > img {
+  object-fit: cover;
+  background-color: var(--store-x-band);
+}
+/* One more class than the product builder's own flex column, which loads later. */
+.glowplylib-sec .glowplylib-pdp {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+.glowplylib-sec .glowplylib-pdp-tabs {
+  margin-top: 56px;
+}
+.glowplylib-sec .glowplylib-pdp-related {
+  margin-top: 56px;
+}
+.glowplylib-pdp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+.glowplylib-pdp-media {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+}
+.glowplylib-pdp-buy {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+.glowplylib-pdp-title {
+  margin: 0;
+  color: var(--store-text);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: normal;
+}
+.glowplylib-pdp-price {
+  color: var(--store-text);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: normal;
+}
+.glowplylib-pdp-price:empty {
+  display: none;
+}
+.glowplylib-pdp-price .glowply-ship-pnote {
+  order: 2;
+  flex-basis: 100%;
+}
+.glowplylib-pdp-excerpt {
+  max-width: 460px;
+  color: var(--store-text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.glowplylib-pdp-excerpt:empty {
+  display: none;
+}
+.glowplylib-pdp-related:empty {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .glowplylib-sec .glowplylib-pdp-tabs {
+    margin-top: 40px;
+  }
+  .glowplylib-sec .glowplylib-pdp-related {
+    margin-top: 40px;
+  }
+  .glowplylib-pdp-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .glowplylib-pdp-media {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
