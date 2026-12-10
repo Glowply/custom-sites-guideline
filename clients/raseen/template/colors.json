@@ -83,12 +83,6 @@
       }
     }
   },
-  "pins": {
-    "text": "#111111",
-    "text-muted": "#6A6864",
-    "border": "#D9D7D3",
-    "button-hover": "#333333"
-  },
   "palettes": [
     {
       "id": "original",
@@ -105,6 +99,12 @@
         "button": "#111111",
         "accent": "#BDBCB9",
         "bg": "#FFFFFF"
+      },
+      "pins": {
+        "text": "#111111",
+        "text-muted": "#6A6864",
+        "border": "#D9D7D3",
+        "button-hover": "#333333"
       }
     },
     {
