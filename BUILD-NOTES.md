@@ -118,6 +118,27 @@ Learned on 7S, 2026-12-01 (`clients/7s-digital-book/import/`).
 - **template-guideline's `check-colors.mjs` writes into its own `out/` folder** (a CSS file and the tracked `preview.html`). Run a copy of the checkers, not the owner's working copy.
 - **Drawings taken from an owner's HTML prototype:** save each inline `<svg>` (and any `<symbol>` it uses, inlined into its `<defs>`) as a standalone file with its literal colours, and use it as an image. They're pictures, so they don't go through the colour tokens. Example: `clients/elbarry-library/content/art/`.
 
+## An owner's HTML prototype built as it is (no store tokens)
+
+Learned on the four عطور sites, 2026-12-10 (`clients/otour/build/`: `gen.php` turns a prototype into the builder's HTML and CSS, `build.php` builds it step by step).
+
+- **A new library subsite shows an empty front page until the theme is off.** `breakdance_is_theme_disabled` must be the string `'true'`, and `template_root` / `stylesheet_root` must point at the builder's `plugin/themeless/themes` folder, as on the working library sites (`setup.php`, `fixtheme.php`).
+- **Run `wp … eval-file` from `~/public_html`.** From another folder it stops with "This does not seem to be a WordPress installation".
+- **The builder's per-element CSS (`post-N.css`) loads after `selectors.css`.** At equal weight the element's default wins, so give your rule one more class than it has.
+- **A lone `border-color` is dropped on import** when the rule sets no border width. Write it through a variable: `border-color: var(--x-keep, #e4d9ce)`.
+- **A sticky header with `backdrop-filter` traps the mini cart drawer and the search panel.** The filter makes the header the containing block of every `position: fixed` element inside it, so the drawer opens only as tall as the header. Put the blur and the see-through colour on `.header::before` (`content: ""; position: absolute; top/right/bottom/left: 0; z-index: -1`). It looks the same.
+- **The shop parts read `--bde-woo-*` variables that are worked out once, at `:root`.** Setting `--bde-body-font-family` or `--bde-brand-primary-color` on a section doesn't reach the cart table, checkout fields or notices: they stay in system-ui and blue. Set the `--bde-woo-*` names themselves on the section: `typography__size-*-font-family`, `buttons-and-links__text-link-color`, `tables__*`, `forms__*`, `notices__*`, `payment-box-*` (`gen.php`, `$brandVars`).
+- **The shop's title prints «الأرشيف: المتجر» and «التصنيف: …».** Bind it with `bd-bind="archive_title" bd-params='{"disable_prefix":true}'`. Through `edit-post` the shortcode must use single quotes: `[breakdance_dynamic field='archive_title' disable_prefix='true']`.
+- **WooCommerce sets `.product_title { text-align: left }`.** An RTL product title then sits at the far end. Set `text-align: start` on your title class, with two classes.
+- **The gallery shows the photo whole (`object-fit: contain`) inside its box.** The element's own rule is `.bde-swiper-N .bde-swiper__slide > img`; cover-crop with three classes: `.pdp-gallery .bde-swiper__slide .bde-swiper__image { width: 100%; height: 100%; object-fit: cover }`.
+- **Each `bd-loop` in an html-to-page call makes its own Global Block,** even when the card is the same. Point the other loops at the first block (`content.repeated_block.global_block`) and delete the copies, so the card is edited once (`build.php`, steps `cards`, `shop`, `product`).
+- **Related products in a hand-made card:** `bd-loop="products" bd-query='{"source":"related","includeByTaxonomies":["product_cat"],"postsPerPage":4}'`.
+- **An optional text from a custom field** (a badge, a note) shows only when it's filled: `set-element-conditions` with `ruleSlug: "dynamic-data"`, `operand: "is not empty"` and the binding's own `text_dynamic_meta`.
+- **The loop cart button** inside a card: `.card-add.bde-woo-loop-cart-button a.button.button` beats the builder's defaults; reset what it brings (padding, width, text-transform, the spinner `::before`).
+- **A phone menu that drops below the header bar, as prototypes draw it:** make the menu's wrappers `display: contents` so the list joins the bar's grid as a full-width second row, and give the list `transition: none`; the menu's script then opens and closes it at once.
+- **Comparing with a prototype:** force `img[loading=lazy]` to eager and wait for every image and font before measuring, or heights come out wrong at 390 and 320.
+- **WooCommerce's own pages** (Cart, Checkout, My account) take a root Section with `edit-post` even with no builder data yet.
+
 ## Speed
 
 - **Effects the browser draws are slow on phones:** SVG filters, `feTurbulence` textures and halftone filters. Render them ahead of time:
