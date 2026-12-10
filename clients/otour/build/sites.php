@@ -52,4 +52,28 @@ return [
       ['key' => 'oud', 'name' => 'عود ملكي', 'price' => 4800, 'img' => '10', 'meta' => '100 مل'],
     ],
   ],
+  'dar-aloud' => [
+    'P' => 'daroud',
+    'name_plain' => 'دار العود',
+    // Category tiles in the prototype's order.
+    'cats' => ['dehn-oud', 'bakhoor', 'musk', 'oriental-perfumes', 'incense-burners', 'gift-boxes'],
+    // «العود» names the whole house's range: the shop.
+    'nav' => ['العود' => '{{SHOP}}', 'دهن العود' => '{{CAT:dehn-oud}}', 'البخور' => '{{CAT:bakhoor}}', 'المسك' => '{{CAT:musk}}', 'المباخر' => '{{CAT:incense-burners}}', 'الهدايا' => '{{CAT:gift-boxes}}'],
+    'links' => [
+      'تسوّق العود' => '{{SHOP}}', 'بوكسات الهدايا' => '{{CAT:gift-boxes}}', 'كل الفئات' => '{{SHOP}}', 'عرض الكل' => '{{SHOP}}',
+      // There is no box designer: the button opens the gift boxes.
+      'صمّم بوكسك' => '{{CAT:gift-boxes}}',
+      'دهن العود' => '{{CAT:dehn-oud}}', 'البخور' => '{{CAT:bakhoor}}', 'المسك' => '{{CAT:musk}}',
+    ],
+    // From each card's note.
+    'product_cats' => [
+      'دهن عود كمبودي' => ['dehn-oud'], 'جَنان' => ['oriental-perfumes'], 'ليالي دبي' => ['oriental-perfumes'], 'مسك الطهارة' => ['musk'],
+      'مبخرة السوق' => ['incense-burners'], 'مبخرة الخزف' => ['incense-burners'], 'أعواد بخور العود' => ['bakhoor'], 'معمول الشيوخ' => ['bakhoor'],
+      'بوكس الهدية' => ['gift-boxes'],
+    ],
+    // The gift box section sells a box «يبدأ من 1,200 ج.م» with three products and a handwritten card.
+    'extras' => [
+      ['key' => 'giftbox', 'name' => 'بوكس الهدية', 'price' => 1200, 'img' => '12', 'meta' => '3 منتجات · بطاقة بخط اليد'],
+    ],
+  ],
 ];

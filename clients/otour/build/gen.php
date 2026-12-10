@@ -494,6 +494,8 @@ foreach ([
   ['', ".$P-pdp-cta form.cart", [['display', 'flex'], ['flex-wrap', 'wrap'], ['gap', '12px'], ['align-items', 'stretch'], ['margin', '8px 0 0']]],
   ['', ".$P-pdp-cta button.single_add_to_cart_button", [['flex', '1'], ['min-height', '52px'], ['padding', '0 30px'], ['border-radius', 'var(--r-btn)'], ['font-size', '15.5px'], ['font-weight', '600']]],
   ['', ".$P-pdp-more", [['margin-top', '72px']]],
+  // A product with no related products (alone in its category): the related section has nothing to show, so it hides.
+  ['', ".$P-pdp-more:has(.$P-products):not(:has(.$P-card))", [['display', 'none']]],
   // The store's tabs (reviews …) draw their own light 2px frame; the prototype's thin line and card corners instead.
   ['', ".$P-pdp-more .bde-accordion--bordered", [['--bde-accordion-border-color', 'var(--line)'], ['--bde-accordion-border-width', '1px'], ['--bde-accordion-border-radius', 'var(--r-card)']]],
   ['', ".$P-pdp > .woocommerce-notices-wrapper", [['max-width', '1320px'], ['margin', '0 auto 24px'], ['padding-left', '40px'], ['padding-right', '40px'], ['display', 'grid'], ['gap', '10px']]],
@@ -523,6 +525,36 @@ foreach ($rules as $k => $r) {
   $d = $r[2];
   if (isset($d['border-color']) && strpos($d['border-color'], 'var(') === false && !array_filter(array_keys($d), function ($p) { return $p === 'border' || strpos($p, 'width') !== false && strpos($p, 'border') === 0; })) {
     $rules[$k][2]['border-color'] = 'var(--' . $P . '-keep, ' . $d['border-color'] . ')';
+  }
+}
+// Boxes holding only small inline pieces (دار العود's gift steps: <b>, <span>, <small>; each footer's bottom line):
+// the builder puts the pieces in one unnamed text block, where they run on one line. That block steps aside, so
+// they are the box's own items again, as in the prototype. Aimed at the box's own class, or its parent's class and tag;
+// only a div (the builder sometimes makes each piece a text block of its own instead, which must keep its box).
+$inlSel = [];
+$dom = new DOMDocument(); libxml_use_internal_errors(true);
+$dom->loadHTML('<?xml encoding="utf-8"?><div>' . $body . '</div>'); libxml_clear_errors();
+$pc = function ($cls) use ($P) { $c = preg_split('/\s+/', trim($cls))[0]; return '.' . (strpos($c, "$P-") === 0 ? $c : "$P-$c"); };
+foreach ((new DOMXPath($dom))->query('//li|//div') as $el) {
+  $kids = 0; $ok = true;
+  foreach ($el->childNodes as $n) {
+    if ($n instanceof DOMText) { if (trim($n->textContent) !== '') { $ok = false; break; } continue; }
+    if ($n instanceof DOMComment) { continue; }
+    if ($n instanceof DOMElement && in_array($n->tagName, ['b', 'span', 'small', 'strong', 'em', 'i', 's'], true) && $n->getElementsByTagName('*')->length === 0) { $kids++; continue; }
+    $ok = false; break;
+  }
+  if (!$ok || $kids < 2) { continue; }
+  if (trim($el->getAttribute('class')) !== '') { $inlSel[] = $pc($el->getAttribute('class')); continue; }
+  $par = $el->parentNode instanceof DOMElement ? trim($el->parentNode->getAttribute('class')) : '';
+  if ($par !== '') { $inlSel[] = $pc($par) . ' > ' . $el->tagName; }
+}
+foreach (array_unique($inlSel) as $s) { $add('', "$s > div.bde-f-text", [['display', 'contents']]); }
+// A drawn background (an SVG written into the CSS): the importer takes the quotes off a background's url(), and
+// the spaces and quotes inside it then break it. Encoded, it needs no quotes.
+foreach ($rules as $k => $r) {
+  foreach ($r[2] as $p => $v) {
+    if (strpos($p, 'background') !== 0 || strpos($v, 'url("data:') === false) { continue; }
+    $rules[$k][2][$p] = preg_replace_callback('/url\("(data:[^"]*)"\)/', function ($m) { return 'url("' . strtr($m[1], ["'" => '%27', ' ' => '%20', '(' => '%28', ')' => '%29']) . '")'; }, $v);
   }
 }
 /* CSS out: :root, base, the three breakpoints, then the inline-style classes everywhere. */

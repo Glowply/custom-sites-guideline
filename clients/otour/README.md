@@ -6,7 +6,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 |---|---|---|
 | عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | home, shop, product, cart, checkout, account |
 | أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | home, shop, product, cart, checkout, account |
-| دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ | not yet |
+| دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | home, shop, product, cart, checkout, account |
 | سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ | not yet |
 
 ## How a site is built
@@ -39,6 +39,8 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 - **Search and cart** open the builder's search panel and cart drawer; the prototype only draws the icons.
 - **Links the prototype leaves as "#"** (help pages, social icons) stay "#"; the menu, buttons and footer shop links go to the shop, a category or a product (`sites.php`).
 - **The favourite heart** toggles on the page only: there is no wishlist.
+- **دار العود's «صمّم بوكسك»** opens the gift boxes category: there is no box designer. The box is one sample product, «بوكس الهدية», at the section's 1,200 ج.م.
+- **«منتجات مشابهة»** on a product page hides when no other product shares its category.
 - **The newsletter form** shows the prototype's thank-you message and sends nothing.
 - **Rows called best sellers** show the products marked featured, or the newest: there is no sales data on a template.
 - **Photos the prototype shifts inside a card** (`object-position`) are cropped to the card's shape at that point, since a card can't shift each product's photo.
