@@ -20,4 +20,4 @@ Every time the owner or the client sees work, log it here: what they saw, what t
   6. **The newsletter box** in the footer (the rules forbid newsletter forms).
   7. **Motion:** the product photo's slow zoom and the cart button fading in on hover (the prompt asked for no animation).
 - **Built as the rules say, with no visible change:** colours as `--store-*` tokens and the font as the type seed's tokens; each section a root Section with one scheme class; the header nav and footer links as Menu elements (rule 7); search and cart as Glowply's own search and mini cart; the product rows from WooCommerce (newest for «وصل حديثاً», featured for «الأفضل من رصين»); the category band from the store's categories. Every link goes to a real page (shop, category, cart, checkout, account) instead of `#`.
-- **Answer:** <waiting>
+- **Answer:** approved. "Approved, build it" (2026-12-10). Built on glowplylibrary.com as template `raseen`, its own library site (glowplylibrary.com/raseen/).

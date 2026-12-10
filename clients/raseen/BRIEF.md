@@ -2,7 +2,7 @@
 
 Intake on 2026-12-10 from the session prompt and the owner's own home page file, `02-mens-fashion-RASEEN.html` (kept in `private/`, not committed). Nothing here came from talking to a client. Anything marked **assumed** is our choice and needs the owner's or the client's OK.
 
-**Status:** direction (mockup v1 shown, waiting for the owner's OK)
+**Status:** build (mockup v1 approved 2026-12-10)
 **Store:** not given. The prompt left the client's store and how the import runs blank (`<how a library template gets into a store, and who can run it>`), so the import can't be done until the owner gives the store's address and a way in.
 **Deadline:** none given
 **Slug and template id:** `raseen` (**assumed**: the prompt left the template id blank; the file's brand is RASEEN, «رصين»)

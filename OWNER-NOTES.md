@@ -25,6 +25,7 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
   - The mockup is the owner's file byte for byte. Check it with the guideline's checkers and show it, but don't redesign it.
   - The build keeps everything a visitor sees: layout, copy, colours, font, sizes, photos, products and prices. Where a template rule would change what a visitor sees, the file wins: list each such rule once in REVIEWS.md and put it in the design's `ownerOverrides` (as the Rona note says). This is stronger than «اعمل ده بظبط» for El Barry (2026-12-07), where the template rules still won: "don't change anything" means the file wins.
   - Keep the template mechanics wherever they change nothing visible: `--store-*` tokens seeded to the file's exact colours (pins and extras), the font through the type seed, root Sections with scheme classes, Menu elements, WooCommerce loops, real links instead of `#`.
+- **v1 approved.** "Approved, build it" (2026-12-10): build template `raseen` from mockup v1 (the owner's file) as its own library site, glowplylibrary.com/raseen/, with the file's 8 products and its categories on it.
 
 ## 2026-12-07 — مكتبة البري / El Barry Library (elbarry-library.myglowply.com, template `elbarry-library`)
 
