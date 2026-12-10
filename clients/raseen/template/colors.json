@@ -1,0 +1,162 @@
+{
+  "format": "glowply-template-colors/0.1",
+  "template": "raseen",
+  "tone": "light",
+  "extras": {
+    "stone": {
+      "cssName": "store-x-stone",
+      "scope": "scheme",
+      "label": {
+        "ar": "خلفية الهيدر والهيرو",
+        "en": "Header and hero background"
+      },
+      "job": "The stone-grey background of the header and the hero (on an inner wrapper, never on the Section); its text uses store-text.",
+      "use": "fill",
+      "on": "text",
+      "rule": {
+        "rule": "mix",
+        "a": {
+          "rule": "mix",
+          "a": "token:bg",
+          "b": "input:accent",
+          "amount": 0.47
+        },
+        "b": "fixed:rating",
+        "amount": 0.0366,
+        "ensure": {
+          "on": [
+            "token:text"
+          ],
+          "min": 4.5
+        }
+      }
+    },
+    "band": {
+      "cssName": "store-x-band",
+      "scope": "scheme",
+      "label": {
+        "ar": "خلفية الشريط الفاتح",
+        "en": "Light band"
+      },
+      "job": "Background of the services strip above the footer and of each product photo frame; its text uses store-text.",
+      "use": "fill",
+      "on": "text",
+      "rule": {
+        "rule": "mix",
+        "a": {
+          "rule": "mix",
+          "a": "token:bg",
+          "b": "input:accent",
+          "amount": 0.37
+        },
+        "b": "fixed:rating",
+        "amount": 0.0152,
+        "ensure": {
+          "on": [
+            "token:text"
+          ],
+          "min": 4.5
+        }
+      }
+    },
+    "soft": {
+      "cssName": "store-x-soft",
+      "scope": "scheme",
+      "label": {
+        "ar": "نص هادي على الأسود",
+        "en": "Soft text on the dark bands"
+      },
+      "job": "Secondary text on the dark category band and the footer: the category lines, the footer links and the newsletter line.",
+      "use": "text",
+      "rule": {
+        "rule": "mix",
+        "a": "input:accent",
+        "b": "fixed:rating",
+        "amount": 0.025,
+        "ensure": {
+          "on": [
+            "token:bg",
+            "token:surface"
+          ],
+          "min": 4.5
+        }
+      }
+    }
+  },
+  "pins": {
+    "text": "#111111",
+    "text-muted": "#6A6864",
+    "border": "#D9D7D3",
+    "button-hover": "#333333"
+  },
+  "palettes": [
+    {
+      "id": "original",
+      "name": {
+        "ar": "أسود وحجري",
+        "en": "Black and stone"
+      },
+      "note": {
+        "ar": "ألوان التصميم الأصلي: أسود على رمادي حجري فاتح",
+        "en": "The original design: black on light stone grey"
+      },
+      "inputs": {
+        "brand": "#111111",
+        "button": "#111111",
+        "accent": "#BDBCB9",
+        "bg": "#FFFFFF"
+      }
+    },
+    {
+      "id": "navy",
+      "name": {
+        "ar": "كحلي",
+        "en": "Navy"
+      },
+      "note": {
+        "ar": "كحلي غامق مع رمادي مزرق",
+        "en": "Deep navy with blue grey"
+      },
+      "inputs": {
+        "brand": "#16213A",
+        "button": "#16213A",
+        "accent": "#C3CCD8",
+        "bg": "#FFFFFF"
+      }
+    },
+    {
+      "id": "olive",
+      "name": {
+        "ar": "زيتي",
+        "en": "Olive"
+      },
+      "note": {
+        "ar": "أخضر زيتي غامق مع بيج",
+        "en": "Deep olive with beige"
+      },
+      "inputs": {
+        "brand": "#2F3527",
+        "button": "#2F3527",
+        "accent": "#D3CCB6",
+        "bg": "#FFFFFF"
+      }
+    },
+    {
+      "id": "brown",
+      "name": {
+        "ar": "بني",
+        "en": "Brown"
+      },
+      "note": {
+        "ar": "بني قهوة مع كريمي",
+        "en": "Coffee brown with cream"
+      },
+      "inputs": {
+        "brand": "#3B2A22",
+        "button": "#3B2A22",
+        "accent": "#D8CBBA",
+        "bg": "#FFFFFF"
+      }
+    }
+  ]
+}
