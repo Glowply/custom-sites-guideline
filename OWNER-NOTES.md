@@ -8,6 +8,17 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-12-11 — All (the owner's HTML prototypes of fashion stores)
+
+- **Build each prototype as its own library site, exactly as it is.** «اعمل المواقع دي كلها · كل بروتوتايب اعمله موقع لوحده وضيفه في GLOWPLY LIBRARY · متغيرش اي حاجه اعمل البروتوتايب زي ماهو» (2026-12-11, with seven HTML prototypes and the simple, one-direction prompt). How to apply:
+  - **One site per prototype.** Each becomes its own subsite, `glowplylibrary.com/<slug>/`. Its sample catalogue is made from the prototype's own photos, product names and prices.
+  - **Change nothing.** The prototype's stylesheet, fonts, colours, wording, sections and script go in as they are.
+  - **Where the Glowply template rules ask for something else, the prototype wins.** Examples: offered fonts only, the native product card, the site logo element, no wishlist or newsletter. List each difference in the client folder's REVIEWS.md.
+  - **Seeds:** the colour and type seeds still carry the prototype's colours and fonts, for the store pages.
+  - **What the prototype doesn't show** (store pages, the cart drawer) is the platform's default under the prototype's header and footer.
+  - **Tooling:** `tools/proto-site/`. The prototype files stay in each client folder's `private/`.
+  - **Newer than El Barry:** this beats the El Barry note below (2026-12-07). There, the session prompt made the template rules win over the owner's prototype. Here the owner said to change nothing, so the prototype wins.
+
 ## 2026-12-07 — مكتبة البري / El Barry Library (elbarry-library.myglowply.com, template `elbarry-library`)
 
 - **A reference site, exactly.** «عايزه اعمل زي الموقع ده بظبط https://www.thebookhome.com» (in a prompt that also asked for a simple store built under the library's template rules). v1 took that site's look and layout (red, white and cream, outlined section titles, a red panel beside the newest books, cream category banners, a price row, a cream footer). It left out its content and brand, its sliders and animation, and anything the store doesn't have (BRIEF.md, "Taste").
