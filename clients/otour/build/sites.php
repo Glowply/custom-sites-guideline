@@ -1,7 +1,10 @@
 <?php
 /* Per-site settings for gen.php and build.php. Everything a prototype leaves open ("#" links, which category a
    product is in) is chosen here and marked assumed in clients/otour/BRIEF.md. Placeholders: {{HOME}} {{SHOP}}
-   {{ACCOUNT}} {{CART}} {{CAT:slug}} {{PROD:key}}. Links not listed stay "#" (help pages, social accounts). */
+   {{ACCOUNT}} {{CART}} {{CAT:key}} {{PROD:key}}. Links not listed stay "#" (help pages, social accounts).
+   A category's key is internal: its address comes from its name. Nothing links to one product ({{PROD:}}):
+   a store import brings no products, so such a link would open "not found"; those buttons open the shop.
+   'fill': library-only sample products for categories no prototype product belongs in (assumed). */
 return [
   'abeer-perfumes' => [
     'P' => 'abeer',
@@ -11,7 +14,7 @@ return [
     'nav' => ['الرئيسية' => '{{HOME}}', 'العطور' => '{{SHOP}}', 'العائلات العطرية' => '{{SHOP}}', 'الهدايا' => '{{CAT:gift-sets}}', 'العروض' => '{{SHOP}}'],
     'links' => [
       'تسوّق الآن' => '{{SHOP}}', 'اكتشف عائلتك العطرية' => '{{SHOP}}', 'كل الفئات' => '{{SHOP}}', 'عرض الكل' => '{{SHOP}}',
-      'اطلب المجموعة' => '{{PROD:discovery}}',
+      'اطلب المجموعة' => '{{SHOP}}',
       'عطور رجالي' => '{{CAT:men-perfumes}}', 'عطور حريمي' => '{{CAT:women-perfumes}}', 'أطقم الهدايا' => '{{CAT:gift-sets}}', 'العروض' => '{{SHOP}}',
       'تتبّع طلبك' => '{{ACCOUNT}}',
     ],
@@ -22,6 +25,8 @@ return [
       'مجموعة الاكتشاف' => ['samples'],
     ],
     // Products the page sells outside the rows (a button links to them). From the prototype's own words.
+    // «أطقم الهدايا» holds no prototype product: the discovery set (5 samples) is a set, so it is listed there too.
+    'fill' => ['add_to' => ['مجموعة الاكتشاف' => 'gift-sets']],
     'extras' => [
       ['key' => 'discovery', 'name' => 'مجموعة الاكتشاف', 'price' => 350, 'img' => '13', 'meta' => '5 عينات بحجم 5 مل'],
     ],
@@ -34,7 +39,7 @@ return [
     // «قصتنا» has no page or section in the prototype: it stays "#".
     'nav' => ['المجموعات' => '{{SHOP}}', 'الإصدارات المحدودة' => '{{SHOP}}', 'الهدايا' => '{{CAT:gift-boxes}}'],
     'links' => [
-      'اكتشف المجموعة' => '{{SHOP}}', 'ابحث عن هدية' => '{{CAT:gift-boxes}}', 'عرض الكل' => '{{SHOP}}', 'اكتشف العطر' => '{{PROD:oud}}',
+      'اكتشف المجموعة' => '{{SHOP}}', 'ابحث عن هدية' => '{{CAT:gift-boxes}}', 'عرض الكل' => '{{SHOP}}', 'اكتشف العطر' => '{{SHOP}}',
       'المجموعات' => '{{SHOP}}', 'الإصدارات المحدودة' => '{{SHOP}}', 'صناديق الهدايا' => '{{CAT:gift-boxes}}',
     ],
     // From each card's note (its concentration). Assumed: «منتصف الليل» (eau de toilette) has no tile of its own, so
@@ -48,6 +53,7 @@ return [
       'عود ملكي' => ['season'],
     ],
     // «عود ملكي», the season's perfume: its own section sells it at 4,800 ج.م for 100 مل.
+    'fill' => ['new' => [['cat' => 'perfume-oils', 'name' => 'زيت عطري', 'meta' => 'تركيبة بلا كحول', 'price' => 2600, 'img' => '05']]],
     'extras' => [
       ['key' => 'oud', 'name' => 'عود ملكي', 'price' => 4800, 'img' => '10', 'meta' => '100 مل'],
     ],
@@ -84,7 +90,7 @@ return [
     // «الهدايا» has no tile: a category without one, for the two sets the cards call gifts.
     'nav' => ['الشموع' => '{{CAT:candles}}', 'الفوّاحات' => '{{CAT:diffusers}}', 'معطرات الجو' => '{{CAT:room-sprays}}', 'البخور المنزلي' => '{{CAT:home-incense}}', 'الهدايا' => '{{CAT:gifts}}'],
     'links' => [
-      'تسوّق الآن' => '{{SHOP}}', 'كل المنتجات' => '{{SHOP}}', 'عرض الكل' => '{{SHOP}}', 'تسوّق فوّاحة الكهرمان' => '{{PROD:amber}}',
+      'تسوّق الآن' => '{{SHOP}}', 'كل المنتجات' => '{{SHOP}}', 'عرض الكل' => '{{SHOP}}', 'تسوّق فوّاحة الكهرمان' => '{{SHOP}}',
       'الشموع' => '{{CAT:candles}}', 'الفوّاحات' => '{{CAT:diffusers}}', 'معطرات الجو' => '{{CAT:room-sprays}}', 'أطقم الهدايا' => '{{CAT:gifts}}',
       // The room cards: there are no rooms in the store, so each opens the shop.
       'الصالةروائح دافئة من العود والفانيلا ترحّب بضيوفك.تسوّق روائح الصالة' => '{{SHOP}}',
@@ -100,6 +106,12 @@ return [
       'فوّاحة الكهرمان' => ['diffusers'],
     ],
     // The hero's «الأكثر مبيعًا هذا الأسبوع» card sells «فوّاحة الكهرمان» at 780 ج.م; its photo is the hero's.
+    // Three tiles hold no prototype product: one sample each, from the tile's own photo and words.
+    'fill' => ['new' => [
+      ['cat' => 'room-sprays', 'name' => 'رذاذ الغرف', 'meta' => 'معطّر للغرف والمفارش', 'price' => 350, 'img' => '04'],
+      ['cat' => 'electric-diffusers', 'name' => 'فوّاحة كهربائية', 'meta' => 'جهاز تعطير', 'price' => 1450, 'img' => '05'],
+      ['cat' => 'home-incense', 'name' => 'أعواد البخور', 'meta' => 'بخور منزلي', 'price' => 280, 'img' => '06'],
+    ]],
     'extras' => [
       ['key' => 'amber', 'name' => 'فوّاحة الكهرمان', 'price' => 780, 'img' => '01', 'meta' => 'فوّاحة بأعواد'],
     ],

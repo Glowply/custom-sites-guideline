@@ -15,7 +15,7 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 
 1. `wp site create --slug=<slug> --title=<name>`, then `setup.php` on the new site (it refuses any other site).
 2. `gen.php <slug>` turns the prototype (`~/otour-build/<slug>/proto.html`, a copy of `private/0N-*.html`) into the builder's HTML and one stylesheet. Per-site choices (menu and button links, categories, extra products) are in `sites.php`.
-3. `build.php`, one step at a time: `media`, `catalog`, `css`, `header`, `footer`, `home`, `cards`, `shop`, `product`, `pages`, `empty`. Each step records what it made in `~/otour-build/<slug>/record.json` and won't run twice.
+3. `build.php`, one step at a time: `media`, `catalog`, `css`, `header`, `footer`, `home`, `cards`, `shop`, `product`, `pages`, `empty`, `fill` (`slugs` and `relink` moved the first build's English category addresses to name-based ones; `backup.php` saves a site's builder data and categories first). Each step records what it made in `~/otour-build/<slug>/record.json` and won't run twice.
 4. After a CSS change: `gen.php`, then `css1.php` (imports the stylesheet again).
 5. Check against the prototype in headless Chrome at 1440, 390 and 320 (`compare.js` lists the differences element by element).
 
@@ -43,7 +43,8 @@ The owner's four prototypes, each built as it is («متغيرش اي حاجه»
 - **دار العود's «صمّم بوكسك»** opens the gift boxes category: there is no box designer. The box is one sample product, «بوكس الهدية», at the section's 1,200 ج.م.
 - **«منتجات مشابهة»** on a product page hides when no other product shares its category.
 - **سَكينة's room cards** («الصالة», «غرفة النوم» …) open the shop: the store has no rooms. «اختر حسب الغرفة» still jumps to them.
-- **Category tiles with no sample products** (عَبير's أطقم الهدايا; أَثير's الزيوت العطرية; سَكينة's معطرات الجو, أجهزة التعطير, البخور المنزلي) open a category that shows «لا توجد منتجات هنا حاليًا.» until the client adds products: the prototypes sell nothing in them.
+- **Every category holds at least one product** on the library (step `fill`, 2026-12-12). The prototypes sell nothing in عَبير's أطقم الهدايا, أَثير's الزيوت العطرية and سَكينة's معطرات الجو, أجهزة التعطير and البخور المنزلي. «مجموعة الاكتشاف» is also listed in أطقم الهدايا, and the others got one sample product each, from the tile's own photo and words (BRIEF.md). A store import brings none of them.
+- **Category addresses come from the category names** (`/product-category/الفوّاحات/`; steps `slugs` and `relink`, 2026-12-12), as they will on a store: the import rewrites the library's addresses to the store's own, and the store's categories are made by name (rule 8). No button links to one product: the import brings no products, so «اطلب المجموعة», «اكتشف العطر» and سَكينة's hero card open the shop.
 - **Kept as the prototype draws it:** the footer is wider than a phone screen on أَثير (at 320) and سَكينة (at 390 and 320), so its left edge is cut off; at 320, سَكينة's newsletter button «اشترك» is off the screen entirely. The prototypes do exactly the same (measured element by element).
 - **The newsletter form** shows the prototype's thank-you message and sends nothing.
 - **Rows called best sellers** show the products marked featured, or the newest: there is no sales data on a template.

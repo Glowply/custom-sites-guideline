@@ -1,6 +1,7 @@
 <?php
 /* عطور prototypes → Glowply library sites, step by step, with the builder's own abilities. After gen.php.
-     OT_SLUG=<slug> OT_STEP=media|catalog|css|header|footer|home|cards|shop|product|pages (extracats, empty: see those steps) \
+     OT_SLUG=<slug> OT_STEP=media|catalog|css|header|footer|home|cards|shop|product|pages|empty|fill (extracats, and slugs + relink for
+     sites built before slugs came from names: see those steps) \
        wp --url=glowplylibrary.com/<slug>/ --user=glowply eval-file ~/otour-build/build.php
    Works only on its own library site (the one whose path is the slug, made for this design). Each step records
    what it made in <slug>/record.json and refuses to run twice. Adds only; changes nothing it did not make,
@@ -144,8 +145,8 @@ try {
       // Sample catalogue from the prototype (names, sizes, prices, badges, photos), library only.
       foreach (array_merge($catalog['categories'], $cfg['extra_cats'] ?? []) as $i => $c) {
         if (!empty($rec['catalog']['categories'][$c['slug']])) { continue; }
-        if (get_term_by('slug', $c['slug'], 'product_cat')) { throw new Exception("category {$c['slug']} exists already"); }
-        $r = wp_insert_term($c['name'], 'product_cat', ['slug' => $c['slug'], 'description' => $c['desc'] ?? '']);
+        if (get_term_by('slug', sanitize_title($c['name']), 'product_cat')) { throw new Exception("category «{$c['name']}» exists already"); }
+        $r = wp_insert_term($c['name'], 'product_cat', ['description' => $c['desc'] ?? '']); // slug from the name (see slugs)
         if (is_wp_error($r)) { throw new Exception("category {$c['slug']}: " . $r->get_error_message()); }
         update_term_meta($r['term_id'], 'order', $i + 1);
         if (isset($c['img'])) { update_term_meta($r['term_id'], 'thumbnail_id', (int) $rec['media'][$c['img']]); }
@@ -253,8 +254,8 @@ try {
       $made = []; $moved = [];
       foreach ($cfg['extra_cats'] ?? [] as $c) {
         if (!empty($rec['catalog']['categories'][$c['slug']])) { continue; }
-        if (get_term_by('slug', $c['slug'], 'product_cat')) { throw new Exception("category {$c['slug']} exists already"); }
-        $r = wp_insert_term($c['name'], 'product_cat', ['slug' => $c['slug'], 'description' => $c['desc'] ?? '']);
+        if (get_term_by('slug', sanitize_title($c['name']), 'product_cat')) { throw new Exception("category «{$c['name']}» exists already"); }
+        $r = wp_insert_term($c['name'], 'product_cat', ['description' => $c['desc'] ?? '']); // slug from the name (see slugs)
         if (is_wp_error($r)) { throw new Exception("category {$c['slug']}: " . $r->get_error_message()); }
         update_term_meta($r['term_id'], 'order', 100 + count($made));
         $rec['catalog']['categories'][$c['slug']] = $r['term_id']; $made[] = $c['slug']; $save();
@@ -283,6 +284,94 @@ try {
       $loop = o_find($sid, 'EssentialElements\\PostsLoop');
       o_edit($sid, [o_upd($loop['id'], ['content' => ['repeated_block' => ['advanced' => ['when_empty' => $bid]]]])]);
       $rec['done']['empty'] = ['block' => $bid, 'shop' => $sid, 'loop' => $loop['id']];
+      break;
+
+    case 'slugs':
+      // A store's categories get their address from their name (made by the merchant, or by the import, rule 8),
+      // and the store import rewrites this site's addresses to the store's own. So each category this build made
+      // takes the slug its name gives; the old address of each is kept for the relink step. Names stay as they are.
+      $moved = [];
+      foreach ($rec['catalog']['categories'] ?? [] as $key => $tid) {
+        $t = get_term((int) $tid, 'product_cat'); if (!$t || is_wp_error($t)) { throw new Exception("category $key (#$tid) is gone"); }
+        $want = sanitize_title($t->name);
+        if ($t->slug === $want) { continue; }
+        $other = get_term_by('slug', $want, 'product_cat');
+        if ($other && (int) $other->term_id !== (int) $tid) { throw new Exception("slug of «{$t->name}» is taken by #{$other->term_id}"); }
+        $old = get_term_link((int) $tid, 'product_cat');
+        $r = wp_update_term((int) $tid, 'product_cat', ['slug' => $want]);
+        if (is_wp_error($r)) { throw new Exception("category $key: " . $r->get_error_message()); }
+        clean_term_cache((int) $tid, 'product_cat');
+        $moved[$key] = ['old_slug' => $t->slug, 'old' => $old, 'new' => get_term_link((int) $tid, 'product_cat')];
+        echo "  $key: {$t->slug} -> ", rawurldecode($want), "\n";
+      }
+      $rec['done']['slugs'] = $moved;
+      break;
+
+    case 'relink':
+      // Links stored in this build's posts: each category's old address becomes its new one (slugs step), and a
+      // link to one sample product becomes the shop (imports bring no products, so it would open "not found").
+      $map = [];
+      foreach ($rec['done']['slugs'] ?? [] as $m) { $map[rawurldecode($m['old'])] = $m['new']; }
+      $shop = get_permalink(wc_get_page_id('shop'));
+      foreach ($rec['catalog']['extras'] ?? [] as $k => $id) { $map[rawurldecode(get_permalink((int) $id))] = $shop; }
+      $posts = array_merge(array_values($rec['posts'] ?? []), array_values($rec['done']['pages'] ?? []), $rec['done']['cards']['blocks'] ?? []);
+      foreach ($rec['blocks'] ?? [] as $group) { foreach ($group as $b) { if (isset($b['post_id'])) { $posts[] = $b['post_id']; } elseif (is_array($b)) { foreach ($b as $bb) { $posts[] = $bb['post_id'] ?? 0; } } } }
+      $posts = array_values(array_unique(array_filter(array_map('intval', $posts), function ($p) { return $p && get_post($p); })));
+      $changed = [];
+      foreach ($posts as $pid) {
+        $ops = [];
+        foreach (o_nodes($pid) as $n) {
+          $find = function ($a, $path) use (&$find, &$ops, $n, $map, &$changed, $pid) {
+            foreach ($a as $k => $v) {
+              if (!is_array($v)) { continue; }
+              $p = array_merge($path, [$k]);
+              if (isset($v['url']) && is_string($v['url']) && isset($map[rawurldecode($v['url'])])) {
+                $v['url'] = $map[rawurldecode($v['url'])];
+                $props = $v; foreach (array_reverse($p) as $seg) { $props = [$seg => $props]; }
+                $ops[] = o_upd($n['id'], $props);
+                $changed[] = "$pid/{$n['id']} " . rawurldecode($v['url']);
+              } else { $find($v, $p); }
+            }
+          };
+          $find($n['props'], []);
+        }
+        if ($ops) { o_edit($pid, $ops); }
+      }
+      // Nothing may still point at an old address.
+      $left = [];
+      foreach ($posts as $pid) { $raw = rawurldecode(wp_json_encode(o_tree($pid), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); foreach (array_keys($map) as $u) { if (strpos($raw, $u) !== false) { $left[] = "$pid $u"; } } }
+      if ($left) { throw new Exception('old links left: ' . implode(', ', $left)); }
+      $rec['done']['relink'] = ['posts' => $posts, 'changed' => $changed];
+      break;
+
+    case 'fill':
+      // Library only: a category the design links to but no prototype product belongs in gets a sample product
+      // (sites.php 'fill', marked assumed in BRIEF.md), so a click on its tile or menu item shows a product.
+      // Dated before every other sample, so the home page's newest row stays as the prototype draws it.
+      $oldest = PHP_INT_MAX;
+      foreach ($rec['catalog']['products'] ?? [] as $pid) { $w = wc_get_product($pid); if ($w && $w->get_date_created()) { $oldest = min($oldest, $w->get_date_created()->getTimestamp()); } }
+      $made = [];
+      foreach ($cfg['fill']['add_to'] ?? [] as $name => $key) {
+        $pid = (int) ($rec['catalog']['products'][$name] ?? 0); $tid = (int) ($rec['catalog']['categories'][$key] ?? 0);
+        if (!$pid || !$tid || !get_post_meta($pid, '_otour_sample', true)) { throw new Exception("fill: no sample «{$name}» or category $key"); }
+        $w = wc_get_product($pid); $w->set_category_ids(array_values(array_unique(array_merge($w->get_category_ids(), [$tid])))); $w->save();
+        $made[] = "«{$name}» also in $key";
+      }
+      foreach ($cfg['fill']['new'] ?? [] as $i => $p) {
+        if (!empty($rec['catalog']['fill'][$p['name']])) { continue; }
+        $w = new WC_Product_Simple();
+        $w->set_name($p['name']); $w->set_status('publish'); $w->set_regular_price((string) $p['price']); $w->set_featured(false);
+        $w->set_category_ids([(int) $rec['catalog']['categories'][$p['cat']]]);
+        $w->set_short_description($p['meta']); $w->set_manage_stock(false); $w->set_stock_status('instock');
+        $w->set_image_id((int) $rec['media'][$p['img']]);
+        $w->set_date_created($oldest - 60 * ($i + 1));
+        $id = $w->save();
+        update_post_meta($id, '_ot_meta', $p['meta']); update_post_meta($id, '_otour_sample', 1); update_post_meta($id, '_otour_fill', 1);
+        $rec['catalog']['fill'][$p['name']] = $id; $save();
+        $made[] = "«{$p['name']}» #$id in {$p['cat']} {$p['price']}";
+      }
+      wc_delete_product_transients(); delete_transient('wc_term_counts');
+      $rec['done']['fill'] = $made;
       break;
 
     case 'cards':

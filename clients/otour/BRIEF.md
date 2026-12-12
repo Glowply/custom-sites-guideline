@@ -27,7 +27,11 @@ The owner sent four HTML prototypes of perfume store home pages and asked for ea
   - أَثير: from each card's concentration note (إكستريه / أو دو بارفان / أو دو تواليت). «منتصف الليل» is the one أو دو تواليت, a category with no tile; «عود ملكي» is under its section's label «عطر الموسم»; «صندوق المخمل» is also in صناديق الهدايا.
   - دار العود: from each card's note (دهن عود, عطر شرقي, مسك, مبخرة, بخور) into the six category tiles. «بوكس الهدية» (the gift box section's offer) is in بوكسات الهدايا. The hero's «مبخرة الشمعدان 1,250 ج.م» stays plain text, as in the prototype: it is not a product and links nowhere.
   - سَكينة: from each card's note (شمعة / فوّاحة) into الشموع المعطّرة or الفوّاحات; the two sets (طقم الكهرمان, جرار الكهرمان) also in أطقم الهدايا, a category with no tile that the menu's «الهدايا» opens. «فوّاحة الكهرمان», the hero's best seller at 780 ج.م, is a sample product with the hero's photo. The room cards open the shop.
-- **Links the prototypes leave as "#":** menu and buttons go to the shop, a category or a product (`build/sites.php`). Help pages, social accounts and أَثير's «قصتنا» stay "#": there is no such page. *Assumed.*
+- **Sample products for categories the prototypes sell nothing in** (library only, so a click on the tile shows a product; 2026-12-12). Names and notes are the tile's own words; the prices are ours. *Assumed.*
+  - عَبير: «مجموعة الاكتشاف» (5 samples) is a set, so it is also in أطقم الهدايا.
+  - أَثير: «زيت عطري», «تركيبة بلا كحول», 2,600 ج.م, the الزيوت العطرية tile's photo.
+  - سَكينة: «رذاذ الغرف» (معطّر للغرف والمفارش) 350 ج.م, «فوّاحة كهربائية» (جهاز تعطير) 1,450 ج.م and «أعواد البخور» (بخور منزلي) 280 ج.م, each with its tile's photo.
+- **Links the prototypes leave as "#":** menu and buttons go to the shop or a category (`build/sites.php`); none goes to one product, which a store import wouldn't bring. Help pages, social accounts and أَثير's «قصتنا» stay "#": there is no such page. *Assumed.*
 
 ## Taste
 
