@@ -8,6 +8,23 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-12-12 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
+
+- **Everything has to work after a client imports it.** «هي المنتجات كل ما ادوس عليها مش شغاله كان مفيش منتجات واتاكد ان كل الزراير شغاله وكل حاجه شغاله عشان لما عميل يعمل ايمبورت يكون كل حاجه شغاله عنده» (2026-12-12). How to apply:
+  - Click every link and button on every page, as a shopper, before calling a design done. A category that opens empty counts as broken.
+  - A store import rewrites the library's addresses to the store's own and brings no products or categories. Category addresses therefore have to come from the category names (rule 8), and nothing may link to one product.
+- **Follow the template guideline.** «https://github.com/Glowply/template-guideline امشي علي الجايد لاين دي» (2026-12-12). Asked whether that means a full rebuild of the four sites to the guideline, the owner chose "Full guideline rebuild". Asked where the 3–4 palettes come from, the owner chose "You design them". How to apply:
+  - **Newer than the 2026-12-10 note below:** for these four sites the guideline now wins over «متغيرش اي حاجه». The prototype stays the visual reference wherever the guideline allows it.
+  - Rebuild each site to the guideline:
+    - colour, type and layout seeds;
+    - 3–4 palettes per site, the first the prototype's own, the others designed from its colours and passed by the colour checker;
+    - fonts from the catalogue, so أَثير's Amiri becomes Markazi Text;
+    - store-scheme sections, the native product card, the logo element;
+    - category menu and tiles from the store's own categories;
+    - links only to the shop and pages every store has, no `#`;
+    - empty states on every row.
+  - Then turn each site's import switches on, add its picker entry inactive with its thumbnail, and run the real-store check (guideline OWNER-RULES 2 and 7). Nothing is activated in the picker without the owner's sign-off.
+
 ## 2026-12-11 — All (the owner's HTML prototypes of fashion stores)
 
 - **Build each prototype as its own library site, exactly as it is.** «اعمل المواقع دي كلها · كل بروتوتايب اعمله موقع لوحده وضيفه في GLOWPLY LIBRARY · متغيرش اي حاجه اعمل البروتوتايب زي ماهو» (2026-12-11, with seven HTML prototypes and the simple, one-direction prompt). How to apply:
