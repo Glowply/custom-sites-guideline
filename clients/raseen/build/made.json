@@ -58,5 +58,126 @@
  },
  "fix3": {
   "at": "2026-12-10T13:28:55.138Z"
+ },
+ "fix4": {
+  "at": "2026-12-12T16:07:15.918Z",
+  "tabsModalOff": true
+ },
+ "fix5": {
+  "pages": {
+   "cart": {
+    "id": 5,
+    "slug": "cart",
+    "builderBefore": false,
+    "section": 100,
+    "html": true,
+    "htmlWarnings": [],
+    "slot": 103,
+    "element": 105,
+    "emptied": true
+   },
+   "checkout": {
+    "id": 6,
+    "slug": "checkout",
+    "builderBefore": false,
+    "section": 100,
+    "html": true,
+    "htmlWarnings": [],
+    "slot": 103,
+    "element": 105,
+    "emptied": true
+   },
+   "account": {
+    "id": 7,
+    "slug": "my-account",
+    "builderBefore": false,
+    "section": 100,
+    "html": true,
+    "htmlWarnings": [],
+    "slot": 103,
+    "element": 105,
+    "emptied": true
+   }
+  },
+  "backup": "backup-woo-pages-2026-12-12T16-33-51-713Z.json",
+  "at": "2026-12-12T16:34:41.828Z"
+ },
+ "fix6": {
+  "css": {
+   "created": 5,
+   "warnings": []
+  },
+  "emptyBlock": 114,
+  "header": {
+   "area": 127,
+   "html": true,
+   "warnings": [],
+   "blocks": [
+    118
+   ],
+   "loop": 128,
+   "query": true,
+   "deleted": [
+    123,
+    124,
+    125,
+    126
+   ]
+  },
+  "footer": {
+   "area": 148,
+   "html": true,
+   "warnings": [],
+   "blocks": [
+    125
+   ],
+   "loop": 149,
+   "query": true,
+   "deleted": [
+    140,
+    141,
+    142,
+    143
+   ]
+  },
+  "at": "2026-12-12T16:39:40.908Z"
+ },
+ "fix7": {
+  "css": {
+   "created": 14,
+   "warnings": []
+  },
+  "newRow": {
+   "block": 131,
+   "html": true,
+   "warnings": [],
+   "conditions": true,
+   "wired": true,
+   "copy": true
+  },
+  "bestRow": {
+   "block": 137,
+   "html": true,
+   "warnings": [],
+   "conditions": true,
+   "wired": true,
+   "copy": true
+  },
+  "band": {
+   "block": 143,
+   "html": true,
+   "warnings": [],
+   "conditions": true,
+   "wired": true,
+   "copy": true
+  },
+  "at": "2026-12-12T17:09:08.361Z"
+ },
+ "checkEmpty": {
+  "page": 149,
+  "section": 100,
+  "html": true,
+  "loops": true,
+  "url": "https://glowplylibrary.com/raseen/%d9%81%d8%ad%d8%b5-%d8%a7%d9%84%d8%ad%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%a7%d8%b6%d9%8a%d8%a9-%d9%85%d8%a4%d9%82%d8%aa/"
  }
 }

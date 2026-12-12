@@ -1,0 +1,50 @@
+.glowplylib-catnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 30px;
+}
+.glowplylib-catnav-link {
+  display: flex;
+  padding: 0;
+  color: var(--store-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: normal;
+  text-decoration: none;
+}
+.glowplylib-fcatnav {
+  display: grid;
+  gap: 12px;
+}
+.glowplylib-fcatnav-link {
+  display: flex;
+  padding: 0;
+  color: var(--store-x-soft);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: normal;
+  text-decoration: none;
+}
+.glowplylib-fcatnav-link:hover {
+  color: var(--store-on-brand);
+}
+@media (max-width: 1023px) {
+  .glowplylib-catnav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 30px;
+    width: 100%;
+  }
+  .glowplylib-catnav-link {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
+    border-top: 1px solid var(--store-border);
+  }
+  .glowplylib-nav-menu .breakdance-menu .breakdance-menu-link.bde-custom-area-link {
+    padding: 0;
+    border-top: 0;
+  }
+}

@@ -33,3 +33,32 @@ Every time the owner or the client sees work, log it here: what they saw, what t
 - **Differences a visitor can see, not fixable from the design** (build/README.md): prices say «EGP», not «ج.م»; the card button says WooCommerce's «إضافة إلى السلة», not «أضف للسلة».
 - **Assumed:** «تتبّع طلبك» goes to the account's orders and «المساعدة» to the account (there is no help page); the newsletter form stores the submissions on the site (the file's form went nowhere).
 - **Answer:** waiting for the owner.
+
+## The owner's check — 2026-12-12
+
+- **Said:** «هي المنتجات كل ما ادوس عليها مش شغاله كان مفيش منتجات واتاكد ان كل الزراير شغاله وكل حاجه شغاله عشان لما عميل يعمل ايمبورت يكون كل حاجه شغاله عنده»: clicking a product led to a page with no product; check that every button works, here and on a store after the import.
+- **Cause:** the library site was in WooCommerce's "coming soon" mode, so logged-out visitors got «متجرنا قيد العمل» on every shop, category and product page. Switched off, as on every other library site.
+- **Changed:**
+  - the product page's reviews: WooCommerce's own Arabic form instead of Breakdance's English «Write a review» button (not visible until «مراجعات» is opened);
+  - the library's cart page: its three English lines now in Arabic;
+  - «الأفضل من رصين»: on a store with no featured product yet, its best sellers, so the row is never empty there (on the library, the same 4 products as before).
+- **Checked:** every link and button, logged out, at 1440, 390 and 320, with real clicks (`build/click-test.mjs`, build/README.md).
+- **Import:** the checklist is in build/README.md ("What the import has to do"): rewrite the library links, point the 4 category links at the store's categories, check the store's own "coming soon" setting, run the click test on the store.
+- **Open:** the heart on the cards still does nothing (no wishlist on Glowply stores). Asked the owner.
+
+## Following template-guideline — 2026-12-12
+
+- **Said:** «https://github.com/Glowply/template-guideline امشي علي الجايد لاين دي»: build RASEEN the way the guideline says, so a merchant who picks it from the Template Library gets a store that works.
+- **Checked against the guideline** (its local copy, `ship-now/`, `base-kit/`, OWNER-RULES), and changed what didn't follow it:
+  - **The picker couldn't import it.** The site's design library was switched off, so the three export calls broke ("critical error"). Switched on (`copy_from_frontend_enabled`, `relies_on_global_settings`, `relies_on_design_presets`, `full_site_import_enabled`), on RASEEN only. All three now answer; the export lists home, cart, checkout and my-account.
+  - **A store would have lost its cart, checkout and account.** The picker deletes the store's own three pages before an import and the export carries only builder pages. They are now builder pages with the same look as the shop (title, then WooCommerce's cart, checkout or account), the old content backed up (`build/fix-5.mjs`).
+  - **The category links were typed** (قمصان، بدل، بناطيل، الأساسيات, pointing at the library's categories). Now the header and the footer's «تسوّق» list the store's own top-level categories with products, in the store's order (header 4, footer 6), and «المتجر» when there are none (`build/fix-6.mjs`). Same look and spacing at 1440 and in the phone menu.
+  - **Empty rows and band.** With no products, «وصل حديثاً» says «المنتجات هتظهر هنا» to visitors; «الأفضل من رصين» and the category band disappear for visitors. The store's owner sees what to do instead («أضف أول منتج», «روح للمنتجات», «روح للأقسام») (`build/fix-7.mjs`, checked logged out with `build/check-empty.mjs`).
+- **Assumed:**
+  - the header shows the first 4 categories and the footer 6, with no «المزيد» item (the guideline's base kit has one; the owner's file has none, so the file wins);
+  - the header now says «بدل وبليزرات», the category's real name, where the file says «بدل»: a store's menu has to show the store's own names;
+  - the empty-state wording is mine (Egyptian Arabic, like the owner's notes), in the guideline's type and colour tokens: it isn't in the owner's file.
+- **Not done, and why:**
+  - **The real-store check (OWNER-RULES 7)** imports into the test store donotremovetest. That store holds 2 products somebody else is testing with (GLO-268), and the check refuses to run on a store with products it didn't make, after it has already imported. Not run, nothing changed there. Ran its read-only page check on the library instead: home, shop, a product, cart and account at 1440 and 390, no overflow, nothing cut off, no broken image, no empty box, no English apart from RASEEN.
+  - **The feed entry and thumbnail (OWNER-RULES 2):** not added. The first prompt said to change no site settings on the shared library; the owner decides.
+- **Answer:** waiting for the owner.

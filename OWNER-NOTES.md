@@ -26,6 +26,14 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
   - The build keeps everything a visitor sees: layout, copy, colours, font, sizes, photos, products and prices. Where a template rule would change what a visitor sees, the file wins: list each such rule once in REVIEWS.md and put it in the design's `ownerOverrides` (as the Rona note says). This is stronger than «اعمل ده بظبط» for El Barry (2026-12-07), where the template rules still won: "don't change anything" means the file wins.
   - Keep the template mechanics wherever they change nothing visible: `--store-*` tokens seeded to the file's exact colours (pins and extras), the font through the type seed, root Sections with scheme classes, Menu elements, WooCommerce loops, real links instead of `#`.
 - **v1 approved.** "Approved, build it" (2026-12-10): build template `raseen` from mockup v1 (the owner's file) as its own library site, glowplylibrary.com/raseen/, with the file's 8 products and its categories on it.
+- **Every link and button must work, on the library and after the import** (2026-12-12). «هي المنتجات كل ما ادوس عليها مش شغاله كان مفيش منتجات واتاكد ان كل الزراير شغاله وكل حاجه شغاله عشان لما عميل يعمل ايمبورت يكون كل حاجه شغاله عنده». How to apply:
+  - Before saying a library template is done, click through it logged out: every link, add to cart, the mini cart, the cart, checkout, search, the forms, the burger on a phone (`clients/raseen/build/click-test.mjs`). A page that loads is not enough: check the product actually shows.
+  - Check the library site isn't in WooCommerce's "coming soon" mode (`woocommerce_coming_soon` must be `no`).
+  - Build for the store the template will land on: no row, band or link that only works with the library's own sample data. After an import, run the same click test on the store.- **Follow template-guideline for a library template** (2026-12-12). «https://github.com/Glowply/template-guideline امشي علي الجايد لاين دي», said about RASEEN after the click-through round. How to apply:
+  - Build library templates to template-guideline's `ship-now/` and `base-kit/` (the owner's local copy is ahead of GitHub: read that one). The owner's file still wins on anything a visitor sees (the note above).
+  - "When a client imports" means the Template Library picker: it deletes the store's own cart, checkout and my-account pages first, so the library's must be builder pages, and the site's design library export must be on. Category links come from the store's categories (terms loops), and every row and band has an empty state.
+  - Run the guideline's real-store check on its test store before sign-off, unless that store holds products the check didn't make: then don't run it (it imports before it refuses), say so, and run its read-only `shoot` on the library.
+
 
 ## 2026-12-07 — مكتبة البري / El Barry Library (elbarry-library.myglowply.com, template `elbarry-library`)
 
