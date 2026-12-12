@@ -116,6 +116,9 @@ merchant's pick from the Template Library needs, and what was changed for it:
 - **Empty states** on home 46: loop 122 → block 131, loop 136 → block 137, band 117 → block 143. Visitors and the
   owner (administrator or shop manager) see different parts; what visitors see was checked logged out, the
   owner's part was not (it needs a signed-in browser).
+- **Click test after these changes** (logged out, `shots/click-*.txt`): 1440 67 ok, 390 61 ok, 320 61 ok. The only
+  failure at every width is the heart on the cards (no wishlist). One earlier 1440 run lost the checkout page while
+  it was still loading; the reruns passed.
 
 ## Import into the client's store: not done
 
