@@ -18,6 +18,7 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 - **Don't clear the test store; use another one.** I asked what to do about two products on donotremovetest that the real-store check didn't make («GLO-268 …», added 2026-11-26). The owner answered «Use another store» (2026-12-13).
   - Leave donotremovetest's products alone.
   - Run the real-store check on a different test store that the owner names. None is named yet, so ask; never pick a client's store.
+  - **Skipped for now.** Asked which test store to use, the owner answered «Skip it for now» (2026-12-13). The four perfume sites stay inactive in the picker without the real-store check. Don't run it, and don't ask for a store again, until the owner brings it up.
 
 ## 2026-12-12 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
 
