@@ -8,6 +8,17 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-12-13 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
+
+- **Any photo a merchant uploads has to work and look good; no photo slot may need a set size.** «هو ينفع تدخل علي القوالب تعدلهم عشان اي عميل يستورد القالب ميكونش محتاج صور بمقاسات معينه زي صوره الهيرو لانها كبيره جدا والعميل هيبقي محتاج يجيب صوره نفس المقاس انا مش عايزه كده عايزه اي صورة يحطها تنفع ويبقي شكلها حلو» (2026-12-13). Applies to every template, not only these four.
+  - Every photo fills a fixed-shape frame with `object-fit: cover`. The frame never takes its size from the photo.
+  - Keep frames between 4:5 and 1:1 where the design allows. Portrait phone photos and square packshots then both lose little to the crop; very tall or very wide frames crop most photos badly.
+  - Put `--store-surface` behind every photo, so a transparent or white-background packshot sits inside the design's frame instead of floating.
+  - Before calling a template done, swap every photo for a 16:9 photo, a 9:16 photo and a transparent packshot, at 1440 and 390.
+- **Don't clear the test store; use another one.** I asked what to do about two products on donotremovetest that the real-store check didn't make («GLO-268 …», added 2026-11-26). The owner answered «Use another store» (2026-12-13).
+  - Leave donotremovetest's products alone.
+  - Run the real-store check on a different test store that the owner names. None is named yet, so ask; never pick a client's store.
+
 ## 2026-12-12 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
 
 - **Everything has to work after a client imports it.** «هي المنتجات كل ما ادوس عليها مش شغاله كان مفيش منتجات واتاكد ان كل الزراير شغاله وكل حاجه شغاله عشان لما عميل يعمل ايمبورت يكون كل حاجه شغاله عنده» (2026-12-12). How to apply:
