@@ -101,7 +101,10 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
 
 ## The real-store check (template-guideline OWNER-RULES 7)
 
-Not run yet. The test store, donotremovetest.myglowply.com, holds two products the check didn't make («GLO-268 …», added 2026-11-26), and the check refuses to run on such a store. They are someone else's, so they stay; the owner decides.
+Not run: the owner skipped it for now (2026-12-13, OWNER-NOTES.md).
+- **Why it couldn't run:** the test store, donotremovetest.myglowply.com, holds two products the check didn't make («GLO-268 …», added 2026-11-26), and the check refuses to run on such a store.
+- **The owner's choices:** keep those products («Use another store»), then skip the check for now («Skip it for now») rather than name another store.
+- **For a later session:** run it on a test store the owner names, before any of the four is turned on in the picker (template-guideline OWNER-RULES 6 and 7).
 
 What ran instead is the check's own logged-out part (its `shoot` mode) on the library sites: home, shop, a product, the cart with one item and my-account, at 1440 and 390. That's 40 pages.
 
