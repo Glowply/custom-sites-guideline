@@ -46,9 +46,9 @@ site_css() { cat <<'EOF'
 .QQ-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 32px; }
 .QQ-hero-media { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr)); aspect-ratio: 1 / 1; }
 .QQ-hero-blob { grid-area: 1 / 1 / 11 / 11; border-radius: 50%; background-color: var(--store-x-deco); }
-.QQ-hero-img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--store-radius); box-shadow: 0 18px 40px var(--store-shadow); }
-.QQ-hero-img1 { grid-area: 2 / 3 / 12 / 9; }
-.QQ-hero-img2 { grid-area: 6 / 8 / 13 / 13; }
+.QQ-hero-img { display: block; width: 100%; height: 100%; object-fit: cover; background-color: var(--store-surface); border-radius: var(--store-radius); box-shadow: 0 18px 40px var(--store-shadow); }
+.QQ-hero-img1 { grid-area: 2 / 2 / 11 / 9; }
+.QQ-hero-img2 { grid-area: 7 / 8 / 13 / 13; }
 .QQ-band { width: 100%; padding-block: 18px; }
 .QQ-band-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; }
 .QQ-band-word { font-family: var(--store-font-heading); font-size: var(--store-title-sm); font-weight: var(--store-font-heading-weight); line-height: var(--store-leading-heading); }
@@ -57,7 +57,7 @@ site_css() { cat <<'EOF'
 .QQ-promo-lead { margin-block: 16px 0; margin-inline: 0; max-width: 460px; color: var(--store-text-muted); font-size: var(--store-text-lg); line-height: var(--store-leading-body); }
 .QQ-promo-actions { display: flex; margin-block-start: 28px; }
 .QQ-promo-media { min-width: 0; }
-.QQ-promo-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--store-radius); }
+.QQ-promo-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background-color: var(--store-surface); border-radius: var(--store-radius); }
 @media (max-width: 1023px) {
   .QQ-hero-in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .QQ-hero-media { max-width: 520px; }

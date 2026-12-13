@@ -46,16 +46,16 @@ site_css() { cat <<'EOF'
 .QQ-hero-lead { margin-block: 20px 0; margin-inline: 0; max-width: 460px; color: var(--store-text-muted); font-size: var(--store-text-lg); line-height: var(--store-leading-body); }
 .QQ-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 36px; }
 .QQ-hero-media { min-width: 0; }
-.QQ-hero-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--store-radius); }
+.QQ-hero-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background-color: var(--store-surface); border-radius: var(--store-radius); }
 .QQ-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .QQ-tile-item { margin: 0; }
 .QQ-tile { position: relative; display: flex; align-items: flex-end; aspect-ratio: 4 / 5; padding: 24px; color: var(--store-text); text-decoration: none; box-sizing: border-box; }
-.QQ-tile-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--store-radius); }
+.QQ-tile-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background-color: var(--store-surface); border-radius: var(--store-radius); }
 .QQ-tile-scrim { position: absolute; inset: 0; border-radius: var(--store-radius); background-color: var(--store-scrim); }
 .QQ-tile-name { position: relative; font-family: var(--store-font-heading); font-size: var(--store-title-sm); font-weight: var(--store-font-heading-weight); line-height: var(--store-leading-heading); }
 .QQ-feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
 .QQ-feat-media { min-width: 0; }
-.QQ-feat-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--store-radius) var(--store-radius); }
+.QQ-feat-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background-color: var(--store-surface); border-radius: 999px 999px var(--store-radius) var(--store-radius); }
 .QQ-notes { display: flex; flex-direction: column; margin-block-start: 28px; border-block-start: 1px solid var(--store-border); }
 .QQ-note { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-block-end: 1px solid var(--store-border); }
 .QQ-note-name { color: var(--store-brand-text); font-size: var(--store-text-base); font-weight: var(--store-font-body-strong); line-height: var(--store-leading-ui); }

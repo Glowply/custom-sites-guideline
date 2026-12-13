@@ -42,7 +42,7 @@ site_css() { cat <<'EOF'
 .QQ-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 32px; }
 .QQ-hero-media { display: flex; justify-content: center; min-width: 0; }
 .QQ-arch { width: 100%; max-width: 460px; padding: 12px; border: 1px solid var(--store-x-deco); border-radius: 999px 999px var(--store-radius) var(--store-radius); box-sizing: border-box; }
-.QQ-arch-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--store-radius) var(--store-radius); }
+.QQ-arch-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background-color: var(--store-surface); border-radius: 999px 999px var(--store-radius) var(--store-radius); }
 .QQ-band { width: 100%; padding-block: 16px; }
 .QQ-band-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; }
 .QQ-band-word { font-family: var(--store-font-heading); font-size: var(--store-title-sm); font-weight: var(--store-font-heading-weight); line-height: var(--store-leading-heading); }

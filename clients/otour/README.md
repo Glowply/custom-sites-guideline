@@ -52,6 +52,11 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
   - سَكينة: hero, category tiles, «وصل حديثًا», «ريحة لكل ركن في بيتك» (four room cards, each opening the shop), «اخترنالك».
 - **Product rows:** WooCommerce's own products element with its own card. «وصل حديثًا» shows the newest 8, and «اخترنالك» the 4 marked featured. Every product row, the shop's included, shows 4 per row on desktop, 3 on tablets and 2 on phones.
 - **Category tiles:** a terms loop (top-level categories, up to 8). A category with no photo shows a plain box, not a placeholder (step `conds`).
+- **Photos take any size or shape** (owner, 2026-12-13: «عايزه اي صورة يحطها تنفع ويبقي شكلها حلو»). This covers the hero, promo, feature, arch, room and category-tile photos:
+  - each photo fills a fixed-shape frame with `object-fit: cover`, so it's cropped to fit, never stretched and never leaves a gap;
+  - each photo has the palette's surface colour behind it, so a transparent or white-background packshot sits inside the design's frame instead of floating;
+  - frames are close to square: 4:5 or 1:1, abeer's hero pair about 4:5, sakina's room cards 3:4 (4:3 on phones). A portrait phone photo and a square packshot both lose little to the crop.
+  - A merchant needs no particular photo size. The largest frames are about 570px wide on a computer screen, so only a photo narrower than that shows soft.
 - **Shop and categories:** breadcrumbs, the page title without «الأرشيف:» or «التصنيف:», then WooCommerce's shop.
 - **Product page:** gallery, title, price, short description and buy button, the store's tabs, related products.
 - **Cart, checkout and account:** WooCommerce's own elements on WooCommerce's pages, in a plain Section.
@@ -70,6 +75,9 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
 - **Category tiles come from the store's categories,** in menu order, so adding a category adds a tile. أَثير's four hand-placed bento tiles are now an even row of photo tiles.
 - **The copy is rewritten in Egyptian Arabic,** without the prototypes' claims (BRIEF.md).
 - **أَثير's headings use Markazi Text,** not Amiri, which Store Setup doesn't offer.
+- **Photo frames are closer to square,** so any photo fits (2026-12-13):
+  - عَبير's two hero photos are less tall (about 4:5 instead of 3:5);
+  - عَبير's promo photo and سَكينة's hero photo are square (they were 4:3 and 5:4).
 - **The header logo** is the store's logo. On the library it shows the library's default logo until a merchant uploads one.
 - **The product tabs** show only «مراجعات (0)» on the sample products, which have no long description or attributes.
 - **The product photo sits in a square frame** with margins at its sides, because the sample photos are portrait. The guideline fixes the gallery at 1/1 with the whole photo shown (`--store-media-ratio`), so square packshots fill it.
@@ -100,6 +108,12 @@ What ran instead is the check's own logged-out part (its `shoot` mode) on the li
 - **All 40:** status 200, no sign-in redirect, no coming-soon page, nothing scrolling sideways, no text cut off, no broken image or placeholder, no empty-looking section, no visible English.
 - **The one finding on every page:** 3 English words only screen readers hear (the library's attar-beauty template has the same skip link). They come from the platform and the store, not this design: the builder's skip link («Skip to main content»), the search label («Search for:») and the currency symbol («EGP»).
 - **Fixed on the way (2026-12-13):** the shop and related-product rows were one product per row on phones (step `grids`).
+- **Any photo (2026-12-13):** on every home page, at 1440 and 390, a page script swapped every photo for three stand-ins:
+  - the worst shape for its frame: a 16:9 photo in portrait frames, a 9:16 photo in landscape ones;
+  - a transparent PNG packshot.
+  
+  Every frame stayed filled and kept its shape, and text over photos stayed readable. The home pages passed the check again after the change.
+- **Picker thumbnails:** عَبير's and سَكينة's were taken before the frame change, so they differ slightly from the live home pages. No ability changes a thumbnail: there are only `add-website` and `set-websites-active`.
 
 ## Still to fill in on a client's store
 

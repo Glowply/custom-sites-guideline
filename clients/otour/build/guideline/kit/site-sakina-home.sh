@@ -34,10 +34,10 @@ site_css() { cat <<'EOF'
 .QQ-hero-lead { margin-block: 20px 0; margin-inline: 0; max-width: 460px; color: var(--store-text-muted); font-size: var(--store-text-lg); line-height: var(--store-leading-body); }
 .QQ-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 32px; }
 .QQ-hero-media { min-width: 0; }
-.QQ-hero-img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: calc(var(--store-radius) * 2); }
+.QQ-hero-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background-color: var(--store-surface); border-radius: calc(var(--store-radius) * 2); }
 .QQ-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .QQ-room { position: relative; display: flex; align-items: flex-end; aspect-ratio: 3 / 4; padding: 20px; color: var(--store-text); text-decoration: none; box-sizing: border-box; }
-.QQ-room-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--store-radius); }
+.QQ-room-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background-color: var(--store-surface); border-radius: var(--store-radius); }
 .QQ-room-scrim { position: absolute; inset: 0; border-radius: var(--store-radius); background-color: var(--store-scrim); }
 .QQ-room-body { position: relative; display: flex; flex-direction: column; gap: 6px; }
 .QQ-room-name { font-family: var(--store-font-heading); font-size: var(--store-title-sm); font-weight: var(--store-font-heading-weight); line-height: var(--store-leading-heading); }
