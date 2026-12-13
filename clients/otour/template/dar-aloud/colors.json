@@ -1,0 +1,12 @@
+{
+  "format": "glowply-template-colors/0.1",
+  "template": "dar-aloud",
+  "tone": "light",
+  "extras": { "deco": { "cssName": "store-x-deco", "scope": "scheme", "label": { "ar": "لون الزخارف", "en": "Decoration" }, "job": "The gold dots between the band words and the thin gold frame lines.", "use": "decorative", "rule": { "rule": "input", "from": "input:accent" } } },
+  "palettes": [
+    { "id": "original", "name": { "ar": "عود وذهب", "en": "Oud and gold" }, "note": { "ar": "بني العود الغامق مع ذهبي على رملي", "en": "Dark oud brown with gold on sand" }, "inputs": { "brand": "#2A1510", "button": "#5A2418", "accent": "#C9A15A", "bg": "#F5EDE1" }, "pins": { "surface": "#E9DAC3" } },
+{ "id": "amber", "name": { "ar": "عنبري", "en": "Amber" }, "note": { "ar": "بني عنبري مع ذهبي فاتح", "en": "Amber brown with light gold" }, "inputs": { "brand": "#3D2410", "button": "#8A4B1C", "accent": "#D8B26A", "bg": "#FAF5EC" } },
+{ "id": "navy", "name": { "ar": "كحلي", "en": "Navy" }, "note": { "ar": "كحلي غامق مع ذهبي", "en": "Deep navy with gold" }, "inputs": { "brand": "#17233A", "button": "#2B4170", "accent": "#C9A15A", "bg": "#F7F6F2" } },
+{ "id": "olive", "name": { "ar": "زيتوني", "en": "Olive" }, "note": { "ar": "زيتوني غامق مع ذهبي", "en": "Dark olive with gold" }, "inputs": { "brand": "#262E1E", "button": "#4D5B36", "accent": "#C9A15A", "bg": "#F7F6EE" } }
+  ]
+}

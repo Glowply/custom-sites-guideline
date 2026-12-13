@@ -1,0 +1,12 @@
+{
+  "format": "glowply-template-colors/0.1",
+  "template": "sakina-home",
+  "tone": "light",
+  "extras": {},
+  "palettes": [
+    { "id": "original", "name": { "ar": "مريمية", "en": "Sage" }, "note": { "ar": "أخضر مريمية هادي مع رملي", "en": "Calm sage green with sand" }, "inputs": { "brand": "#2C3A31", "button": "#55705B", "accent": "#DDCDB6", "bg": "#F3F0EA" } },
+{ "id": "sand", "name": { "ar": "رملي", "en": "Sand" }, "note": { "ar": "بني دافي مع لون الطين", "en": "Warm brown with clay" }, "inputs": { "brand": "#4E3B2E", "button": "#8E4F31", "accent": "#E4D0B4", "bg": "#F8F5F0" } },
+{ "id": "slate", "name": { "ar": "أزرق رمادي", "en": "Slate" }, "note": { "ar": "أزرق رمادي هادي", "en": "Calm slate blue" }, "inputs": { "brand": "#263645", "button": "#4A6680", "accent": "#CFDAE3", "bg": "#F6F7F8" } },
+{ "id": "lavender", "name": { "ar": "لافندر", "en": "Lavender" }, "note": { "ar": "بنفسجي هادي مع لافندر فاتح", "en": "Soft violet with light lavender" }, "inputs": { "brand": "#352E48", "button": "#67588A", "accent": "#DCD2EA", "bg": "#F8F7FA" } }
+  ]
+}

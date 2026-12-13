@@ -1,0 +1,12 @@
+{
+  "format": "glowply-template-colors/0.1",
+  "template": "atheer-perfumes",
+  "tone": "light",
+  "extras": { "deco": { "cssName": "store-x-deco", "scope": "scheme", "label": { "ar": "لون الزخارف", "en": "Decoration" }, "job": "Thin gold rules beside the eyebrows and under the feature list.", "use": "decorative", "rule": { "rule": "input", "from": "input:accent" } } },
+  "palettes": [
+    { "id": "original", "name": { "ar": "أسود وذهبي", "en": "Black and gold" }, "note": { "ar": "أسود فاخر مع ذهبي هادي", "en": "Rich black with soft gold" }, "inputs": { "brand": "#121110", "button": "#121110", "accent": "#C9A86B", "bg": "#F7F4EE" } },
+{ "id": "burgundy", "name": { "ar": "عنابي", "en": "Burgundy" }, "note": { "ar": "عنابي غامق مع ذهبي", "en": "Deep burgundy with gold" }, "inputs": { "brand": "#3B1219", "button": "#3B1219", "accent": "#C9A86B", "bg": "#F8F4F2" } },
+{ "id": "emerald", "name": { "ar": "زمردي", "en": "Emerald" }, "note": { "ar": "أخضر زمردي مع ذهبي", "en": "Emerald green with gold" }, "inputs": { "brand": "#10322A", "button": "#10322A", "accent": "#C9A86B", "bg": "#F5F6F2" } },
+{ "id": "navy", "name": { "ar": "كحلي ملكي", "en": "Royal navy" }, "note": { "ar": "كحلي غامق مع شمبانيا", "en": "Deep navy with champagne" }, "inputs": { "brand": "#141D33", "button": "#141D33", "accent": "#D2B57C", "bg": "#F6F6F8" } }
+  ]
+}

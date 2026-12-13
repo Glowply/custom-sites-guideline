@@ -1,0 +1,69 @@
+.QQ-sec { width: 100%; padding-block: var(--store-section-space); box-sizing: border-box; }
+.QQ-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 24px; box-sizing: border-box; }
+.QQ-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-block-end: 32px; }
+.QQ-eyebrow { display: block; margin-block-end: 8px; color: var(--store-brand-text); font-size: var(--store-text-sm); font-weight: var(--store-font-body-strong); line-height: var(--store-leading-ui); }
+.QQ-title { margin: 0; font-size: var(--store-title-lg); line-height: var(--store-leading-heading); }
+.QQ-sub { margin-block: 12px 0; margin-inline: 0; max-width: 560px; color: var(--store-text-muted); font-size: var(--store-text-base); line-height: var(--store-leading-body); }
+.QQ-more { display: inline-flex; align-items: center; color: var(--store-text); font-size: var(--store-text-base); font-weight: var(--store-font-body-strong); line-height: var(--store-leading-ui); text-decoration: underline; text-underline-offset: 6px; white-space: nowrap; }
+.QQ-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-block: 12px; padding-inline: 28px; border: 1px solid transparent; border-radius: var(--store-radius); background-color: var(--store-button); color: var(--store-on-button); font-size: var(--store-text-base); font-weight: var(--store-font-body-strong); line-height: var(--store-leading-ui); text-decoration: none; box-sizing: border-box; }
+.QQ-btn:hover { background-color: var(--store-button-hover); }
+.QQ-products { width: 100%; }
+.QQ-hdr { width: 100%; border-block-end: 1px solid var(--store-border); }
+.QQ-hdr-bar { display: flex; align-items: center; gap: 24px; min-height: 76px; }
+.QQ-hdr-logo { display: flex; flex: none; align-items: center; }
+.QQ-hdr-nav { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+.QQ-hdr-loop { display: flex; flex: none; width: auto; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.QQ-hdr-item { margin: 0; }
+.QQ-hdr-link { display: inline-flex; padding-block: 8px; padding-inline: 12px; color: var(--store-text); font-size: var(--store-text-base); line-height: var(--store-leading-ui); text-decoration: none; white-space: nowrap; }
+.QQ-hdr-link:hover { color: var(--store-brand-text); }
+.QQ-hdr-icons { display: flex; flex: none; align-items: center; gap: 6px; }
+.QQ-hdr-ico { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; color: var(--store-text); }
+.QQ-hdr-svg { display: block; width: 22px; height: 22px; }
+.QQ-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.QQ-cat { margin: 0; }
+.QQ-cat-link { display: flex; flex-direction: column; gap: 12px; color: var(--store-text); text-decoration: none; }
+.QQ-cat-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--store-radius); background-color: var(--store-surface); }
+.QQ-cat-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.QQ-cat-name { font-size: var(--store-text-lg); font-weight: var(--store-font-body-strong); line-height: var(--store-leading-ui); text-align: center; }
+.QQ-ftr { width: 100%; padding-block-start: 64px; }
+.QQ-ftr-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-block-end: 48px; }
+.QQ-ftr-about { margin: 0; max-width: 380px; color: var(--store-text-muted); font-size: var(--store-text-base); line-height: var(--store-leading-body); }
+.QQ-ftr-social { margin-block-start: 20px; }
+.QQ-ftr-h { margin-block: 0 16px; margin-inline: 0; font-size: var(--store-title-sm); line-height: var(--store-leading-heading); }
+.QQ-ftr-list { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.QQ-ftr-loop { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.QQ-ftr-item { margin: 0; }
+.QQ-ftr-link { color: var(--store-text); font-size: var(--store-text-base); line-height: var(--store-leading-ui); text-decoration: none; }
+.QQ-ftr-link:hover { text-decoration: underline; }
+.QQ-ftr-bottom { padding-block: 20px; border-block-start: 1px solid var(--store-border); }
+.QQ-ftr-copy { margin: 0; color: var(--store-text-muted); font-size: var(--store-text-sm); line-height: var(--store-leading-ui); }
+.QQ-crumbs { margin-block-end: 20px; }
+.QQ-shop-title { margin-block-end: 28px; }
+.QQ-pdp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 48px; }
+.QQ-pdp-media { min-width: 0; }
+.QQ-pdp-buy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.QQ-pdp-title { margin: 0; font-size: var(--store-title-md); line-height: var(--store-leading-heading); }
+.QQ-pdp-price { font-size: var(--store-text-xl); font-weight: var(--store-font-body-strong); line-height: var(--store-leading-ui); }
+.QQ-pdp-excerpt { color: var(--store-text-muted); font-size: var(--store-text-base); line-height: var(--store-leading-body); }
+.QQ-pdp-excerpt:empty { display: none; }
+.QQ-pdp-tabs { margin-block-start: 56px; }
+.QQ-pdp-tabs:empty { display: none; }
+.QQ-pdp-related { margin-block-start: 56px; }
+.QQ-pdp-related:empty { display: none; }
+.QQ-page-title { margin-block-end: 28px; }
+.QQ-page-body { width: 100%; }
+@media (max-width: 1023px) {
+  .QQ-pdp-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .QQ-ftr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .QQ-wrap { padding-inline: 16px; }
+  .QQ-head { margin-block-end: 24px; }
+  .QQ-hdr-bar { flex-wrap: wrap; gap: 4px 12px; min-height: 0; padding-block: 10px 4px; }
+  .QQ-hdr-nav { order: 3; flex: 1 1 100%; justify-content: flex-start; overflow-x: auto; }
+  .QQ-hdr-loop { flex-wrap: nowrap; }
+  .QQ-hdr-icons { margin-inline-start: auto; }
+  .QQ-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .QQ-ftr { padding-block-start: 48px; }
+  .QQ-ftr-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block-end: 32px; }
+}

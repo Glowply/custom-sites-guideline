@@ -1,6 +1,6 @@
 # Brief: عطور (four perfume store designs)
 
-**Status:** build (library only)
+**Status:** library only. Rebuilt to the template guideline on 2026-12-12 (owner: «امشي علي الجايد لاين دي», full rebuild); in the template picker, inactive until the owner signs off (README.md)
 **Library sites:** one per prototype, on glowplylibrary.com (see README.md)
 **Client's store:** not given (the prompt's store and import lines were left as placeholders)
 
@@ -35,12 +35,26 @@ The owner sent four HTML prototypes of perfume store home pages and asked for ea
 
 ## Taste
 
-- The prototypes themselves, exactly («متغيرش اي حاجه»).
-- Level asked in the prompt: simple, clean, no animation or effects. The prototypes have two small motions (the scrolling word band in 1 and 3, a gentle zoom on hover); the owner's newer words "don't change anything" keep them.
+- The prototypes' look: their colours, fonts, photos, section order and shapes (arches, photo tiles, word bands).
+- Level asked in the prompt: simple, clean, no animation or effects.
+- Since 2026-12-12 the template guideline wins where the two differ (the owner's call), so the sites no longer match the prototypes exactly (README.md, "Where a site differs from its prototype").
+
+## The guideline rebuild: choices made (2026-12-12)
+
+- **Palettes:** the owner asked me to design them («You design them»). Each site has its prototype's colours plus three sets, all passing the guideline's colour check (`template/<slug>/colors.json`). Names stores see: *Assumed.*
+  - عَبير: وردي وعنابي (the prototype), كحلي, زيتوني, فحمي.
+  - أَثير: أسود وذهبي (the prototype), عنابي, زمردي, كحلي ملكي.
+  - دار العود: عود وذهب (the prototype), عنبري, كحلي, زيتوني.
+  - سَكينة: مريمية (the prototype), رملي, أزرق رمادي, لافندر.
+- **Fonts:** each prototype's own pair, except أَثير's headings: Amiri isn't offered in Store Setup (the guideline lists it as measured, not offered), so they use Markazi Text, the serif Glowply's Classic pair moved to. *Assumed.*
+- **Picker names and categories:** «عَبير · عطور», «أَثير · عطور فاخرة», «دار العود · عود وبخور» (ecommerce, fashion, like the library's other perfume templates) and «سَكينة · عطور البيت» (ecommerce, homedecor). *Assumed.*
+- **Left out because the guideline forbids them:** the top bars, the newsletter, the favourite hearts, the payment line, the prototypes' claims (below) and their motion (the word bands stand still). *Rule.*
+- **Left empty for the merchant:** the footer's social and policy slots (no accounts or policy pages were given). *Assumed.*
+- **Hero and section copy** is rewritten in Egyptian Arabic (a guideline rule) on each prototype's themes, without its claims; only دار العود's headline «أصالة العطر الشرقي» is the prototype's own. Every button opens the shop. *Assumed.*
 
 ## Claims the prototypes make (not confirmed for any merchant)
 
-Kept because the owner asked for the prototypes unchanged; a merchant must confirm or remove each before going live (proposed rule P4).
+The first build (2026-12-10) kept these because the owner asked for the prototypes unchanged. The guideline rebuild (2026-12-12) shows none of them. If one comes back, a merchant must confirm it first (proposed rule P4).
 
 | Site | Claim | Where |
 |---|---|---|

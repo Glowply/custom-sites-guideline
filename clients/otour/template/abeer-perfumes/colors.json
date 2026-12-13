@@ -1,0 +1,12 @@
+{
+  "format": "glowply-template-colors/0.1",
+  "template": "abeer-perfumes",
+  "tone": "light",
+  "extras": { "deco": { "cssName": "store-x-deco", "scope": "scheme", "label": { "ar": "لون الزخارف", "en": "Decoration" }, "job": "The soft round shape behind the hero photos and the thin lines under section titles.", "use": "decorative", "rule": { "rule": "mix", "a": "token:bg", "b": "input:button", "amount": 0.22 } } },
+  "palettes": [
+    { "id": "original", "name": { "ar": "وردي وعنابي", "en": "Rose and wine" }, "note": { "ar": "عنابي غامق مع وردي هادي على كريمي", "en": "Deep wine with soft rose on cream" }, "inputs": { "brand": "#4A2229", "button": "#9E4F5C", "accent": "#E6CCC4", "bg": "#F7F2EC" }, "pins": { "surface": "#EDE3DA" } },
+{ "id": "navy", "name": { "ar": "كحلي", "en": "Navy" }, "note": { "ar": "كحلي مع أزرق هادي", "en": "Navy with calm blue" }, "inputs": { "brand": "#1F2A44", "button": "#3B5486", "accent": "#CDD8E8", "bg": "#F7F8FA" } },
+{ "id": "olive", "name": { "ar": "زيتوني", "en": "Olive" }, "note": { "ar": "أخضر زيتوني مع بيج", "en": "Olive green with beige" }, "inputs": { "brand": "#33402B", "button": "#5E6E45", "accent": "#DDD8B8", "bg": "#F8F7F1" } },
+{ "id": "charcoal", "name": { "ar": "فحمي", "en": "Charcoal" }, "note": { "ar": "أسود وأبيض مع لمسة بيج", "en": "Black and white with a touch of beige" }, "inputs": { "brand": "#1E1B18", "button": "#1E1B18", "accent": "#E9D9C4", "bg": "#FFFFFF" } }
+  ]
+}

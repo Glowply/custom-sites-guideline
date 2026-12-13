@@ -1,66 +1,106 @@
 # عطور: four perfume store designs on Glowply Library
 
-The owner's four prototypes, each built as it is («متغيرش اي حاجه», REVIEWS.md) as its own library subsite. The client's store wasn't given, so nothing has been imported anywhere.
+The owner's four prototypes, each its own library subsite. They were first built exactly as drawn (2026-12-10). Then they were rebuilt to the template guideline (2026-12-12, owner: «امشي علي الجايد لاين دي», full rebuild), so a store can import them and recolour them in Store Setup. The client's store wasn't given, so nothing has been imported into a store.
 
-| Design | Library site | Built |
-|---|---|---|
-| عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | home, shop, product, cart, checkout, account |
-| أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | home, shop, product, cart, checkout, account |
-| دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | home, shop, product, cart, checkout, account |
-| سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ (blog 159) | home, shop, product, cart, checkout, account |
+| Design | Library site | Class prefix | In the template picker |
+|---|---|---|---|
+| عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | `abr-` | «عَبير · عطور», inactive |
+| أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | `ath-` | «أَثير · عطور فاخرة», inactive |
+| دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | `dar-` | «دار العود · عود وبخور», inactive |
+| سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ (blog 159) | `skn-` | «سَكينة · عطور البيت», inactive |
 
-## How a site is built
+Each entry stays inactive until the owner signs off (template-guideline OWNER-RULES 6). Its thumbnail is the home page, full length at 1440, on the library's main site.
 
-`build/` holds the scripts; they run on the library server from `~/otour-build/` (see the header of each file).
+## How a site is built (the guideline rebuild)
 
-1. `wp site create --slug=<slug> --title=<name>`, then `setup.php` on the new site (it refuses any other site).
-2. `gen.php <slug>` turns the prototype (`~/otour-build/<slug>/proto.html`, a copy of `private/0N-*.html`) into the builder's HTML and one stylesheet. Per-site choices (menu and button links, categories, extra products) are in `sites.php`.
-3. `build.php`, one step at a time: `media`, `catalog`, `css`, `header`, `footer`, `home`, `cards`, `shop`, `product`, `pages`, `empty`, `fill` (`slugs` and `relink` moved the first build's English category addresses to name-based ones; `backup.php` saves a site's builder data and categories first). Each step records what it made in `~/otour-build/<slug>/record.json` and won't run twice.
-4. After a CSS change: `gen.php`, then `css1.php` (imports the stylesheet again).
-5. Check against the prototype in headless Chrome at 1440, 390 and 320 (`compare.js` lists the differences element by element).
+Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the library server from `~/otour-build/`.
+
+1. **Colours, type and layout:** `template/<slug>/colors.json`, `type.json`, `layout.json`. They're checked with template-guideline's own colour and type engines, which also write the seeds (`seed.json`, `type-seed.json`). `tools/gtool.sh` runs the engines in headless Chrome.
+2. **Parts:** `kit/kit.sh <slug>` writes the header, footer, each home section, the shop, product and page parts, and the stylesheet. They come from:
+   - the shared parts (`kit/parts.sh`, `kit/base.css`);
+   - the site's own file (`kit/site-<slug>.sh`: its sections and their CSS).
+   Every part passes the guideline's HTML and CSS lint with no errors or warnings.
+3. **Build:** `tpl.php` runs one step at a time, on that site only:
+   - `backup`, `seed` (colour, type and layout seeds; status checked after);
+   - `css`, `header`, `footer`, `home`, `conds`, `shop`, `product`, `pages`;
+   - `grids` (the shop and related-product rows: 4 / 3 / 2 per row, like the home rows; WooCommerce's default is 1 on phones);
+   - `library` (the design-library switches stores need), `clean` (the first build's unused rules, after a fresh backup).
+   Each step records what it did in `~/otour-build/<slug>/tpl/record.json`, and won't run twice without `OT_AGAIN=1`.
+4. **Picker:** `feed.php`, run on the main site, imports each thumbnail and adds the site with `glowply/add-website`, `active: false`.
+5. **Look:** take the home page at 1440 with `tools/shot.sh`, or any width with `tools/cdp.ps1`. For the real-store check's own page checks, use `tools/rs-make.sh` and `tools/rs.ps1` (below).
 
 ## What each site holds
 
-- **Header and footer** (templates for the whole site). The footer carries the prototype's own script: the «تمت إضافة … إلى السلة» message after adding to the cart, the favourite heart, and the newsletter thank-you.
-- **Home page:** each part of the prototype's page is its own Section, so a merchant can hide it.
-- **Shop, category and search results:** one template. The prototype's section heading with the page's own title, then the prototype's product card over that page's products, paged.
-  With no products (an empty category, a search with no match) it shows one line, «لا توجد منتجات هنا حاليًا.», from the global block «<name> — لا توجد منتجات», which a merchant can edit.
-- **Product page:** one template. Gallery with thumbnails, breadcrumbs, title, price, short description, the buy button, the store's tabs, then «منتجات مشابهة» in the prototype's card.
-- **Cart, checkout and account:** WooCommerce's own pages, in a section with the prototype's container and the page title.
-- **Sample catalogue** from the prototype: its categories (with photos) and products (prices, sale prices, badges and notes), library only. Badges and notes are custom fields (`_ot_badge`, `_ot_meta`); a card shows them only when the product has one. Every sample product carries `_otour_sample`.
-- **The new subsite's own settings:** theme off (as on the other library sites), EGP after the number with no decimals, the four store pages titled in Arabic. Nothing on the main site or on other subsites was changed.
+- **Colours:** five inputs per palette. The prototype's own palette comes first, then three more sets (BRIEF.md).
+  - Every colour in the CSS is a `--store-*` token, so each palette recolours the whole site.
+  - Each section carries one scheme class (`store-scheme-default`, `-alt`, `-inverse`, `-highlight` or `-media`).
+- **Fonts:** the prototype's pair, through the type seed:
+  - عَبير: Alexandria and Cairo;
+  - أَثير: Markazi Text and Almarai;
+  - دار العود: El Messiri and Tajawal;
+  - سَكينة: Readex Pro and IBM Plex Sans Arabic.
+  The CSS sets no `font-family`, so Store Setup's font switch reaches everything.
+- **Header** (layout A):
+  - the store's logo;
+  - its top-level categories (a terms loop: menu order, empty ones hidden, up to 6), and «كل المنتجات»;
+  - search (a panel, products only) and the account link;
+  - the cart drawer (checkout first, opens on add, full screen on phones).
+- **Home:** each section is its own root Section, so a merchant can hide it.
+  - عَبير: hero with two photos, the scent-family band, category tiles, «وصل حديثًا», «مش عارف تختار عطرك؟» (opens the shop), «اخترنالك».
+  - أَثير: dark hero, category photo tiles, «أحدث العطور», «كل عطر حكاية من تلات طبقات» (the notes, beside an arched photo), «اخترنالك».
+  - دار العود: dark hero with an arched photo, the scent band, arched category tiles, «وصل حديثًا», «هدية بطابع شرقي» (opens the shop), «اخترنالك».
+  - سَكينة: hero, category tiles, «وصل حديثًا», «ريحة لكل ركن في بيتك» (four room cards, each opening the shop), «اخترنالك».
+- **Product rows:** WooCommerce's own products element with its own card. «وصل حديثًا» shows the newest 8, and «اخترنالك» the 4 marked featured. Every product row, the shop's included, shows 4 per row on desktop, 3 on tablets and 2 on phones.
+- **Category tiles:** a terms loop (top-level categories, up to 8). A category with no photo shows a plain box, not a placeholder (step `conds`).
+- **Shop and categories:** breadcrumbs, the page title without «الأرشيف:» or «التصنيف:», then WooCommerce's shop.
+- **Product page:** gallery, title, price, short description and buy button, the store's tabs, related products.
+- **Cart, checkout and account:** WooCommerce's own elements on WooCommerce's pages, in a plain Section.
+- **Footer** (inverse):
+  - the about line;
+  - a shop column (all products and the category loop);
+  - the cart and account;
+  - an empty social slot and an empty policies slot;
+  - «جميع الحقوق محفوظة».
+- **Sample catalogue:** the first build's categories and products (BRIEF.md), library only. A store import brings none of them.
 
 ## Where a site differs from its prototype
 
-- **Pages the prototype doesn't have** (shop, product, cart, checkout, account) are built from its own parts: container, section heading, product card, buttons, colours and fonts. *Assumed* (BRIEF.md).
-- **Prices read "EGP", not «ج.م».** The store prints the currency; no Glowply setting changes it yet (BUILD-NOTES.md).
-- **The cart count** shows the real count and hides at 0; the prototype shows a demo "2".
-- **A card's worded button** (أثير's «أضف إلى الحقيبة») keeps the prototype's words on simple products. On products with options it shows the store's «اختر الخيارات», which says what it does there.
-- **Category tiles drawn one by one** (أثير's four bento tiles) stay as drawn, each linked to its own category. Adding a category doesn't add a tile.
-- **Search and cart** open the builder's search panel and cart drawer; the prototype only draws the icons.
-- **Links the prototype leaves as "#"** (help pages, social icons) stay "#"; the menu, buttons and footer shop links go to the shop, a category or a product (`sites.php`).
-- **The favourite heart** toggles on the page only: there is no wishlist.
-- **دار العود's «صمّم بوكسك»** opens the gift boxes category: there is no box designer. The box is one sample product, «بوكس الهدية», at the section's 1,200 ج.م.
-- **«منتجات مشابهة»** on a product page hides when no other product shares its category.
-- **سَكينة's room cards** («الصالة», «غرفة النوم» …) open the shop: the store has no rooms. «اختر حسب الغرفة» still jumps to them.
-- **Every category holds at least one product** on the library (step `fill`, 2026-12-12). The prototypes sell nothing in عَبير's أطقم الهدايا, أَثير's الزيوت العطرية and سَكينة's معطرات الجو, أجهزة التعطير and البخور المنزلي. «مجموعة الاكتشاف» is also listed in أطقم الهدايا, and the others got one sample product each, from the tile's own photo and words (BRIEF.md). A store import brings none of them.
-- **Category addresses come from the category names** (`/product-category/الفوّاحات/`; steps `slugs` and `relink`, 2026-12-12), as they will on a store: the import rewrites the library's addresses to the store's own, and the store's categories are made by name (rule 8). No button links to one product: the import brings no products, so «اطلب المجموعة», «اكتشف العطر» and سَكينة's hero card open the shop.
-- **Kept as the prototype draws it:** the footer is wider than a phone screen on أَثير (at 320) and سَكينة (at 390 and 320), so its left edge is cut off; at 320, سَكينة's newsletter button «اشترك» is off the screen entirely. The prototypes do exactly the same (measured element by element).
-- **The newsletter form** shows the prototype's thank-you message and sends nothing.
-- **Rows called best sellers** show the products marked featured, or the newest: there is no sales data on a template.
-- **Photos the prototype shifts inside a card** (`object-position`) are cropped to the card's shape at that point, since a card can't shift each product's photo.
-- **Breakpoints:** the prototype's 1100, 900 and 640 px become the builder's 1119, 1023 and 767 px.
-- **The blurred header** keeps its look, with the blur on a layer behind it, so the cart drawer can open full height.
+- **Gone, because the guideline forbids them:** the top bars, the newsletter, the favourite hearts, the payment line, the claims (BRIEF.md) and the motion. The word bands stand still.
+- **Cards and store parts are WooCommerce's own,** styled only through the seeds. The prototype's own card, badges and notes are gone.
+- **Category tiles come from the store's categories,** in menu order, so adding a category adds a tile. أَثير's four hand-placed bento tiles are now an even row of photo tiles.
+- **The copy is rewritten in Egyptian Arabic,** without the prototypes' claims (BRIEF.md).
+- **أَثير's headings use Markazi Text,** not Amiri, which Store Setup doesn't offer.
+- **The header logo** is the store's logo. On the library it shows the library's default logo until a merchant uploads one.
+- **The product tabs** show only «مراجعات (0)» on the sample products, which have no long description or attributes.
+- **The product photo sits in a square frame** with margins at its sides, because the sample photos are portrait. The guideline fixes the gallery at 1/1 with the whole photo shown (`--store-media-ratio`), so square packshots fill it.
 
-## Where a site differs from the Glowply template rules, and why
+## The first build's leftovers
 
-The owner asked for the prototypes unchanged, so these rules give way (the rest still hold):
+- **Old global blocks:** the first build's product and category cards and its «لا توجد منتجات» block stay published. Breakdance won't draft them, and template-guideline OWNER-RULES 4 forbids deleting them. No page uses them, and the 13–15 classes they use stay with them.
+- **Every other rule of the first build was deleted** on 2026-12-12 (85–103 per site), after a backup in `~/otour-build/<slug>/tpl/`.
+- **The first build's scripts** are the other files in `build/`. Its full README is in git history (commit `dcfa44e`).
 
-- **Colours and fonts are the prototype's own** (its variables, hex values, Alexandria and Cairo, which the builder loads from Google). No `store-*` seed and no scheme classes, so a merchant can't recolour or change fonts through Glowply's setup yet. Seeding each design's palette and type would be the next step for that.
-- **Product cards are the prototype's card,** not the native WooCommerce card, on the home page, the shop and related products.
-- **The shop parts take the prototype's colours and fonts** through the builder's `--bde-woo-*` variables, set on the store sections and the header, plus a few rules for the gallery, title and notices.
-- **What the prototype types itself stays typed:** the top bar, the social circles ("#"), the payments line, the newsletter form, the favourite heart, and the claims listed in BRIEF.md. A merchant must confirm or remove each claim before going live.
+## Checks
+
+- **Lint:** all 46 parts (11–12 per site) pass the guideline's HTML and CSS lint with no findings (2026-12-13).
+- **Seeds:** `glowply/template-seed-status` reports ok on all four sites.
+- **Export to stores:**
+  - the four design-library switches are on;
+  - the exported classes hold no colour literal;
+  - the export list is the home page plus the cart, checkout and account pages (checked on عَبير and سَكينة).
+- **Coming-soon off:** the four sites started in WooCommerce's coming-soon mode for store pages, which hid the shop, products, cart and account from visitors. It was turned off on 2026-12-12 (OWNER-RULES 5).
+- **Logged-out pages:** see "The real-store check" below.
+
+## The real-store check (template-guideline OWNER-RULES 7)
+
+Not run yet. The test store, donotremovetest.myglowply.com, holds two products the check didn't make («GLO-268 …», added 2026-11-26), and the check refuses to run on such a store. They are someone else's, so they stay; the owner decides.
+
+What ran instead is the check's own logged-out part (its `shoot` mode) on the library sites: home, shop, a product, the cart with one item and my-account, at 1440 and 390. That's 40 pages.
+
+- **All 40:** status 200, no sign-in redirect, no coming-soon page, nothing scrolling sideways, no text cut off, no broken image or placeholder, no empty-looking section, no visible English.
+- **The one finding on every page:** 3 English words only screen readers hear (the library's attar-beauty template has the same skip link). They come from the platform and the store, not this design: the builder's skip link («Skip to main content»), the search label («Search for:») and the currency symbol («EGP»).
+- **Fixed on the way (2026-12-13):** the shop and related-product rows were one product per row on phones (step `grids`).
 
 ## Still to fill in on a client's store
 
-Logo (the name is typed in the prototype's font), contact details, social links, policy pages and links, payment and delivery terms behind the claims, real products and photos.
+Logo, social links, policy pages, payment and delivery terms, real products and photos.
