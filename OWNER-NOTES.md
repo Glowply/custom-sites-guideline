@@ -8,6 +8,13 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 ---
 
+## 2026-12-17 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
+
+- **Make sure they work when a client imports them, and publish them in the picker.** «ممكن تتاكد انهم شغالين عشان لما العميل يعملهم import في موقعه وعايزه تنشرهم في glowply websites» (2026-12-17). How to apply:
+  - Before a template goes into the picker, check what a store's import would bring. `clients/otour/build/guideline/tools/export-audit.php` covers links, parts and photos. `tools/as-store.js` shows a page without the template site's own settings, which is how its colours arrive on a store.
+  - **Correction to the 2026-12-12 note below:** a store import does **not** rewrite full library addresses (BUILD-NOTES.md). Link with `[breakdance_dynamic field='home_url']/…`.
+  - The four were switched on in the picker at 11:22 UTC that day, outside the AI's session. The check then found that their colours don't come along on an import: they use the builder's new colour system, and no store import writes its settings yet. The owner was asked whether they stay on in the meantime; record the answer here.
+
 ## 2026-12-13 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
 
 - **Any photo a merchant uploads has to work and look good; no photo slot may need a set size.** «هو ينفع تدخل علي القوالب تعدلهم عشان اي عميل يستورد القالب ميكونش محتاج صور بمقاسات معينه زي صوره الهيرو لانها كبيره جدا والعميل هيبقي محتاج يجيب صوره نفس المقاس انا مش عايزه كده عايزه اي صورة يحطها تنفع ويبقي شكلها حلو» (2026-12-13). Applies to every template, not only these four.
@@ -24,7 +31,7 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 
 - **Everything has to work after a client imports it.** «هي المنتجات كل ما ادوس عليها مش شغاله كان مفيش منتجات واتاكد ان كل الزراير شغاله وكل حاجه شغاله عشان لما عميل يعمل ايمبورت يكون كل حاجه شغاله عنده» (2026-12-12). How to apply:
   - Click every link and button on every page, as a shopper, before calling a design done. A category that opens empty counts as broken.
-  - A store import rewrites the library's addresses to the store's own and brings no products or categories. Category addresses therefore have to come from the category names (rule 8), and nothing may link to one product.
+  - A store import brings no products or categories. (This line also said the import rewrites the library's addresses to the store's own. That was wrong: corrected 2026-12-17, note above.) Category addresses therefore have to come from the category names (rule 8), and nothing may link to one product.
 - **Follow the template guideline.** «https://github.com/Glowply/template-guideline امشي علي الجايد لاين دي» (2026-12-12). Asked whether that means a full rebuild of the four sites to the guideline, the owner chose "Full guideline rebuild". Asked where the 3–4 palettes come from, the owner chose "You design them". How to apply:
   - **Newer than the 2026-12-10 note below:** for these four sites the guideline now wins over «متغيرش اي حاجه». The prototype stays the visual reference wherever the guideline allows it.
   - Rebuild each site to the guideline:
