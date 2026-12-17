@@ -102,7 +102,7 @@ $termLoops = function ($pid, $n) {
   return $done;
 };
 echo "== $step on ", home_url('/'), "\n";
-if (in_array($step, ['css', 'header', 'footer', 'home', 'conds', 'shop', 'product', 'pages', 'grids', 'library', 'clean'], true) && !empty($rec['done'][$step]) && !getenv('OT_AGAIN')) { echo "  step $step already done\n"; return; }
+if (in_array($step, ['css', 'header', 'footer', 'home', 'conds', 'shop', 'product', 'pages', 'grids', 'links', 'library', 'clean'], true) && !empty($rec['done'][$step]) && !getenv('OT_AGAIN')) { echo "  step $step already done\n"; return; }
 if ($step !== 'backup' && $step !== 'seed' && $step !== 'ab' && $step !== 'status' && (!$Q || !$media)) { WP_CLI::error('parts or old record missing'); }
 try {
   switch ($step) {
@@ -251,6 +251,39 @@ try {
       }
       if (!$set) { throw new Exception('no bound category image found'); }
       $rec['done']['conds'] = $set;
+      break;
+
+    case 'links':
+      // A store import leaves full library addresses alone (they're stored with escaped slashes, which
+      // rewriteProviderUrlsInJson doesn't match), so a stored https://glowplylibrary.com/<slug>/shop/ would send a
+      // client's shoppers to the library. The dynamic home address resolves on whichever site renders the page.
+      $home = untrailingslashit(home_url()); $dyn = "[breakdance_dynamic field='home_url']";
+      $fix = function ($v, &$hits, $path = '') use (&$fix, $home, $dyn) {
+        if (is_array($v)) { foreach ($v as $k => $x) { $v[$k] = $fix($x, $hits, "$path.$k"); } return $v; }
+        if (is_string($v) && strpos($v, $home . '/') === 0 && strpos($v, '/wp-content/') === false) { $n = $dyn . substr($v, strlen($home)); $hits[] = ['path' => $path, 'from' => $v, 'to' => $n]; return $n; }
+        return $v;
+      };
+      $rec['done']['links'] = [];
+      foreach ($builderPosts() as $pid) {
+        // Only published posts. Never a revision: WordPress writes a revision's meta onto its parent, so an edit
+        // "of" a revision replaces the live page with that old version (2026-12-17, caught by the backup compare).
+        if (get_post_type($pid) === 'revision' || get_post_status($pid) !== 'publish') { continue; }
+        $ops = []; $want = [];
+        foreach (o_nodes($pid) as $n) {
+          $hits = []; $p = $fix($n['props'], $hits);
+          if ($hits) { $ops[] = o_upd($n['id'], $p); $want[$n['id']] = $p; $rec['done']['links'][$pid][$n['id']] = $hits; }
+        }
+        if (!$ops) { continue; }
+        o_edit($pid, $ops);
+        $after = []; foreach (o_nodes($pid) as $n) { $after[$n['id']] = $n['props']; }
+        foreach ($want as $id => $p) {
+          $same = $J($after[$id] ?? null) === $J($p);
+          echo "  post $pid element $id: ", count($rec['done']['links'][$pid][$id]), ' link(s) → ', $same ? 'exactly as intended' : 'DIFFERS: ' . $J($after[$id] ?? null), "\n";
+          if (!$same) { $rec['done']['links_mismatch'][] = [$pid, $id]; }
+        }
+        $save();
+      }
+      if (empty($rec['done']['links'])) { echo "  no links to the site's own address\n"; }
       break;
 
     case 'grids':

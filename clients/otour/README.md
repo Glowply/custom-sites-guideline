@@ -1,15 +1,15 @@
 # عطور: four perfume store designs on Glowply Library
 
-The owner's four prototypes, each its own library subsite. They were first built exactly as drawn (2026-12-10). Then they were rebuilt to the template guideline (2026-12-12, owner: «امشي علي الجايد لاين دي», full rebuild), so a store can import them and recolour them in Store Setup. The client's store wasn't given, so nothing has been imported into a store.
+The owner's four prototypes, each its own library subsite. They were first built exactly as drawn (2026-12-10). Then they were rebuilt to the template guideline (2026-12-12, owner: «امشي علي الجايد لاين دي», full rebuild). The client's store wasn't given, so nothing has been imported into a store. **They are not yet ready for a store import: their colours don't come along (2026-12-17, "Import check" below).**
 
 | Design | Library site | Class prefix | In the template picker |
 |---|---|---|---|
-| عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | `abr-` | «عَبير · عطور», inactive |
-| أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | `ath-` | «أَثير · عطور فاخرة», inactive |
-| دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | `dar-` | «دار العود · عود وبخور», inactive |
-| سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ (blog 159) | `skn-` | «سَكينة · عطور البيت», inactive |
+| عَبير — متجر عطور | https://glowplylibrary.com/abeer-perfumes/ (blog 156) | `abr-` | «عَبير · عطور», active |
+| أَثير — عطور فاخرة | https://glowplylibrary.com/atheer-perfumes/ (blog 157) | `ath-` | «أَثير · عطور فاخرة», active |
+| دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | `dar-` | «دار العود · عود وبخور», active |
+| سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ (blog 159) | `skn-` | «سَكينة · عطور البيت», active |
 
-Each entry stays inactive until the owner signs off (template-guideline OWNER-RULES 6). Its thumbnail is the home page, full length at 1440, on the library's main site.
+The four entries were added inactive. They were switched on in the picker on 2026-12-17 at 11:22 UTC, outside this session (the feed file `wp-content/glowply_websites.json` changed then; this session ran no `set-websites-active`). Each entry's thumbnail is the home page, full length at 1440, on the library's main site.
 
 ## How a site is built (the guideline rebuild)
 
@@ -25,6 +25,7 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
    - `css`, `header`, `footer`, `home`, `conds`, `shop`, `product`, `pages`;
    - `grids` (the shop and related-product rows: 4 / 3 / 2 per row, like the home rows; WooCommerce's default is 1 on phones);
    - `library` (the design-library switches stores need), `clean` (the first build's unused rules, after a fresh backup).
+   - `links` (2026-12-17): turns every full address of the site in its published header, footer, templates and pages into `[breakdance_dynamic field='home_url']/…`, because a store import keeps full library addresses as they are (BUILD-NOTES.md). It skips revisions and anything not published, and re-reads every element it changed.
    Each step records what it did in `~/otour-build/<slug>/tpl/record.json`, and won't run twice without `OT_AGAIN=1`.
 4. **Picker:** `feed.php`, run on the main site, imports each thumbnail and adds the site with `glowply/add-website`, `active: false`.
 5. **Look:** take the home page at 1440 with `tools/shot.sh`, or any width with `tools/cdp.ps1`. For the real-store check's own page checks, use `tools/rs-make.sh` and `tools/rs.ps1` (below).
@@ -117,6 +118,28 @@ What ran instead is the check's own logged-out part (its `shoot` mode) on the li
   
   Every frame stayed filled and kept its shape, and text over photos stayed readable. The home pages passed the check again after the change.
 - **Picker thumbnails:** عَبير's and سَكينة's were taken before the frame change, so they differ slightly from the live home pages. No ability changes a thumbnail: there are only `add-website` and `set-websites-active`.
+
+## Import check (2026-12-17)
+
+The owner asked to make sure all four work when a client imports them, and to publish them: «ممكن تتاكد انهم شغالين عشان لما العميل يعملهم import في موقعه وعايزه تنشرهم في glowply websites». No store was available, so nothing was imported. Instead, `build/guideline/tools/export-audit.php` called each site exactly as a store's import does (the Breakdance design-library actions over admin-ajax) and checked what would arrive. The active lamaa-perfume and shaare-perfume served as the reference.
+
+- **Fine:**
+  - no errors;
+  - the same parts as the reference: 4 pages (home, cart, checkout, account), the shop and product templates, header, footer, 4–6 blocks;
+  - every photo loads from the library;
+  - category links come from the store's own categories (dynamic term links).
+- **Fixed: links pointed at the library.** The header, footer and home links (shop, cart, account, home) were full library addresses, and a store import keeps those as they are (BUILD-NOTES.md). A client's shoppers would have landed on the library demo. Step `links` changed them on all four sites, each after a backup (`~/otour-build/<slug>/tpl/backup-20261217-*.json`):
+  - abeer: 10 links in its header (41), footer (46) and home (50);
+  - atheer: 10 (36, 41, 45);
+  - dar: 10 (38, 43, 47);
+  - sakina: 13 (40, 45, 49).
+  
+  `tools/cmptree.php` against the backups showed nothing else changed, and the settings didn't change either. The export now has no library address left, and all four live demos link to their own shop, cart and account pages.
+- **Not fixed: the colours don't come along.** These four use the builder's new colour system (seeded `--store-*` Variables, scheme classes, scheme CSS). Its scheme CSS and colour record are site settings that no store import writes yet (BUILD-NOTES.md). All 42 other active templates use the older five-colour palette instead (`tools/colour-system.php`).
+  - `tools/as-store.js` removes what a store wouldn't have from a library page. abeer and dar then lose every coloured band: the dark category strip, the dark feature section, the sand section and the dark footer all fall back to the page background. Text and photos stay.
+  - Store Setup reads only the five-colour palette, so it would find no colours to offer on these four either.
+  - Waiting on the owner: whether these four stay in the picker meanwhile, and which fix to make.
+- **Leftovers, harmless:** each site still exports 32–35 Variables and a few classes from its first build. A few classes still give a border colour through them (`--accent`, `--gold`, `--tint`). An import brings them along unused.
 
 ## Still to fill in on a client's store
 
