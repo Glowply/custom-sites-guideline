@@ -4,7 +4,7 @@
 ACCT_SVG='<svg class="QQ-hdr-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
 part_header() { # $1 loop name
 cat <<EOF
-<header class="QQ-hdr store-scheme-default">
+<header class="QQ-hdr">
 <div class="QQ-wrap QQ-hdr-bar">
 <div class="QQ-hdr-logo"></div>
 <nav class="QQ-hdr-nav" aria-label="القائمة الرئيسية">
@@ -22,7 +22,7 @@ EOF
 }
 part_footer() { # $1 about text, $2 loop name
 cat <<EOF
-<footer class="QQ-ftr store-scheme-inverse">
+<footer class="QQ-ftr">
 <div class="QQ-wrap QQ-ftr-grid">
 <div class="QQ-ftr-col"><p class="QQ-ftr-about">$1</p><div class="QQ-ftr-social"></div></div>
 <div class="QQ-ftr-col"><h2 class="QQ-ftr-h">تسوّق</h2><div class="QQ-ftr-list"><a class="QQ-ftr-link" href="{{SHOP}}">كل المنتجات</a><ul class="QQ-ftr-loop" bd-loop="terms" bd-taxonomy="product_cat" bd-loop-name="$2"><li class="QQ-ftr-item"><a class="QQ-ftr-link" bd-href="term_permalink" bd-bind="term_name"></a></li></ul></div></div>
@@ -51,7 +51,7 @@ EOF
 }
 part_shop() {
 cat <<'EOF'
-<div class="QQ-sec QQ-shop store-scheme-default"><div class="QQ-wrap">
+<div class="QQ-sec QQ-shop"><div class="QQ-wrap">
 <nav class="QQ-crumbs" bd-woo="breadcrumbs"></nav>
 <h1 class="QQ-title QQ-shop-title" bd-bind="archive_title" bd-params='{"disable_prefix":"1"}'></h1>
 <div class="QQ-products" bd-woo="shop"></div>
@@ -60,11 +60,11 @@ EOF
 }
 part_product() {
 cat <<'EOF'
-<div class="QQ-sec store-scheme-default"><div class="QQ-wrap">
+<div class="QQ-sec"><div class="QQ-wrap">
 <div class="QQ-pdp" bd-woo="product">
 <nav class="QQ-crumbs" bd-woo="breadcrumbs"></nav>
 <div class="QQ-pdp-top">
-<div class="QQ-pdp-media store-gallery"><div class="QQ-pdp-gallery" bd-woo="gallery"></div><div class="QQ-pdp-thumbs" bd-woo="gallery-thumbs"></div></div>
+<div class="QQ-pdp-media"><div class="QQ-pdp-gallery" bd-woo="gallery"></div><div class="QQ-pdp-thumbs" bd-woo="gallery-thumbs"></div></div>
 <div class="QQ-pdp-buy"><h1 class="QQ-pdp-title" bd-woo="title"></h1><div class="QQ-pdp-price" bd-woo="price"></div><div class="QQ-pdp-excerpt" bd-woo="excerpt"></div><div class="QQ-pdp-cta" bd-woo="add-to-cart"></div></div>
 </div>
 <div class="QQ-pdp-tabs" bd-woo="tabs"></div>
@@ -80,4 +80,9 @@ cat <<'EOF'
 <div class="QQ-page-body"></div>
 </div></div>
 EOF
+}
+part_empty() { # the product rows' empty state (a Global Block), one line
+cat <<'EOF2'
+<p class="QQ-empty">لسه مفيش منتجات هنا، زورنا تاني قريب.</p>
+EOF2
 }

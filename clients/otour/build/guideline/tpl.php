@@ -71,10 +71,13 @@ $clear = function ($pid) {
   $t = o_tree($pid); if (!$t || empty($t['root']['children'])) { return; }
   o_edit($pid, array_map(function ($c) { return ['op' => 'delete', 'payload' => ['element_id' => $c['id']]]; }, $t['root']['children']));
 };
-$section = function ($scheme, $name) {
+// A root Section with its colour on the Section itself (ship-now rule 3): the role is one of these palette jobs.
+$ROLES = ['page' => 'var(--bde-background-color)', 'surface' => 'var(--bde-palette-surface)', 'footer' => 'var(--bde-palette-footer)', 'accent' => 'var(--bde-palette-accent)'];
+$section = function ($role, $name) use ($ROLES) {
+  if (!isset($ROLES[$role])) { throw new Exception("unknown section role $role"); }
   $z = ['number' => 0, 'unit' => 'px', 'style' => '0px'];
-  return ['design' => ['layout_v2' => ['layout' => 'vertical'], 'size' => ['width' => ['breakpoint_base' => 'full']], 'spacing' => ['padding' => ['breakpoint_base' => ['top' => $z, 'bottom' => $z, 'left' => $z, 'right' => $z]]]],
-    'meta' => ['classes' => [$scheme], 'friendlyName' => $name]];
+  return ['design' => ['background' => ['color' => $ROLES[$role]], 'layout_v2' => ['layout' => 'vertical'], 'size' => ['width' => ['breakpoint_base' => 'full']], 'spacing' => ['padding' => ['breakpoint_base' => ['top' => $z, 'bottom' => $z, 'left' => $z, 'right' => $z]]]],
+    'meta' => ['friendlyName' => $name]];
 };
 $vars = function () use ($media) {
   $v = ['{{SHOP}}' => get_permalink(wc_get_page_id('shop')), '{{ACCOUNT}}' => wc_get_page_permalink('myaccount'), '{{CART}}' => wc_get_cart_url()];
@@ -102,7 +105,7 @@ $termLoops = function ($pid, $n) {
   return $done;
 };
 echo "== $step on ", home_url('/'), "\n";
-if (in_array($step, ['css', 'header', 'footer', 'home', 'conds', 'shop', 'product', 'pages', 'grids', 'links', 'library', 'clean'], true) && !empty($rec['done'][$step]) && !getenv('OT_AGAIN')) { echo "  step $step already done\n"; return; }
+if (in_array($step, ['css', 'header', 'footer', 'home', 'conds', 'shop', 'product', 'pages', 'grids', 'links', 'library', 'clean', 'palette', 'fivecolour', 'empty', 'unseed'], true) && !empty($rec['done'][$step]) && !getenv('OT_AGAIN')) { echo "  step $step already done\n"; return; }
 if ($step !== 'backup' && $step !== 'seed' && $step !== 'ab' && $step !== 'status' && (!$Q || !$media)) { WP_CLI::error('parts or old record missing'); }
 try {
   switch ($step) {
@@ -144,7 +147,7 @@ try {
     // build made earlier (header, footer, home page, shop and product templates, the store's cart/checkout/account
     // pages), which the backup step saved first. Nothing else is touched.
     case 'css':
-      $r = t_ab('breakdance/insert-stylesheet', ['stylesheet' => file_get_contents("$PT/site.css"), 'collection' => $coll]);
+      $r = t_ab('breakdance/insert-stylesheet', ['stylesheet' => file_get_contents("$PT/site.css"), 'collection' => $coll, 'move_existing' => true]); // in site.css order, so a site rule follows the shared one it refines
       echo '  ', substr($J($r), 0, 1500), "\n";
       $rec['done']['css'] = ['at' => gmdate('c'), 'bytes' => filesize("$PT/site.css")];
       break;
@@ -179,8 +182,8 @@ try {
       $list = array_values(array_filter(array_map('trim', file("$PT/sections.txt"))));
       $ops = [];
       foreach ($list as $line) {
-        [$file, $scheme, $name] = explode(' ', $line, 3);
-        $ops[] = o_ins('EssentialElements\\Section', 1, $section("store-scheme-$scheme", $name));
+        [$file, $role, $name] = explode(' ', $line, 3);
+        $ops[] = o_ins('EssentialElements\\Section', 1, $section($role, $name));
       }
       o_edit($pid, $ops);
       $blocks = []; $sids = []; $imgs = []; $rows = [];
@@ -221,13 +224,13 @@ try {
       break;
 
     case 'pages':
-      // The store's own Cart, Checkout and My account pages: one default-scheme Section with the page title and the store's element.
+      // The store's own Cart, Checkout and My account pages: one page-coloured Section with the page title and the store's element.
       $done = [];
       foreach (['cart' => [wc_get_page_id('cart'), 'EssentialElements\\Woopageshoppingcart'], 'checkout' => [wc_get_page_id('checkout'), 'EssentialElements\\Woopagecheckout'],
                 'myaccount' => [wc_get_page_id('myaccount'), 'EssentialElements\\Woopageaccount']] as $k => [$page, $el]) {
         if ($page <= 0) { throw new Exception("no WooCommerce $k page"); }
         $clear($page);
-        o_edit($page, [o_ins('EssentialElements\\Section', 1, $section('store-scheme-default', get_the_title($page)))]);
+        o_edit($page, [o_ins('EssentialElements\\Section', 1, $section('page', get_the_title($page)))]);
         $sid = o_find($page, 'EssentialElements\\Section')['id'];
         $html($page, $fill(file_get_contents("$PT/page.html")), $sid);
         o_edit($page, [o_ins($el, o_find($page, null, "$Q-page-body")['id'])]);
@@ -339,6 +342,140 @@ try {
       if ($ids) { t_ab('breakdance/delete-css-selectors', ['ids' => $ids]); }
       $rec['done']['clean'] = ['backup' => $last, 'drafted_blocks' => $drafted, 'deleted_selectors' => count($ids), 'deleted_names' => $names, 'kept_for_old_blocks' => $kept];
       echo '  deleted ', count($ids), ' selectors (', count($names), ' rules); kept ', count($kept), ' used by the old blocks: ', implode(' ', $kept), "\n";
+      break;
+
+    // ---- Five-colour palette (owner's choice, 2026-12-17): template-guideline ship-now/SHIP-NOW.md instead of the
+    // builder's new colour system, because a store import doesn't bring that system's colours yet. Order: backup,
+    // palette, css, fivecolour, empty, unseed. The pages are patched in place, not rebuilt: a rebuild makes new Global
+    // Blocks for every loop, and an import copies every Global Block, used or not.
+
+    case 'palette':
+      // The colours, fonts and type: ship-now global-settings.json with this site's values (kit palette.ps1 → parts/gs.json).
+      // Every other global-settings link to a seeded --store-* Variable is cleared, so nothing points at the old system.
+      $gs = json_decode((string) file_get_contents("$PT/gs.json"), true);
+      if (empty($gs['settings']['colors']['palette']['colors']) || ($gs['template'] ?? '') !== $slug) { throw new Exception('parts/gs.json missing or for another site'); }
+      $want = $gs['settings'];
+      $flat = function ($x, $p = '') use (&$flat) { if (!is_array($x) || !$x) { return [$p => $x]; } $o = []; foreach ($x as $k => $y) { $o += $flat($y, $p === '' ? (string) $k : "$p.$k"); } return $o; };
+      $has = function ($a, $path) { foreach (explode('.', $path) as $k) { if (!is_array($a) || !array_key_exists($k, $a)) { return false; } $a = $a[$k]; } return true; };
+      $put = function (&$a, $path, $v) { $r = &$a; foreach (explode('.', $path) as $k) { if (!isset($r[$k]) || !is_array($r[$k])) { $r[$k] = []; } $r = &$r[$k]; } $r = $v; };
+      $before = t_ab('breakdance/get-global-settings', []); $before = $before['settings'] ?? $before;
+      $cleared = [];
+      foreach ($flat($before) as $path => $v) {
+        if (!is_string($v) || strpos($v, 'store-') === false) { continue; }
+        $p = preg_replace('/\.(number|style|unit)$/', '', $path);
+        if ($has($want, $p) || in_array($p, $cleared, true)) { continue; }
+        $put($want, $p, null); $cleared[] = $p;
+      }
+      t_ab('breakdance/set-global-settings', ['settings' => $want]);
+      $after = t_ab('breakdance/get-global-settings', []); $after = $after['settings'] ?? $after;
+      $left = array_filter($flat($after), function ($v) { return is_string($v) && strpos($v, 'store-') !== false; });
+      $pal = array_column((array) ($after['colors']['palette']['colors'] ?? []), 'value', 'cssVariableName');
+      $miss = []; foreach ($gs['settings']['colors']['palette']['colors'] as $c) { if (($pal[$c['cssVariableName']] ?? null) !== $c['value']) { $miss[] = $c['cssVariableName']; } }
+      $rec['done']['palette'] = ['at' => gmdate('c'), 'cleared' => $cleared, 'store_links_left' => array_keys($left), 'palette_mismatch' => $miss,
+        'fonts' => [$after['typography']['heading_font'] ?? null, $after['typography']['body_font'] ?? null]];
+      echo '  cleared ', count($cleared), ' old links; left: ', count($left), '; palette entries ', count($pal), ', mismatched: ', $miss ? implode(' ', $miss) : 'none', '; fonts ', implode(' + ', $rec['done']['palette']['fonts']), "\n";
+      if ($left || $miss) { throw new Exception('global settings not as intended'); }
+      break;
+
+    case 'fivecolour':
+      // In place: each home Section's colour on the Section (no class), the dark bands' eyebrow, title and button on their
+      // white / Accent classes, and no store-* class left on any element of a published builder post.
+      $ids = o_sel_ids(); $names = array_flip($ids);
+      foreach (['eyebrow-inv', 'title-inv', 'btn-inv'] as $c) { if (!isset($ids["$Q-$c"])) { throw new Exception("class $Q-$c missing: run the css step first"); } }
+      $home = (int) $rec['done']['home']['post'];
+      $list = array_values(array_filter(array_map('trim', file("$PT/sections.txt"))));
+      $ops = []; $out = ['sections' => [], 'swaps' => [], 'stripped' => []];
+      foreach ($list as $i => $line) {
+        [$file, $role] = explode(' ', $line, 3);
+        if (!isset($ROLES[$role])) { throw new Exception("unknown role $role in sections.txt"); }
+        $n = o_find($home, 'EssentialElements\\Section', null, $i);
+        if ((string) $n['id'] !== (string) ($rec['done']['home']['sections'][$file] ?? '')) { throw new Exception("home Section $i isn't the one built for $file"); }
+        $p = $n['props']; $p['meta']['classes'] = []; $p['design']['background']['color'] = $ROLES[$role];
+        $ops[] = o_upd($n['id'], $p); $out['sections'][$file] = $role;
+        $src = file_get_contents("$PT/$file");
+        foreach (['eyebrow', 'title', 'btn'] as $c) {
+          if (strpos($src, "$Q-$c-inv") === false || !isset($ids["$Q-$c"])) { continue; }
+          foreach (o_nodes($home, $n['id']) as $m) {
+            $cls = array_values((array) ($m['props']['meta']['classes'] ?? []));
+            $k = array_search($ids["$Q-$c"], $cls, true); if ($k === false) { continue; }
+            $cls[$k] = $ids["$Q-$c-inv"]; $q = $m['props']; $q['meta']['classes'] = $cls;
+            $ops[] = o_upd($m['id'], $q); $out['swaps'][] = "$file: element {$m['id']} $Q-$c → $Q-$c-inv";
+          }
+        }
+      }
+      o_edit($home, $ops);
+      foreach ((array) ($rec['done']['pages'] ?? []) as $k => $page) {
+        $n = o_find((int) $page, 'EssentialElements\\Section');
+        $p = $n['props']; $p['meta']['classes'] = []; $p['design']['background']['color'] = $ROLES['page'];
+        o_edit((int) $page, [o_upd($n['id'], $p)]);
+      }
+      foreach ($builderPosts() as $pid) {
+        if (get_post_type($pid) === 'revision' || get_post_status($pid) !== 'publish') { continue; }
+        $ops = [];
+        foreach (o_nodes($pid) as $m) {
+          $cls = array_values((array) ($m['props']['meta']['classes'] ?? [])); if (!$cls) { continue; }
+          $keep = array_values(array_filter($cls, function ($c) use ($names) { return strpos((string) ($names[$c] ?? $c), 'store-') !== 0; }));
+          if (count($keep) === count($cls)) { continue; }
+          $q = $m['props']; $q['meta']['classes'] = $keep; $ops[] = o_upd($m['id'], $q); $out['stripped'][$pid][] = $m['id'];
+        }
+        if ($ops) { o_edit($pid, $ops); }
+      }
+      // Check: no store-* class anywhere, and the home Sections as intended.
+      $bad = [];
+      foreach ($builderPosts() as $pid) {
+        if (get_post_type($pid) === 'revision' || get_post_status($pid) !== 'publish') { continue; }
+        foreach (o_nodes($pid) as $m) { foreach ($m['classes'] as $c) { if (strpos((string) $c, 'store-') === 0) { $bad[] = "$pid/{$m['id']} $c"; } } }
+      }
+      foreach ($list as $i => $line) { [$file, $role] = explode(' ', $line, 3); $n = o_find($home, 'EssentialElements\\Section', null, $i); if (($n['props']['design']['background']['color'] ?? '') !== $ROLES[$role] || !empty($n['props']['meta']['classes'])) { $bad[] = "section $file"; } }
+      $out['problems'] = $bad; $rec['done']['fivecolour'] = $out;
+      echo '  sections: ', $J($out['sections']), "\n  swaps: ", count($out['swaps']), "\n  ", $J($out['swaps']), "\n  store-* classes removed on ", array_sum(array_map('count', $out['stripped'])), ' elements in ', count($out['stripped']), " posts\n  problems: ", $bad ? $J($bad) : 'none', "\n";
+      if ($bad) { throw new Exception('not as intended'); }
+      break;
+
+    case 'empty':
+      // Ship-now rule 8: every product row has an empty state (a new store has no products, and WooCommerce would print
+      // "No products found" in English): one Arabic line in a Global Block, set as each home row's "when empty".
+      $bid = (int) ($rec['done']['empty']['block'] ?? 0);
+      if (!$bid || get_post_status($bid) !== 'publish') {
+        $r = t_ab('breakdance/create-reusable-global-block', ['title' => "$coll: لسه مفيش منتجات"]);
+        $bid = (int) ($r['post_id'] ?? 0); if (!$bid) { throw new Exception('no Global Block: ' . $J($r)); }
+        $rec['done']['empty'] = ['block' => $bid]; $save();
+        $html($bid, file_get_contents("$PT/empty.html"));
+      }
+      $home = (int) $rec['done']['home']['post']; $ops = []; $rows = [];
+      foreach (o_nodes($home) as $n) { if ($n['type'] === 'EssentialElements\\Wooproductslist') { $ops[] = o_upd($n['id'], ['content' => ['content' => ['advanced' => ['when_empty' => $bid]]]]); $rows[] = $n['id']; } }
+      if (!$ops) { throw new Exception('no product rows on the home page'); }
+      o_edit($home, $ops);
+      $ok = []; foreach (o_nodes($home) as $n) { if (in_array($n['id'], $rows, true)) { $ok[$n['id']] = (int) ($n['props']['content']['content']['advanced']['when_empty'] ?? 0) === $bid && !empty($n['props']['content']['content']['show_products']); } }
+      $rec['done']['empty'] = ['block' => $bid, 'rows' => $ok];
+      echo "  block $bid on rows ", $J($ok), "\n";
+      if (in_array(false, $ok, true)) { throw new Exception('a row lost its settings or its empty state'); }
+      break;
+
+    case 'unseed':
+      // Leave the new colour system, after a fresh backup: remove what its seed abilities wrote and nothing uses any more.
+      // The colour record makes the site "new-format" (storefront-style/module.php), which prints storefront.css and the
+      // scheme CSS (its :root remaps --bde-background-color and the rest onto --store-*); a store import brings neither,
+      // so the demo would not show what a store gets. Also the seed record, the store-* Variables and the store-scheme-*
+      // classes. Everything removed is in the backup and listed in the record.
+      $last = end($rec['backups']); if (!$last || filemtime("$D/$last") < time() - 3600) { throw new Exception('run the backup step first'); }
+      global $wpdb;
+      $live = implode("\n", $wpdb->get_col("SELECT pm.meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_breakdance_data' AND p.post_status = 'publish' AND p.post_type <> 'revision'"));
+      if (preg_match('/store-scheme|store-gallery|--store-|\{var-store-/', $live, $m)) { throw new Exception("a published page still uses the old system ({$m[0]}): run fivecolour first"); }
+      if (strpos($J(t_ab('breakdance/get-global-settings', [])), 'store-') !== false) { throw new Exception('global settings still link to the old system: run palette first'); }
+      wp_cache_delete('breakdance_oxy_selectors_json_string', 'options');
+      $raw = get_option('breakdance_oxy_selectors_json_string'); $sel = is_string($raw) ? json_decode($raw, true) : $raw;
+      $schemeIds = []; $others = [];
+      foreach ((array) $sel as $s) { if (strpos((string) ($s['name'] ?? ''), 'store-') === 0) { $schemeIds[] = $s['id']; } else { $others[] = $s; } }
+      if (strpos($J($others), '--store-') !== false) { throw new Exception('a class still uses a --store-* token: run css first'); }
+      $vr = t_ab('breakdance/get-css-variables', []);
+      $varIds = []; foreach ((array) ($vr['variables'] ?? $vr) as $v) { if (is_array($v) && strpos((string) ($v['cssVariableName'] ?? ''), 'store-') === 0) { $varIds[] = $v['id']; } }
+      $opts = []; foreach (['glowply_template_colors', 'glowply_store_scheme_css', 'glowply_template_seed'] as $o) { if (get_option($o, null) !== null) { $opts[] = $o; } }
+      echo '  removing ', count($varIds), ' store-* Variables, ', count($schemeIds), ' store-* classes, options ', implode(' ', $opts), "\n";
+      if ($schemeIds) { t_ab('breakdance/delete-css-selectors', ['ids' => $schemeIds]); }
+      if ($varIds) { t_ab('breakdance/delete-css-variables', ['ids' => $varIds]); }
+      foreach ($opts as $o) { delete_option($o); }
+      $rec['done']['unseed'] = ['at' => gmdate('c'), 'backup' => $last, 'variables' => $varIds, 'classes' => $schemeIds, 'options' => $opts];
       break;
 
     case 'ab':

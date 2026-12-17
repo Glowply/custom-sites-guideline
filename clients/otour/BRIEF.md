@@ -1,6 +1,6 @@
 # Brief: عطور (four perfume store designs)
 
-**Status:** library only. Rebuilt to the template guideline on 2026-12-12 (owner: «امشي علي الجايد لاين دي», full rebuild); in the template picker, inactive until the owner signs off (README.md)
+**Status:** library only. Rebuilt to the template guideline on 2026-12-12 (owner: «امشي علي الجايد لاين دي», full rebuild); moved to the five-colour palette on 2026-12-17 (owner: "Five-colour palette"); active in the template picker since 2026-12-17 (README.md)
 **Library sites:** one per prototype, on glowplylibrary.com (see README.md)
 **Client's store:** not given (the prompt's store and import lines were left as placeholders)
 
@@ -51,6 +51,22 @@ The owner sent four HTML prototypes of perfume store home pages and asked for ea
 - **Left out because the guideline forbids them:** the top bars, the newsletter, the favourite hearts, the payment line, the prototypes' claims (below) and their motion (the word bands stand still). *Rule.*
 - **Left empty for the merchant:** the footer's social and policy slots (no accounts or policy pages were given). *Assumed.*
 - **Hero and section copy** is rewritten in Egyptian Arabic (a guideline rule) on each prototype's themes, without its claims; only دار العود's headline «أصالة العطر الشرقي» is the prototype's own. Every button opens the shop. *Assumed.*
+
+## The five-colour move: choices made (2026-12-17)
+
+The owner chose to move all four from the builder's new colour system to the five-colour palette the other library templates use, because a store import doesn't bring the new system's colours (README.md, "Import check"). For these four, that choice wins over the builder's own colour rules. The choices below are mine. *Assumed* unless marked.
+
+- **Five colours per palette:** Text, Button, Footer, Accent, Surface, from the palettes chosen on 2026-12-12 (`kit/out/<slug>/pal.txt` lists each and how it was made).
+  - Footer is the palette's brand colour, Button its button colour, Accent its accent.
+  - The prototype palette keeps its seeded text and section colour as Text and Surface. In the other sets, Text is the brand colour darkened (62% toward black) and Surface is the page colour tinted toward the accent (أَثير: toward the brand), kept between 82% and 95% lightness.
+  - Accent must be lighter than 60% (ship-now rule). دار العود's gold #C9A15A was 57%, so it is raised to #D2B075 (same hue) in three of its four sets. *Rule, then assumed.*
+- **Fonts:** ship-now offers six pairs only, so each site takes the one closest to its prototype: عَبير Alexandria + IBM Plex Sans Arabic (was Alexandria + Cairo), أَثير Markazi Text + IBM Plex Sans Arabic (was Markazi Text + Almarai), دار العود Noto Kufi Arabic + Tajawal (was El Messiri + Tajawal), سَكينة Readex Pro + Tajawal (was Readex Pro + IBM Plex Sans Arabic). *Rule, then assumed.*
+- **Dark sections** (Footer colour): white eyebrow and title; the button is Accent with Text on it.
+- **Text over photos** (أَثير's category tiles, سَكينة's room cards): white, on a 45% black layer over the photo.
+- **سَكينة's eyebrows** are small Accent pills, so Accent shows on its home page (ship-now: all five colours show on home).
+- **دار العود's word band** is Accent with Text words; عَبير's is Footer with white words.
+- **Empty product rows** show «لسه مفيش منتجات هنا، زورنا تاني قريب.» (a global block), so a store with no products yet sees a line, not a gap.
+- **Product photos** sit whole in a square on Surface, on cards and in the product gallery; gallery thumbnails are square and cropped.
 
 ## Claims the prototypes make (not confirmed for any merchant)
 

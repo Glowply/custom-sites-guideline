@@ -1,4 +1,4 @@
-param([string]$Url, [int]$Width = 390, [string]$JsFile, [int]$Wait = 6, [string]$Shot)
+param([string]$Url, [int]$Width = 390, [string]$JsFile, [int]$Wait = 6, [string]$Shot, [switch]$Fresh, [switch]$Jpeg)
 # Drives the session's own headless Chrome (port 9333): sets the viewport, opens $Url, runs the JS in $JsFile, prints the result.
 $ErrorActionPreference = 'Stop'
 $list = Invoke-RestMethod http://127.0.0.1:9333/json; $ws = $null; foreach ($p in $list) { foreach ($q in @($p)) { if (-not $ws -and $q.type -eq 'page') { $ws = $q.webSocketDebuggerUrl } } }
@@ -25,6 +25,7 @@ function Send-Cdp($method, $params) {
 }
 $mobile = $Width -lt 768
 Send-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = $Width; height = 900; deviceScaleFactor = 1; mobile = $mobile } | Out-Null
+if ($Fresh) { Send-Cdp 'Network.clearBrowserCookies' @{} | Out-Null; Send-Cdp 'Storage.clearDataForOrigin' @{ origin = 'https://glowplylibrary.com'; storageTypes = 'local_storage,session_storage' } | Out-Null }
 Send-Cdp 'Page.navigate' @{ url = $Url } | Out-Null
 Start-Sleep -Seconds $Wait
 $js = [IO.File]::ReadAllText($JsFile)
@@ -36,7 +37,7 @@ if ($Shot) {
   $h = (Send-Cdp 'Runtime.evaluate' @{ expression = 'Math.min(12000, document.documentElement.scrollHeight)'; returnByValue = $true }).result.result.value
   Send-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = $Width; height = [int]$h; deviceScaleFactor = 1; mobile = $mobile } | Out-Null
   Start-Sleep -Seconds 3
-  $img = Send-Cdp 'Page.captureScreenshot' @{ format = 'png'; captureBeyondViewport = $true }
+  $img = Send-Cdp 'Page.captureScreenshot' $(if ($Jpeg) { @{ format = 'jpeg'; quality = 85; captureBeyondViewport = $false } } else { @{ format = 'png'; captureBeyondViewport = $false } })
   [IO.File]::WriteAllBytes($Shot, [Convert]::FromBase64String($img.result.data))
   Write-Output "shot $Shot ${Width}x$h"
 }

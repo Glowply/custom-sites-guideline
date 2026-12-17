@@ -1,6 +1,6 @@
 # عطور: four perfume store designs on Glowply Library
 
-The owner's four prototypes, each its own library subsite. They were first built exactly as drawn (2026-12-10). Then they were rebuilt to the template guideline (2026-12-12, owner: «امشي علي الجايد لاين دي», full rebuild). The client's store wasn't given, so nothing has been imported into a store. **They are not yet ready for a store import: their colours don't come along (2026-12-17, "Import check" below).**
+The owner's four prototypes, each its own library subsite. They were first built exactly as drawn (2026-12-10). Then they were rebuilt to the template guideline (2026-12-12, owner: «امشي علي الجايد لاين دي», full rebuild). The client's store wasn't given, so nothing has been imported into a store. On 2026-12-17 they moved to the five-colour palette the other library templates use (owner: "Five-colour palette"), so their colours now come along with a store import ("Import check" below). A real store import is still untested.
 
 | Design | Library site | Class prefix | In the template picker |
 |---|---|---|---|
@@ -9,13 +9,13 @@ The owner's four prototypes, each its own library subsite. They were first built
 | دار العود — عطور شرقية | https://glowplylibrary.com/dar-aloud/ (blog 158) | `dar-` | «دار العود · عود وبخور», active |
 | سَكينة — عطور المنزل | https://glowplylibrary.com/sakina-home/ (blog 159) | `skn-` | «سَكينة · عطور البيت», active |
 
-The four entries were added inactive. They were switched on in the picker on 2026-12-17 at 11:22 UTC, outside this session (the feed file `wp-content/glowply_websites.json` changed then; this session ran no `set-websites-active`). Each entry's thumbnail is the home page, full length at 1440, on the library's main site.
+The four entries were added inactive. They were switched on in the picker on 2026-12-17 at 11:22 UTC, outside this session (the feed file `wp-content/glowply_websites.json` changed then; this session ran no `set-websites-active`). Each entry's thumbnail is the home page, full length at 1440, logged out, on the library's main site. All four were taken again after the five-colour move (2026-12-17); only `meta.thumbnailUrl` changed, and the old images stay in the media library.
 
 ## How a site is built (the guideline rebuild)
 
 Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the library server from `~/otour-build/`.
 
-1. **Colours, type and layout:** `template/<slug>/colors.json`, `type.json`, `layout.json`. They're checked with template-guideline's own colour and type engines, which also write the seeds (`seed.json`, `type-seed.json`). `tools/gtool.sh` runs the engines in headless Chrome.
+1. **Colours, type and layout:** `template/<slug>/colors.json`, `type.json`, `layout.json`. They're checked with template-guideline's own colour and type engines, which also write the seeds (`seed.json`, `type-seed.json`). `tools/gtool.sh` runs the engines in headless Chrome. Since 2026-12-17 the seeds are only inputs: `kit/palette.ps1` turns them into the five palette colours and writes `kit/out/<slug>/gs.json` (the global settings) and `pal.txt` (each colour and how it was made).
 2. **Parts:** `kit/kit.sh <slug>` writes the header, footer, each home section, the shop, product and page parts, and the stylesheet. They come from:
    - the shared parts (`kit/parts.sh`, `kit/base.css`);
    - the site's own file (`kit/site-<slug>.sh`: its sections and their CSS).
@@ -25,6 +25,7 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
    - `css`, `header`, `footer`, `home`, `conds`, `shop`, `product`, `pages`;
    - `grids` (the shop and related-product rows: 4 / 3 / 2 per row, like the home rows; WooCommerce's default is 1 on phones);
    - `library` (the design-library switches stores need), `clean` (the first build's unused rules, after a fresh backup).
+   - `palette`, `css`, `fivecolour`, `empty`, `unseed` (2026-12-17, in that order, after `backup`): the move to the five-colour palette ("Colours" below and BUILD-NOTES.md).
    - `links` (2026-12-17): turns every full address of the site in its published header, footer, templates and pages into `[breakdance_dynamic field='home_url']/…`, because a store import keeps full library addresses as they are (BUILD-NOTES.md). It skips revisions and anything not published, and re-reads every element it changed.
    Each step records what it did in `~/otour-build/<slug>/tpl/record.json`, and won't run twice without `OT_AGAIN=1`.
 4. **Picker:** `feed.php`, run on the main site, imports each thumbnail and adds the site with `glowply/add-website`, `active: false`.
@@ -33,13 +34,15 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
 ## What each site holds
 
 - **Colours:** five inputs per palette. The prototype's own palette comes first, then three more sets (BRIEF.md).
-  - Every colour in the CSS is a `--store-*` token, so each palette recolours the whole site.
-  - Each section carries one scheme class (`store-scheme-default`, `-alt`, `-inverse`, `-highlight` or `-media`).
-- **Fonts:** the prototype's pair, through the type seed:
-  - عَبير: Alexandria and Cairo;
-  - أَثير: Markazi Text and Almarai;
-  - دار العود: El Messiri and Tajawal;
-  - سَكينة: Readex Pro and IBM Plex Sans Arabic.
+  - Since 2026-12-17 they are the ship-now five: Text, Button, Footer, Accent and Surface (`--bde-palette-*`), plus sets 2–4 as `bde-palette-<role>-2..5`. They live in the global settings, which a store import brings and Store Setup switches.
+  - Each home Section's own background is one of page, Surface, Footer or Accent. Text on Footer sections uses the white `-inv` eyebrow, title and button classes.
+  - The CSS uses only those five, the page background, #FFFFFF and black or white with transparency. `kit.sh` refuses anything else, and any leftover `--store-`, `store-scheme-` or `font-family`.
+  - The builder's new colour system is gone from all four: no `--store-*` Variable, scheme class, scheme CSS or colour record is left (step `unseed`, after a backup).
+- **Fonts:** since 2026-12-17, the ship-now pair closest to the prototype's, through the global settings (BRIEF.md):
+  - عَبير: Alexandria and IBM Plex Sans Arabic;
+  - أَثير: Markazi Text and IBM Plex Sans Arabic;
+  - دار العود: Noto Kufi Arabic and Tajawal;
+  - سَكينة: Readex Pro and Tajawal.
   The CSS sets no `font-family`, so Store Setup's font switch reaches everything.
 - **Header** (layout A):
   - the store's logo;
@@ -81,7 +84,7 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
   - عَبير's promo photo and سَكينة's hero photo are square (they were 4:3 and 5:4).
 - **The header logo** is the store's logo. On the library it shows the library's default logo until a merchant uploads one.
 - **The product tabs** show only «مراجعات (0)» on the sample products, which have no long description or attributes.
-- **The product photo sits in a square frame** with margins at its sides, because the sample photos are portrait. The guideline fixes the gallery at 1/1 with the whole photo shown (`--store-media-ratio`), so square packshots fill it.
+- **The product photo sits in a square frame** on the Surface colour, the whole photo shown: a portrait photo has margins at its sides, a wide one above and below. Thumbnails are square and cropped. Product cards show the whole photo in a square on Surface too.
 
 ## The first build's leftovers
 
@@ -92,7 +95,7 @@ Everything is in `build/guideline/` and `template/<slug>/`. The PHP runs on the 
 ## Checks
 
 - **Lint:** all 46 parts (11–12 per site) pass the guideline's HTML and CSS lint with no findings (2026-12-13).
-- **Seeds:** `glowply/template-seed-status` reports ok on all four sites.
+- **Seeds:** `glowply/template-seed-status` reported ok on all four sites until 2026-12-17, when the five-colour move removed the colour seed on purpose.
 - **Export to stores:**
   - the four design-library switches are on;
   - the exported classes hold no colour literal;
@@ -117,7 +120,7 @@ What ran instead is the check's own logged-out part (its `shoot` mode) on the li
   - a transparent PNG packshot.
   
   Every frame stayed filled and kept its shape, and text over photos stayed readable. The home pages passed the check again after the change.
-- **Picker thumbnails:** عَبير's and سَكينة's were taken before the frame change, so they differ slightly from the live home pages. No ability changes a thumbnail: there are only `add-website` and `set-websites-active`.
+- **Picker thumbnails:** all four were taken again on 2026-12-17, after the five-colour move, following template-guideline OWNER-RULES 2 (the new image imported on the main site, then only that entry's `meta.thumbnailUrl` changed in `wp-content/glowply_websites.json`, after a copy in `~/otour-build/thumbs/`).
 
 ## Import check (2026-12-17)
 
@@ -135,11 +138,23 @@ The owner asked to make sure all four work when a client imports them, and to pu
   - sakina: 13 (40, 45, 49).
   
   `tools/cmptree.php` against the backups showed nothing else changed, and the settings didn't change either. The export now has no library address left, and all four live demos link to their own shop, cart and account pages.
-- **Not fixed: the colours don't come along.** These four use the builder's new colour system (seeded `--store-*` Variables, scheme classes, scheme CSS). Its scheme CSS and colour record are site settings that no store import writes yet (BUILD-NOTES.md). All 42 other active templates use the older five-colour palette instead (`tools/colour-system.php`).
-  - `tools/as-store.js` removes what a store wouldn't have from a library page. abeer and dar then lose every coloured band: the dark category strip, the dark feature section, the sand section and the dark footer all fall back to the page background. Text and photos stay.
-  - Store Setup reads only the five-colour palette, so it would find no colours to offer on these four either.
-  - Waiting on the owner: whether these four stay in the picker meanwhile, and which fix to make.
-- **Leftovers, harmless:** each site still exports 32–35 Variables and a few classes from its first build. A few classes still give a border colour through them (`--accent`, `--gold`, `--tint`). An import brings them along unused.
+- **Was: the colours didn't come along.** These four used the builder's new colour system (seeded `--store-*` Variables, scheme classes, scheme CSS). Its scheme CSS and colour record are site settings that no store import writes yet (BUILD-NOTES.md). All 42 other active templates use the older five-colour palette instead (`tools/colour-system.php`). `tools/as-store.js` showed abeer and dar losing every coloured band on a store, and Store Setup reads only the five-colour palette.
+- **Fixed: moved to the five-colour palette** (owner, 2026-12-17: "Five-colour palette"). On each site, after a backup (`backup-20261217-13*.json`):
+  - `palette`: the five colours, the three other sets and the font pair go into the global settings; every global-settings link to a `--store-*` Variable is cleared (43 per site, none left);
+  - `css`: the stylesheet again, using only `--bde-palette-*`;
+  - `fivecolour`: each home Section gets its background colour as a Section setting (no scheme class left); eyebrows, titles and buttons in Footer-coloured sections switch to their white `-inv` classes; the `store-*` classes are taken off every published element (5–9 elements per site);
+  - `empty`: a «لسه مفيش منتجات» global block, set as the home product rows' empty state (abeer 172, atheer 160, dar 166, sakina 170);
+  - `unseed`: removes the 48–49 `--store-*` Variables, the 6 `store-*` classes and the three colour options, once nothing published uses them.
+  
+  Then, on all four: the export holds the palette and fonts in its global settings and no `--store-*` reference; no class or element points at a Variable that no longer exists (`tools/dangling.php`); every library address is gone and every photo loads (`tools/export-audit.php`). A store gets the colours from the global settings, which the import writes, so `tools/as-store.js` has nothing left to remove.
+- **Checked in the browser after the move (2026-12-17):**
+  - home at 1440 and 390: all five colours show, each section has its colour, no text below contrast except white text over photos (with their dark scrim), headings in the heading font and text in the body font, nothing scrolling sideways;
+  - abeer under each of its other three sets: all five colours still show, no low contrast;
+  - product, shop, cart, checkout and account on all four: no heading, table or label left-aligned, nothing scrolling sideways;
+  - the product gallery fills its square frame with any photo shape (it was showing photos at their own size, under the frame: fixed with a more specific rule, BUILD-NOTES.md); the thumbnails are square.
+- **Fixed on the way:** sale prices ran into the old price («1,390 EGP1,180 EGP»); they now have an 8px gap (cards and product page).
+- **Leftovers, harmless:** each site still exports 32–35 Variables and a few classes from its first build. One class per site still reads them, for a border: the first build's add-to-cart class (`abeer-add-circle`, `atheer-add-full`, `daroud-add-circle`, `sakina-add-circle`), through `--accent`, `--gold` or `--tint`. None of the new parts uses it. An import brings them along unused.
+- **Not yet done:** a real import into a store. No client store was given, and the real-store check is skipped for now (above).
 
 ## Still to fill in on a client's store
 
