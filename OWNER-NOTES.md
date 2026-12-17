@@ -13,7 +13,12 @@ Notes that became standing rules are marked **→ rule N** (OWNER-RULES.txt).
 - **Make sure they work when a client imports them, and publish them in the picker.** «ممكن تتاكد انهم شغالين عشان لما العميل يعملهم import في موقعه وعايزه تنشرهم في glowply websites» (2026-12-17). How to apply:
   - Before a template goes into the picker, check what a store's import would bring. `clients/otour/build/guideline/tools/export-audit.php` covers links, parts and photos. `tools/as-store.js` shows a page without the template site's own settings, which is how its colours arrive on a store.
   - **Correction to the 2026-12-12 note below:** a store import does **not** rewrite full library addresses (BUILD-NOTES.md). Link with `[breakdance_dynamic field='home_url']/…`.
-  - The four were switched on in the picker at 11:22 UTC that day, outside the AI's session. The check then found that their colours don't come along on an import: they use the builder's new colour system, and no store import writes its settings yet. The owner was asked whether they stay on in the meantime; record the answer here.
+  - The four were switched on in the picker at 11:22 UTC that day, outside the AI's session. The check then found that their colours don't come along on an import: they use the builder's new colour system, and no store import writes its settings yet. The owner was asked whether they stay on in the meantime and gave no answer; they stayed on.
+- **Move the four onto the five-colour palette.** Asked whether to give the section colours to the scheme classes or to move to the five-colour palette the other active templates use, the owner chose "Five-colour palette" (2026-12-17). The owner had earlier asked why the colours don't import with the global settings, and why the section CSS isn't simply inside Breakdance. How to apply:
+  - **Newer than the 2026-12-12 notes and the builder's template rules:** for these four, template-guideline `ship-now/SHIP-NOW.md` wins. Colours come only from the five `--bde-palette-*` entries and the page background, through `global-settings.json`. There's no colour, type or layout seed, no `--store-*` token and no `store-scheme-*` class.
+  - Keep each site's four palettes as the original plus three numbered sets, and its look as close to the rebuild as the five colours allow.
+  - Fonts come from the global settings, one of SHIP-NOW's approved pairs.
+  - The library demo must show what a store gets after an import: no colour record, no scheme CSS, no storefront stylesheet.
 
 ## 2026-12-13 — عطور: the four perfume sites (`abeer-perfumes`, `atheer-perfumes`, `dar-aloud`, `sakina-home`)
 
